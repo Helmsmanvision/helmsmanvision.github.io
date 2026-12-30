@@ -1,15 +1,15 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
-  <rect width="64" height="64" rx="14" fill="#06121E"/>
-  <g stroke="#00C4DC" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round">
-    <circle cx="32" cy="32" r="15.5"/>
-    <circle cx="32" cy="32" r="5"/>
-    <line x1="32" y1="8" x2="32" y2="27"/>
-    <line x1="32" y1="37" x2="32" y2="56"/>
-    <line x1="8" y1="32" x2="27" y2="32"/>
-    <line x1="37" y1="32" x2="56" y2="32"/>
-    <line x1="15.03" y1="15.03" x2="28.46" y2="28.46"/>
-    <line x1="35.54" y1="35.54" x2="48.97" y2="48.97"/>
-    <line x1="48.97" y1="15.03" x2="35.54" y2="28.46"/>
-    <line x1="28.46" y1="35.54" x2="15.03" y2="48.97"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none" role="img" aria-label="Helmsman Vision Favicon">
+  <rect width="64" height="64" rx="14" fill="#001020" />
+  <circle cx="32" cy="32" r="17" stroke="#00C2D4" stroke-width="3.6" />
+  <circle cx="32" cy="32" r="5.5" stroke="#40D8EC" stroke-width="3" />
+  <g stroke="#00C2D4" stroke-width="3" stroke-linecap="round">
+    <line x1="32" y1="7" x2="32" y2="26.5" />
+    <line x1="32" y1="37.5" x2="32" y2="57" />
+    <line x1="7" y1="32" x2="26.5" y2="32" />
+    <line x1="37.5" y1="32" x2="57" y2="32" />
+    <line x1="14.3" y1="14.3" x2="28.1" y2="28.1" />
+    <line x1="35.9" y1="35.9" x2="49.7" y2="49.7" />
+    <line x1="49.7" y1="14.3" x2="35.9" y2="28.1" />
+    <line x1="28.1" y1="35.9" x2="14.3" y2="49.7" />
   </g>
 </svg>
