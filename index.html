@@ -1,14 +1,15 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Helmsman Vision — Guided by Data. Driven by AI.</title>
-  <meta name="description" content="Helmsman Vision is an AI-driven integrated revenue intelligence, forecasting, and demand generation platform guiding human performance with AI + Data." />
+  <title>Helmsman Vision — Stop Sailing Blind. Steer Every Quarter With AI-Guided Action.</title>
+  <meta name="description" content="Helmsman Vision augments your CRM with validated internal & external data, turning passive dashboards into human-approved daily actions. Built for Nordic B2B sales teams on EU Azure." />
   <link rel="icon" type="image/svg+xml" href="favicon.svg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="tokens.css" />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
@@ -18,278 +19,270 @@
     <div class="grid-overlay"></div>
   </div>
 
-  <!-- Navigation -->
+  <!-- Sticky Nav -->
   <header class="site-header" id="top">
     <div class="container nav-inner">
       <a href="#top" class="brand" aria-label="Helmsman Vision Home">
-        <svg class="brand-icon" viewBox="0 0 64 64" fill="none" aria-hidden="true">
-          <g stroke="currentColor" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round">
-            <circle cx="32" cy="32" r="16"/>
-            <circle cx="32" cy="32" r="5"/>
-            <line x1="32" y1="7" x2="32" y2="27"/>
-            <line x1="32" y1="37" x2="32" y2="57"/>
-            <line x1="7" y1="32" x2="27" y2="32"/>
-            <line x1="37" y1="32" x2="57" y2="32"/>
-            <line x1="14.3" y1="14.3" x2="28.5" y2="28.5"/>
-            <line x1="35.5" y1="35.5" x2="49.7" y2="49.7"/>
-            <line x1="49.7" y1="14.3" x2="35.5" y2="28.5"/>
-            <line x1="28.5" y1="35.5" x2="14.3" y2="49.7"/>
-          </g>
-        </svg>
-        <span class="brand-text">HELMSMAN <span>VISION</span></span>
+        <img src="assets/helmsman-mark.svg" alt="" class="brand-icon" width="36" height="36" />
+        <span class="brand-wordmark">
+          <span class="brand-text">HELMSMAN <span>VISION</span></span>
+          <span class="brand-sub">GUIDING HUMAN PERFORMANCE WITH AI + DATA</span>
+        </span>
       </a>
 
       <nav class="nav-links" id="nav-links" aria-label="Primary navigation">
-        <a href="#challenge">The Challenge</a>
-        <a href="#capabilities">Capabilities</a>
-        <a href="#difference">The Difference</a>
-        <a href="#team">Heritage</a>
-        <a href="#contact" class="btn btn-sm btn-primary">Take the Helm</a>
+        <a href="#platform">Product</a>
+        <a href="#roles">How It Works</a>
+        <a href="security.html">Security</a>
+        <a href="#triad">Team</a>
+        <a href="pilot.html">4–8 Wk Pilot</a>
+        <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Switch between Helmsman Dark and K-Vision Light theme">
+          <span class="theme-dot" aria-hidden="true"></span>
+          <span id="theme-label">K-Vision Light</span>
+        </button>
+        <a href="pilot.html#request" class="btn btn-sm btn-primary">Book Pilot</a>
       </nav>
 
       <button class="nav-toggle" id="nav-toggle" aria-label="Toggle navigation" aria-expanded="false" aria-controls="nav-links">
-        <span></span>
-        <span></span>
-        <span></span>
+        <span></span><span></span><span></span>
       </button>
     </div>
   </header>
 
   <main>
-    <!-- Hero -->
+    <!-- SECTION 1: HERO -->
     <section class="hero">
       <div class="container hero-grid">
         <div class="hero-copy reveal">
           <div class="eyebrow">
             <span class="pulse-dot" aria-hidden="true"></span>
-            Guiding Human Performance with AI + Data
+            AI Performance &amp; Decision Layer for B2B Sales
           </div>
           <h1>
-            Guided by Data.<br />
-            <span class="gradient-text">Driven by AI.</span>
+            Stop Sailing Blind.<br />
+            <span class="gradient-text">Steer Every Quarter With AI-Guided Action.</span>
           </h1>
           <p class="hero-lead">
-            Running a sales-led business can feel like steering a ship through fog.
-            <strong>Helmsman Vision</strong> unites revenue intelligence, forecasting,
-            and demand generation in one self-learning platform—giving leaders clear
+            <strong>Helmsman Vision</strong> augments your CRM with validated internal &amp; external data,
+            turning passive dashboards into <strong>human-approved daily actions</strong>—giving leaders clear
             visibility and coaching every seller to outperform.
           </p>
           <div class="hero-actions">
-            <a href="#capabilities" class="btn btn-primary btn-lg">Explore Capabilities</a>
-            <a href="#difference" class="btn btn-ghost btn-lg">See the Difference</a>
+            <a href="pilot.html#request" class="btn btn-primary btn-lg">Request 48h Pipeline Audit</a>
+            <a href="#platform" class="btn btn-ghost btn-lg">Explore the 4-Stage Loop &rarr;</a>
           </div>
-          <div class="hero-meta">
-            <div class="meta-item">
-              <span class="meta-value">20+ yrs</span>
-              <span class="meta-label">Domain Experience</span>
+          <div class="hero-kpis-strip">
+            <div class="kpi-mini">
+              <strong>71%–83%</strong>
+              <span>of CRM teams augment built-in AI externally</span>
             </div>
-            <div class="meta-divider" aria-hidden="true"></div>
-            <div class="meta-item">
-              <span class="meta-value">1 View</span>
-              <span class="meta-label">Sales, Finance &amp; Marketing</span>
+            <div class="kpi-mini">
+              <strong>1.7&times;</strong>
+              <span>quota attainment for low-drag sellers</span>
             </div>
-            <div class="meta-divider" aria-hidden="true"></div>
-            <div class="meta-item">
-              <span class="meta-value">Real-Time</span>
-              <span class="meta-label">AI Coaching &amp; Forecast</span>
+            <div class="kpi-mini">
+              <strong>4–8 wks</strong>
+              <span>Nordic Quick-Win pilot ROI window</span>
             </div>
           </div>
         </div>
 
-        <!-- Executive Bridge Visual -->
-        <div class="hero-visual reveal" aria-label="Helmsman Vision Revenue Bridge Preview">
-          <div class="bridge-card">
-            <div class="bridge-header">
-              <div class="bridge-title-group">
-                <span class="bridge-badge">HELMSMAN BRIDGE</span>
-                <span class="bridge-subtitle">Single-View Revenue Intelligence</span>
+        <div class="hero-visual reveal">
+          <div class="browser-frame">
+            <div class="browser-bar">
+              <div class="browser-dots" aria-hidden="true">
+                <span></span><span></span><span></span>
               </div>
-              <span class="status-pill">On Course</span>
+              <div class="browser-url">app.helmsmanvision.com — v0.1 Live Morning Cockpit</div>
+              <span class="live-pill">EU GDPR</span>
             </div>
-
-            <div class="bridge-kpis">
-              <div class="kpi-box">
-                <span class="kpi-label">Plan Alignment</span>
-                <span class="kpi-number">94.2%</span>
-                <span class="kpi-delta positive">+12.4% vs prior quarter</span>
-              </div>
-              <div class="kpi-box">
-                <span class="kpi-label">Forecast Confidence</span>
-                <span class="kpi-number">High</span>
-                <span class="kpi-delta">Validated internal + external data</span>
-              </div>
-            </div>
-
-            <div class="bridge-chart">
-              <div class="chart-header">
-                <span>Trajectory vs. Revenue Goal</span>
-                <span class="chart-legend"><i class="dot-cyan"></i> With Helmsman</span>
-              </div>
-              <svg viewBox="0 0 360 116" class="trajectory-svg" role="img" aria-label="Revenue trajectory chart showing upward alignment toward target">
-                <defs>
-                  <linearGradient id="areaGrad" x1="0" y1="0" x2="0" y2="1">
-                    <stop offset="0%" stop-color="#00C4DC" stop-opacity="0.32" />
-                    <stop offset="100%" stop-color="#00C4DC" stop-opacity="0.0" />
-                  </linearGradient>
-                </defs>
-                <!-- Subtle grid -->
-                <line x1="0" y1="24" x2="360" y2="24" stroke="rgba(255,255,255,0.06)" stroke-dasharray="4 4"/>
-                <line x1="0" y1="60" x2="360" y2="60" stroke="rgba(255,255,255,0.06)" stroke-dasharray="4 4"/>
-                <line x1="0" y1="96" x2="360" y2="96" stroke="rgba(255,255,255,0.06)"/>
-                <!-- Baseline dashed -->
-                <path d="M 8 92 Q 95 88, 175 78 T 352 64" fill="none" stroke="rgba(163,184,204,0.35)" stroke-width="2" stroke-dasharray="5 5"/>
-                <!-- Area -->
-                <path d="M 8 92 C 70 84, 130 68, 195 48 C 255 30, 305 22, 352 14 L 352 110 L 8 110 Z" fill="url(#areaGrad)"/>
-                <!-- Helmsman curve -->
-                <path d="M 8 92 C 70 84, 130 68, 195 48 C 255 30, 305 22, 352 14" fill="none" stroke="#00C4DC" stroke-width="3" stroke-linecap="round"/>
-                <!-- Current beacon -->
-                <circle cx="352" cy="14" r="5" fill="#38E5F8"/>
-                <circle cx="352" cy="14" r="10" fill="rgba(56,229,248,0.22)"/>
-              </svg>
-            </div>
-
-            <div class="bridge-signal">
-              <div class="signal-icon" aria-hidden="true">✦</div>
-              <div class="signal-text">
-                <strong>Virtual Helmsman Coaching</strong>
-                <span>Personalized daily guidance for sellers, plus early risk signals for leadership—before opportunities slip away.</span>
-              </div>
+            <img
+              src="assets/v01-cockpit-preview.png"
+              alt="Helmsman Vision v0.1 Morning Steering Cockpit showing £42.07M clean weighted pipeline, 12-week trajectory chart, regional traffic-light GAP table, and persisted HITL action queue"
+              class="cockpit-screenshot"
+              width="1024"
+              height="640"
+            />
+            <div class="screenshot-caption">
+              <span><strong>Verified on 1,024 real CRM lines:</strong> £79,240 phantom lost pipeline stripped · 46 missing quarters auto-derived · 371 standalone accounts protected</span>
             </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- The Challenge -->
-    <section class="section" id="challenge">
+    <!-- SECTION 2: TRUST & PROOF BAR -->
+    <section class="trust-bar" aria-label="Platform Trust Highlights">
+      <div class="container trust-inner">
+        <span class="trust-item"><strong>Nordic B2B Focus</strong> · Teams of 20–300</span>
+        <span class="trust-sep" aria-hidden="true">&middot;</span>
+        <span class="trust-item">Augmenting <strong>Salesforce, HubSpot &amp; Microsoft 365</strong></span>
+        <span class="trust-sep" aria-hidden="true">&middot;</span>
+        <span class="trust-item">Hosted in <strong>EU Azure</strong></span>
+        <span class="trust-sep" aria-hidden="true">&middot;</span>
+        <span class="trust-item"><strong>100% GDPR &amp; EU AI Act Ready</strong></span>
+      </div>
+    </section>
+
+    <!-- SECTION 3: THE PROBLEM — ARE YOU SAILING BLIND? -->
+    <section class="section" id="problem">
       <div class="container">
         <div class="section-header reveal">
-          <span class="section-kicker">The Challenge</span>
+          <span class="section-kicker">The Problem</span>
           <h2>Are You Sailing Blind?</h2>
           <p>
-            The person at the helm often only sees what is right in front of them—not what is happening
-            below deck or beyond the horizon. When unexpected events hit, changing course is slow and costly.
+            Leaders drown in passive dashboards while <strong>80% of classroom sales training is forgotten within 30 days</strong>,
+            CRM data degrades, coaching stays reactive, and sellers lose prime customer time to manual reporting (<em>Drag</em>).
           </p>
         </div>
 
         <div class="two-col-grid">
-          <article class="card challenge-card reveal">
+          <article class="card reveal">
             <div class="card-tag">For Sales Leaders</div>
-            <h3>Visibility gaps turn strategy into guesswork</h3>
+            <h3>Anecdotes instead of validated evidence</h3>
             <ul class="styled-list">
-              <li>Do you have real-time data to chart your course and react quickly to market shifts?</li>
-              <li>Do you truly know your crew’s strengths, bottlenecks, and coaching needs?</li>
-              <li>Are you basing high-stakes decisions on hard evidence—or anecdotal updates?</li>
+              <li>Blind spots across regions, business units, and high-value late-stage deals.</li>
+              <li>Dirty CRM forecasts inflated by phantom closed-lost probabilities and zombie opportunities.</li>
+              <li>Reactive coaching delivered after quarter-end—when it is too late to change course.</li>
             </ul>
           </article>
 
-          <article class="card challenge-card reveal">
+          <article class="card reveal">
             <div class="card-tag">For Your Sellers</div>
-            <h3>Manual reporting pulls talent off course</h3>
+            <h3>Burdensome CRM reporting pulls talent off course</h3>
             <ul class="styled-list">
-              <li>Do sellers clearly know their goals—and the exact daily steps to reach them?</li>
-              <li>Are they bogged down by burdensome reporting instead of engaging customers?</li>
-              <li>Do they receive tailored, continuous support to sharpen their skills and grow?</li>
+              <li>Heavy manual admin (“Drag”) steals hours away from customer conversations.</li>
+              <li>80% of generic sales training fades within a month without personalized reinforcement.</li>
+              <li>Unclear daily priorities—making reps feel monitored instead of coached and empowered.</li>
             </ul>
           </article>
         </div>
+      </div>
+    </section>
 
-        <div class="callout-banner reveal">
-          <div class="callout-accent" aria-hidden="true"></div>
-          <div>
-            <h3>Navigating out of dangerous waters</h3>
-            <p>
-              When leadership lacks full visibility and sellers lack empowering tools, two hidden currents
-              quietly erode growth: <strong>missed sales opportunities</strong> and
-              <strong>operational inefficiencies</strong>. Helmsman Vision replaces guesswork with a clear,
-              shared course across Sales, Marketing, and Customer Success.
-            </p>
+    <!-- SECTION 4: THE 4-STAGE CYBERNETIC PLATFORM (INTERACTIVE STEPPER) -->
+    <section class="section section-alt" id="platform">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-kicker">The Cybernetic Loop</span>
+          <h2>Four Connected Stages. Zero Passive Dashboards.</h2>
+          <p>
+            Helmsman Vision augments—never replaces—your existing CRM with a living feedback loop
+            connecting Data, Intelligence, Human-Approved Action, and Adaptive Skills.
+          </p>
+        </div>
+
+        <div class="stepper-shell reveal">
+          <div class="stepper-tabs" role="tablist" aria-label="4-Stage Cybernetic Platform">
+            <button class="stepper-tab active" role="tab" aria-selected="true" data-stage="connect">
+              <span class="step-num">01</span>
+              <span class="step-name">Connect &amp; Clean</span>
+            </button>
+            <button class="stepper-tab" role="tab" aria-selected="false" data-stage="sense">
+              <span class="step-num">02</span>
+              <span class="step-name">Sense &amp; Diagnose</span>
+            </button>
+            <button class="stepper-tab" role="tab" aria-selected="false" data-stage="act">
+              <span class="step-num">03</span>
+              <span class="step-name">Act (HITL)</span>
+            </button>
+            <button class="stepper-tab" role="tab" aria-selected="false" data-stage="train">
+              <span class="step-num">04</span>
+              <span class="step-name">Train (Skills Gym)</span>
+            </button>
+          </div>
+
+          <div class="stepper-panel" id="stepper-panel">
+            <!-- Populated & updated dynamically by script.js; initial static fallback for SEO/no-JS -->
+            <div class="stepper-content">
+              <span class="pill-accent">Stage 01 · Live in v0.1</span>
+              <h3>Data Quality &amp; Business-Aware Imputation Gate</h3>
+              <p>
+                Connect Salesforce, HubSpot, Microsoft 365, or start in 5 minutes with an anonymized CSV export
+                through our interactive Column Mapping Wizard. Immutable weekly snapshots protect your forecast history
+                while business-aware rules strip phantom closed-lost numbers and protect structural blanks.
+              </p>
+              <ul class="styled-list">
+                <li>Automatically strips phantom probability on Closed Lost deals (proven: £79,240 caught in baseline test data).</li>
+                <li>Deterministically derives missing fiscal quarters and flags probability anomalies (£3.81M caught).</li>
+                <li>Never blindly imputes structural blanks like standalone companies without a Parent Account.</li>
+              </ul>
+            </div>
+            <div class="stepper-metrics">
+              <div class="metric-tile">
+                <span class="metric-label">Audit Proof</span>
+                <strong>1,024 rows</strong>
+                <span>Cleaned in &lt; 2 seconds</span>
+              </div>
+              <div class="metric-tile">
+                <span class="metric-label">Phantom Forecast Removed</span>
+                <strong>£79,240</strong>
+                <span>5 Closed Lost rows fixed</span>
+              </div>
+              <div class="metric-tile">
+                <span class="metric-label">Structural Blanks Safe</span>
+                <strong>371 accounts</strong>
+                <span>Zero blind imputation</span>
+              </div>
+            </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Capabilities / A New Horizon -->
-    <section class="section section-alt" id="capabilities">
+    <!-- SECTION 5: ONE TRUTH, TOP-TO-BOTTOM (INTERACTIVE ROLE SWITCHER) -->
+    <section class="section" id="roles">
       <div class="container">
         <div class="section-header reveal">
-          <span class="section-kicker">A New Horizon</span>
-          <h2>Take the Helm with Integrated Intelligence</h2>
+          <span class="section-kicker">Same View, Top-to-Bottom</span>
+          <h2>One Shared Truth Across Every Revenue Role</h2>
           <p>
-            A self-learning, AI-powered platform built to help sellers improve every day and help
-            organizations outperform their business goals—faster and more reliably.
+            From the CSO to Regional Directors, Sales Reps, and Marketing &amp; Support—everyone sees the same
+            live <code>Target · Current · GAP · Traffic Light</code> reality scoped to their role, plus Top 3 Urgent Actions and Good News recognition.
           </p>
         </div>
 
-        <div class="pillars-grid">
-          <article class="card pillar-card reveal">
-            <div class="pillar-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                <ellipse cx="12" cy="5" rx="9" ry="3"/>
-                <path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/>
-                <path d="M3 12c0 1.66 4 3 9 3s9-1.34 9-3"/>
-              </svg>
-            </div>
-            <h3>Rich &amp; Validated Data</h3>
-            <p>
-              A continuously updated foundation combining internal data from sales, finance, and marketing
-              with external market signals curated by seasoned sales experts.
-            </p>
-          </article>
+        <div class="role-tabs reveal" role="tablist" aria-label="Revenue Role Perspectives">
+          <button class="role-tab active" role="tab" aria-selected="true" data-role="cso">CSO / CRO</button>
+          <button class="role-tab" role="tab" aria-selected="false" data-role="manager">Sales Manager</button>
+          <button class="role-tab" role="tab" aria-selected="false" data-role="rep">Sales Rep</button>
+          <button class="role-tab" role="tab" aria-selected="false" data-role="mkt">Marketing &amp; Support</button>
+        </div>
 
-          <article class="card pillar-card reveal">
-            <div class="pillar-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                <circle cx="12" cy="12" r="9"/>
-                <polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/>
-              </svg>
+        <div class="role-panel card reveal" id="role-panel">
+          <div class="role-panel-grid">
+            <div>
+              <span class="pill-accent" id="role-badge">Global Executive Scope</span>
+              <h3 id="role-title">Morning Steering Cockpit &amp; Macro Overrides</h3>
+              <p id="role-desc">
+                Spot red regions within 15 seconds, inspect pipeline coverage vs. annual target, trigger Black Swan macro overrides before teams are unfairly penalized, and run What-If coverage simulations.
+              </p>
+              <div class="role-goodnews">
+                <strong>Good News Loop:</strong>
+                <span id="role-goodnews">NorthAM is tracking at 100.7% of target (+£0.14M) — one-click recognition draft ready for leadership.</span>
+              </div>
             </div>
-            <h3>Clear Visibility</h3>
-            <p>
-              Customized, real-time dashboards built for both leadership and the players on the ground—giving
-              everyone the right information at the exact moment it matters.
-            </p>
-          </article>
-
-          <article class="card pillar-card reveal">
-            <div class="pillar-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"/>
-                <circle cx="12" cy="12" r="3.5"/>
-              </svg>
+            <div class="role-actions-box">
+              <div class="box-title">Top 3 Urgent Binary-Choice Actions</div>
+              <ul class="action-preview-list" id="role-actions">
+                <li><strong>EUROPE Red (78.0%):</strong> Approve executive deal-desk review draft or reallocate pipeline focus.</li>
+                <li><strong>ProbAnomaly (£1.53M @ 25%):</strong> Request deal validation from rep or downgrade forecast category.</li>
+                <li><strong>Hygiene Gate (24 far-future dates):</strong> Send 1-click cleanup batch to owners or archive zombie deals.</li>
+              </ul>
             </div>
-            <h3>Actionable AI Insights</h3>
-            <p>
-              Machine learning, cybernetics, and practical automation turn raw records into clear
-              next-best actions—freeing teams from repetitive manual work.
-            </p>
-          </article>
-
-          <article class="card pillar-card reveal">
-            <div class="pillar-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/>
-                <circle cx="12" cy="12" r="3"/>
-              </svg>
-            </div>
-            <h3>Virtual Coaching &amp; VR Training</h3>
-            <p>
-              Interactive virtual agent coaching paired with modern, personalized VR training tailored to
-              each seller’s individual strengths and your company’s revenue targets.
-            </p>
-          </article>
+          </div>
         </div>
       </div>
     </section>
 
-    <!-- The Helmsman Difference -->
-    <section class="section" id="difference">
+    <!-- SECTION 6: WITHOUT HELMSMAN vs. WITH HELMSMAN -->
+    <section class="section section-alt" id="difference">
       <div class="container">
         <div class="section-header reveal">
-          <span class="section-kicker">Why Helmsman Vision</span>
-          <h2>The Helmsman Difference</h2>
+          <span class="section-kicker">The Helmsman Difference</span>
+          <h2>From Passive Systems of Record to an Empowering System of Insight</h2>
           <p>
-            Move from reactive systems of record to an empowering system of insight across your entire revenue team.
+            Every insight ends in a cited binary choice or ready-to-send draft with human-in-the-loop sign-off.
           </p>
         </div>
 
@@ -298,106 +291,140 @@
             <div class="col-without">Without Helmsman</div>
             <div class="col-with">With Helmsman Vision</div>
           </div>
-
           <div class="comparison-row">
-            <div class="cell-without"><span class="icon-x" aria-hidden="true">×</span> Limited visibility of the journey ahead</div>
-            <div class="cell-with"><span class="icon-check" aria-hidden="true">✓</span> Clear course for the business, based on the whole picture</div>
+            <div class="cell-without"><span class="icon-x" aria-hidden="true">&times;</span> Limited visibility of the journey ahead</div>
+            <div class="cell-with"><span class="icon-check" aria-hidden="true">&#10003;</span> Clear course for the business, based on the whole validated picture</div>
           </div>
-
           <div class="comparison-row">
-            <div class="cell-without"><span class="icon-x" aria-hidden="true">×</span> Slow to adjust to external events</div>
-            <div class="cell-with"><span class="icon-check" aria-hidden="true">✓</span> Agile planning with real-time data and AI</div>
+            <div class="cell-without"><span class="icon-x" aria-hidden="true">&times;</span> Slow to adjust to external market events</div>
+            <div class="cell-with"><span class="icon-check" aria-hidden="true">&#10003;</span> Agile planning with real-time data, Pain/Gain signals &amp; Black Swan overrides</div>
           </div>
-
           <div class="comparison-row">
-            <div class="cell-without"><span class="icon-x" aria-hidden="true">×</span> Lack of collaboration across teams</div>
-            <div class="cell-with"><span class="icon-check" aria-hidden="true">✓</span> Shared visibility and accountability for leaders, sellers, and marketing</div>
+            <div class="cell-without"><span class="icon-x" aria-hidden="true">&times;</span> Siloed Sales, Marketing, and Customer Success</div>
+            <div class="cell-with"><span class="icon-check" aria-hidden="true">&#10003;</span> Shared visibility and accountability from CSO to frontline reps</div>
           </div>
-
           <div class="comparison-row">
-            <div class="cell-without"><span class="icon-x" aria-hidden="true">×</span> Burdensome systems of record</div>
-            <div class="cell-with"><span class="icon-check" aria-hidden="true">✓</span> Empowering system of insight that frees time for customers</div>
+            <div class="cell-without"><span class="icon-x" aria-hidden="true">&times;</span> Burdensome systems of record &amp; manual admin</div>
+            <div class="cell-with"><span class="icon-check" aria-hidden="true">&#10003;</span> Empowering system of insight with forced binary-choice drafts</div>
           </div>
-
           <div class="comparison-row">
-            <div class="cell-without"><span class="icon-x" aria-hidden="true">×</span> Slow personal growth</div>
-            <div class="cell-with"><span class="icon-check" aria-hidden="true">✓</span> Sellers and teams inspired and coached to improve every day</div>
+            <div class="cell-without"><span class="icon-x" aria-hidden="true">&times;</span> Slow personal growth &amp; forgotten training</div>
+            <div class="cell-with"><span class="icon-check" aria-hidden="true">&#10003;</span> Sellers inspired and coached continuously via EASI &amp; AI Skills Gym</div>
           </div>
-
           <div class="comparison-row">
-            <div class="cell-without"><span class="icon-x" aria-hidden="true">×</span> Stagnant business growth</div>
-            <div class="cell-with"><span class="icon-check" aria-hidden="true">✓</span> Accelerated, reliable, and consistent revenue results</div>
+            <div class="cell-without"><span class="icon-x" aria-hidden="true">&times;</span> Stagnant, unpredictable quarterly results</div>
+            <div class="cell-with"><span class="icon-check" aria-hidden="true">&#10003;</span> Accelerated, reliable, and repeatable revenue performance</div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Heritage / Team -->
-    <section class="section section-alt" id="team">
-      <div class="container team-layout">
-        <div class="team-copy reveal">
-          <span class="section-kicker">Experienced Team</span>
-          <h2>Built on 20+ Years of Enterprise Sales &amp; Technology Mastery</h2>
-          <p>
-            Helmsman Vision is built by domain experts with decades of leadership across global technology
-            pioneers and agile startups. We combine deep real-world sales experience with modern AI,
-            machine learning, and practical process automation—so your teams can spend less time on
-            administration and more time building relationships and closing results.
+    <!-- SECTION 7: THE HUMAN-CENTRIC DIFFERENCE (DRIVE vs DRAG + EASI) -->
+    <section class="section" id="human-moat">
+      <div class="container">
+        <div class="moat-grid">
+          <div class="moat-copy reveal">
+            <span class="section-kicker">The Human-Centric Moat</span>
+            <h2>Competitors Score Deals. Helmsman Develops People.</h2>
+            <p>
+              High-performing sales teams aren't built by turning up call pressure until reps burn out.
+              Helmsman separates <strong>Skill Gaps</strong> from <strong>Manager Fit</strong> and
+              <strong>Macro Headwinds</strong>—combining <strong>Drive vs. Drag diagnostics</strong> with
+              the <strong>EASI 4-color strengths model</strong> and an adaptive <strong>Web AI Skills Gym</strong>
+              (voice/text Challenger roleplay first; optional VR headsets in Phase 4).
+            </p>
+            <div class="guardrail-box">
+              <strong>Human-Only HR Guardrail (EU AI Act Aligned):</strong>
+              <span>Helmsman never automates HR, disciplinary, or performance-termination decisions. Every people-development insight stays strictly advisory with human-in-the-loop sign-off.</span>
+            </div>
+          </div>
+
+          <div class="moat-stats reveal">
+            <div class="stat-card">
+              <div class="stat-big">1.7&times;</div>
+              <div class="stat-title">Higher Quota Attainment</div>
+              <p>Low-drag sellers supported with clear insight consistently outperform overloaded peers (Gartner CSO research).</p>
+            </div>
+            <div class="stat-card">
+              <div class="stat-big">10&times;</div>
+              <div class="stat-title">Lower Active Job Hunting</div>
+              <p>Reducing administrative drag and improving manager-rep coaching fit cuts active attrition risk dramatically (7% vs. 70%).</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 8: SECURITY, GOVERNANCE & FOUNDING TRIAD -->
+    <section class="section section-alt" id="triad">
+      <div class="container two-col-grid">
+        <article class="card reveal">
+          <span class="section-kicker">Security &amp; EU Governance</span>
+          <h3>Your Data Remains Yours — Always</h3>
+          <p class="card-intro">
+            Architected from day one for European enterprise security, Microsoft 365 environments, and EU AI Act transparency.
           </p>
-          <p class="motto">Our promise is simple: <strong>We will get you there.</strong></p>
-        </div>
+          <div class="trust-badges-grid">
+            <div class="trust-badge">
+              <strong>EU Azure Residency</strong>
+              <span>Hosted in Azure EU West / North</span>
+            </div>
+            <div class="trust-badge">
+              <strong>Zero LLM Training</strong>
+              <span>Private Azure OpenAI endpoints</span>
+            </div>
+            <div class="trust-badge">
+              <strong>HITL Approval Gate</strong>
+              <span>Humans approve every external action</span>
+            </div>
+            <div class="trust-badge">
+              <strong>Full Audit Trail</strong>
+              <span>Immutable snapshots &amp; decision logs</span>
+            </div>
+          </div>
+          <a href="security.html" class="inline-link">Read our EU GDPR &amp; AI Governance summary &rarr;</a>
+        </article>
 
-        <div class="heritage-card reveal">
-          <div class="heritage-label">Leadership experience gained at</div>
-          <div class="heritage-badges">
-            <span class="heritage-badge">IBM</span>
-            <span class="heritage-badge">HP</span>
-            <span class="heritage-badge">IHS</span>
-            <span class="heritage-badge">AVEVA</span>
-            <span class="heritage-badge">Global Startups</span>
-          </div>
-          <div class="heritage-points">
-            <div class="heritage-point">
-              <strong>Sales, Marketing &amp; Customer Success</strong>
-              <span>Aligned around one live revenue plan</span>
+        <article class="card reveal">
+          <span class="section-kicker">The Founding Triad</span>
+          <h3>Commercial Execution + Psychology + Data Science</h3>
+          <p class="card-intro">
+            Built by domain leaders with 20+ years of experience from <strong>IBM, HP, IHS, AVEVA</strong>, and high-growth Nordic ventures.
+          </p>
+          <div class="triad-list">
+            <div class="triad-item">
+              <span class="triad-role">CEO · K-Vision</span>
+              <strong>Jørgen Kaufmann (JKK)</strong>
+              <span>B2B enterprise sales leadership, commercial strategy &amp; customer execution.</span>
             </div>
-            <div class="heritage-point">
-              <strong>Designed for the Players on the Ground</strong>
-              <span>Not just a management dashboard—a daily co-pilot for sellers</span>
+            <div class="triad-item">
+              <span class="triad-role">CHO · Ensensor Insight</span>
+              <strong>Human Performance &amp; EASI Lead (KVS)</strong>
+              <span>EASI 4-color strengths, manager-rep coaching fit &amp; sustainable seller wellbeing.</span>
+            </div>
+            <div class="triad-item">
+              <span class="triad-role">CTO · Science Data Syntheses</span>
+              <strong>Jacob Trier Frederiksen (JTF)</strong>
+              <span>Business-aware imputation, statistical outlier simulation, AI/ML &amp; graph analytics.</span>
             </div>
           </div>
-        </div>
+        </article>
       </div>
     </section>
 
-    <!-- Contact / CTA -->
+    <!-- SECTION 9: FINAL PILOT CTA -->
     <section class="section cta-section" id="contact">
       <div class="container">
         <div class="cta-card reveal">
-          <svg class="cta-helm" viewBox="0 0 64 64" fill="none" aria-hidden="true">
-            <g stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
-              <circle cx="32" cy="32" r="16"/>
-              <circle cx="32" cy="32" r="5"/>
-              <line x1="32" y1="7" x2="32" y2="27"/>
-              <line x1="32" y1="37" x2="32" y2="57"/>
-              <line x1="7" y1="32" x2="27" y2="32"/>
-              <line x1="37" y1="32" x2="57" y2="32"/>
-              <line x1="14.3" y1="14.3" x2="28.5" y2="28.5"/>
-              <line x1="35.5" y1="35.5" x2="49.7" y2="49.7"/>
-              <line x1="49.7" y1="14.3" x2="35.5" y2="28.5"/>
-              <line x1="28.5" y1="35.5" x2="14.3" y2="49.7"/>
-            </g>
-          </svg>
-          <h2>Ready to Chart a Clearer Course?</h2>
+          <img src="assets/helmsman-mark.svg" alt="" class="cta-helm" width="56" height="56" />
+          <h2>See Helmsman on Your Own Pipeline in 48 Hours</h2>
           <p>
-            Discover how Helmsman Vision can bring real-time visibility, AI-driven coaching,
-            and measurable revenue impact to your sales organization.
+            Zero CRM rip-and-replace. Send an anonymized CSV export and receive a printable
+            <strong>Pipeline Hygiene &amp; Action Brief</strong>—then launch a 4–8 week Nordic pilot with measured ROI.
           </p>
           <div class="cta-actions">
-            <a href="https://github.com/Helmsmanvision" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-lg">
-              Connect with Helmsman Vision
-            </a>
-            <a href="#top" class="btn btn-ghost btn-lg">Back to Top</a>
+            <a href="pilot.html#request" class="btn btn-primary btn-lg">Explore the 4–8 Week Pilot</a>
+            <a href="security.html" class="btn btn-ghost btn-lg">Review EU GDPR &amp; Security</a>
           </div>
         </div>
       </div>
@@ -407,11 +434,18 @@
   <footer class="site-footer">
     <div class="container footer-inner">
       <div class="footer-brand">
+        <img src="assets/helmsman-mark.svg" alt="" width="24" height="24" />
         <strong>HELMSMAN VISION</strong>
         <span>Guided by Data. Driven by AI.</span>
       </div>
+      <div class="footer-links">
+        <a href="index.html">Home</a>
+        <a href="pilot.html">Pilot Program</a>
+        <a href="security.html">Security &amp; GDPR</a>
+        <a href="https://github.com/Helmsmanvision" target="_blank" rel="noopener noreferrer">GitHub</a>
+      </div>
       <div class="footer-copy">
-        &copy; <span id="year"></span> Helmsman Vision. All rights reserved.
+        &copy; <span id="year"></span> Helmsman Vision / K-Vision. All rights reserved.
       </div>
     </div>
   </footer>
