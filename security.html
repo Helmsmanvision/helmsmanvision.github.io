@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EU GDPR, Azure &amp; AI Governance — Helmsman Vision</title>
+  <meta name="description" content="Helmsman Vision security architecture: EU Azure data residency, zero LLM training on customer data, human-in-the-loop approvals, and EU AI Act alignment." />
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="tokens.css" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a href="index.html" class="brand">
+        <img src="assets/helmsman-mark.svg" alt="" class="brand-icon" width="36" height="36" />
+        <span class="brand-wordmark">
+          <span class="brand-text">HELMSMAN <span>VISION</span></span>
+          <span class="brand-sub">SECURITY &amp; EU GOVERNANCE</span>
+        </span>
+      </a>
+      <nav class="nav-links" id="nav-links">
+        <a href="index.html#platform">Product</a>
+        <a href="index.html#roles">How It Works</a>
+        <a href="security.html" class="active-link">Security</a>
+        <a href="pilot.html">4–8 Wk Pilot</a>
+        <button type="button" class="theme-toggle" id="theme-toggle">
+          <span class="theme-dot" aria-hidden="true"></span>
+          <span id="theme-label">K-Vision Light</span>
+        </button>
+      </nav>
+      <button class="nav-toggle" id="nav-toggle" aria-label="Toggle navigation" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-hero">
+      <div class="container">
+        <span class="section-kicker">Trust &amp; Compliance</span>
+        <h1>Your Data Remains Yours — Always.</h1>
+        <p>
+          Helmsman Vision is engineered for European B2B compliance: hosted in Microsoft Azure EU regions,
+          governed by strict human-in-the-loop approvals, and aligned with GDPR and the EU AI Act.
+        </p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container two-col-grid">
+        <article class="card">
+          <span class="pill-accent">Data Residency &amp; AI Privacy</span>
+          <h3>EU Azure + Zero Foundation Model Training</h3>
+          <ul class="styled-list">
+            <li>Hosted in Microsoft Azure EU West / North with tenant-isolated PostgreSQL storage.</li>
+            <li>Customer CRM, finance, and coaching records are never used to train external foundation models.</li>
+            <li>TLS 1.3 in transit and AES-256 encryption at rest with configurable tenant retention policies.</li>
+          </ul>
+        </article>
+
+        <article class="card">
+          <span class="pill-accent">EU AI Act &amp; Workplace Guardrails</span>
+          <h3>Human-in-the-Loop &amp; Zero Automated HR</h3>
+          <ul class="styled-list">
+            <li>Every external communication, forecast change, or coaching action requires explicit human sign-off.</li>
+            <li>Strict prohibition on automated HR, disciplinary, or performance-termination decisions.</li>
+            <li>Complete immutable audit log recording who approved or dismissed every recommendation and why.</li>
+          </ul>
+        </article>
+
+        <article class="card">
+          <span class="pill-accent">Identity &amp; Access</span>
+          <h3>Role-Based Access Control (RBAC)</h3>
+          <ul class="styled-list">
+            <li>Microsoft Entra ID (Azure AD) SSO support with scoped least-privilege permissions.</li>
+            <li>Strict separation between executive views, regional management scopes, and personal rep coaching spaces.</li>
+            <li>Supports fully anonymized CSV exports during 48-hour audits and initial pilot validation.</li>
+          </ul>
+        </article>
+
+        <article class="card">
+          <span class="pill-accent">Data Science Integrity</span>
+          <h3>Transparent, Business-Aware Pipeline</h3>
+          <ul class="styled-list">
+            <li>Every imputed or flagged field carries an explicit audit flag and measurement-error risk indicator.</li>
+            <li>Structural blanks (e.g., standalone companies without parent accounts) are protected, never fabricated.</li>
+            <li>Immutable weekly pipeline snapshots prevent retroactive distortion of forecast performance.</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <img src="assets/helmsman-mark.svg" alt="" width="24" height="24" />
+        <strong>HELMSMAN VISION</strong>
+        <span>Guided by Data. Driven by AI.</span>
+      </div>
+      <div class="footer-links">
+        <a href="index.html">Home</a>
+        <a href="pilot.html">Pilot Program</a>
+        <a href="security.html">Security &amp; GDPR</a>
+      </div>
+      <div class="footer-copy">&copy; <span id="year"></span> Helmsman Vision / K-Vision.</div>
+    </div>
+  </footer>
+  <script src="script.js"></script>
+</body>
+</html>
