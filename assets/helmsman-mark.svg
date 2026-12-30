@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" fill="none" role="img" aria-label="Helmsman Vision Mark">
+  <defs>
+    <linearGradient id="hv-cyan" x1="16" y1="16" x2="112" y2="112" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#40D8EC" />
+      <stop offset="100%" stop-color="#00A8BD" />
+    </linearGradient>
+  </defs>
+  <!-- Outer wheel ring -->
+  <circle cx="64" cy="64" r="36" stroke="url(#hv-cyan)" stroke-width="6.5" />
+  <!-- Inner hub ring -->
+  <circle cx="64" cy="64" r="11" stroke="url(#hv-cyan)" stroke-width="5.5" />
+  <circle cx="64" cy="64" r="4" fill="#40D8EC" />
+  <!-- 8 Spokes + exterior handles (45 deg intervals) -->
+  <g stroke="url(#hv-cyan)" stroke-width="5.5" stroke-linecap="round">
+    <!-- Vertical & Horizontal -->
+    <line x1="64" y1="10" x2="64" y2="53" />
+    <line x1="64" y1="75" x2="64" y2="118" />
+    <line x1="10" y1="64" x2="53" y2="64" />
+    <line x1="75" y1="64" x2="118" y2="64" />
+    <!-- Diagonals -->
+    <line x1="25.8" y1="25.8" x2="56.2" y2="56.2" />
+    <line x1="71.8" y1="71.8" x2="102.2" y2="102.2" />
+    <line x1="102.2" y1="25.8" x2="71.8" y2="56.2" />
+    <line x1="56.2" y1="71.8" x2="25.8" y2="102.2" />
+  </g>
+  <!-- Handle tips -->
+  <g fill="#40D8EC">
+    <circle cx="64" cy="10" r="4" />
+    <circle cx="64" cy="118" r="4" />
+    <circle cx="10" cy="64" r="4" />
+    <circle cx="118" cy="64" r="4" />
+    <circle cx="25.8" cy="25.8" r="3.6" />
+    <circle cx="102.2" cy="102.2" r="3.6" />
+    <circle cx="102.2" cy="25.8" r="3.6" />
+    <circle cx="25.8" cy="102.2" r="3.6" />
+  </g>
+</svg>
