@@ -656,6 +656,7 @@
     return {
       active_date: asOfDate,
       kpis: {
+        weighted_pipeline_gbp: Math.round(cleanWtd * 100) / 100,
         clean_weighted_gbp: Math.round(cleanWtd * 100) / 100,
         open_pipeline_gbp: Math.round(openGbp * 100) / 100,
         closed_won_gbp: Math.round(wonGbp * 100) / 100,
@@ -663,8 +664,11 @@
         gap_gbp: Math.round(gap * 100) / 100,
         attainment_pct: Math.round(attPct * 10) / 10,
         traffic_light: trafficLight(attPct, DB.health_rules),
+        coverage_x: Math.round(cov * 100) / 100,
         coverage_ratio: Math.round(cov * 100) / 100,
+        open_deal_count: openDeals.length,
         open_deals_count: openDeals.length,
+        phantom_lost_stripped_gbp: Math.round(phantomStripped * 100) / 100,
         phantom_stripped_gbp: Math.round(phantomStripped * 100) / 100,
       },
       health,
@@ -1083,7 +1087,7 @@
       baseline_bridge: cockpit.baseline_bridge,
       team_rollup: cockpit.team_rollup,
       product_mix: cockpit.product_mix.slice(0, 10),
-      recent_changes: changes.by_day.slice(0, 5),
+      recent_changes: changes.by_day.flatMap((d) => d.events || []).slice(0, 12),
       top_deals: cockpit.deals.slice(0, 12),
     };
 
