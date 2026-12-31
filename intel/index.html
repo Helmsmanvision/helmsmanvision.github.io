@@ -1,0 +1,526 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Helmsman Vision — Active Intelligence Agents Command Center</title>
+  <meta name="description" content="Helmsman Vision Active Intelligence Agents Command Center: 5-agent Cybernetic Loop, Personal Jazz Channel noise-vs-edge filter, Pain/Gain & Black Swan radar, Peer Suggestor, and Human-in-the-Loop outreach governance." />
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg" />
+  <link rel="stylesheet" href="../tokens.css" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- ==================== TOP EXECUTIVE HEADER ==================== -->
+  <header class="intel-topbar" role="banner">
+    <div class="topbar-left">
+      <a class="brand-lockup" href="../index.html" aria-label="Helmsman Vision Home">
+        <img src="../assets/helmsman-mark.svg" alt="Helmsman Vision Mark" class="brand-mark" width="34" height="34" />
+        <div class="brand-copy">
+          <div class="brand-title">HELMSMAN VISION <span class="brand-sep">·</span> <span class="brand-accent">ACTIVE INTELLIGENCE AGENTS</span></div>
+          <div class="brand-sub">Cybernetic Signal Loop · Personal Jazz Channel · Human-in-the-Loop Command Center</div>
+        </div>
+      </a>
+    </div>
+
+    <nav class="topbar-nav" aria-label="Primary Navigation">
+      <a href="../index.html" class="nav-link">← Website</a>
+      <a href="../app/" class="nav-link">Live App</a>
+      <a href="../gym-vr/" class="nav-link">VR &amp; FIFA Gym</a>
+      <a href="../demo/" class="nav-link">Guided Demo</a>
+    </nav>
+
+    <div class="topbar-right">
+      <button type="button" id="btn-theme-toggle" class="theme-toggle" aria-label="Switch color theme" title="Toggle between Dark Maritime and K-Vision Light">
+        <span class="theme-dot" aria-hidden="true"></span>
+        <span id="theme-toggle-label">Dark Maritime</span>
+      </button>
+
+      <button type="button" id="btn-hitl-pill" class="guardrail-pill" title="Human-in-the-Loop Governance Guarantee — click for details">
+        <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+          <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+          <path d="m9 12 2 2 4-4" />
+        </svg>
+        <span>Zero Autonomous Sends · Human Approved</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- ==================== TOP FLEET STRIP: 5-AGENT CYBERNETIC PIPELINE ==================== -->
+  <section class="fleet-strip" aria-label="5-Agent Cybernetic Pipeline Monitor">
+    <div class="fleet-strip-header">
+      <div class="fleet-title-group">
+        <span class="live-pulse-dot" id="fleet-pulse-dot" aria-hidden="true"></span>
+        <h1 class="fleet-heading">5-Agent Cybernetic Intelligence Fleet</h1>
+        <span class="fleet-loop-tag">Scan → Match → Validate → Classify → Peer Suggest &amp; HITL</span>
+      </div>
+
+      <div class="fleet-controls">
+        <button type="button" id="btn-run-scan" class="btn-primary">
+          <span aria-hidden="true">⚡</span>
+          <span id="btn-run-scan-label">Run Live Agent Scan</span>
+        </button>
+
+        <label class="autoscan-toggle" for="toggle-auto-scan" title="Stream realistic breaking prospect &amp; macro signals every 15 seconds">
+          <input type="checkbox" id="toggle-auto-scan" />
+          <span class="autoscan-slider" aria-hidden="true"></span>
+          <span class="autoscan-label">Real-Time Auto-Scan (15s)</span>
+          <span class="autoscan-countdown is-hidden" id="autoscan-countdown">15s</span>
+        </label>
+
+        <button type="button" id="btn-open-injector" class="btn-secondary">
+          <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M12 5v14M5 12h14" />
+          </svg>
+          <span>Inject Breaking News Event</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- 5-Stage Visual Agent Pipeline -->
+    <div class="pipeline-track" role="list" aria-label="Active Intelligence Agents">
+      <div class="agent-node" id="agent-node-1" role="listitem">
+        <div class="agent-node-top">
+          <span class="agent-num">01</span>
+          <span class="agent-state-pill" id="agent-status-1">Standby</span>
+        </div>
+        <div class="agent-name">News &amp; RSS Scanner</div>
+        <div class="agent-desc">Reuters, FX, EU Legal &amp; Internal Bus</div>
+      </div>
+
+      <div class="pipeline-arrow" aria-hidden="true">→</div>
+
+      <div class="agent-node" id="agent-node-2" role="listitem">
+        <div class="agent-node-top">
+          <span class="agent-num">02</span>
+          <span class="agent-state-pill" id="agent-status-2">Standby</span>
+        </div>
+        <div class="agent-name">Account &amp; Champion Matcher</div>
+        <div class="agent-desc">Anonymized CRM Entity Graph</div>
+      </div>
+
+      <div class="pipeline-arrow" aria-hidden="true">→</div>
+
+      <div class="agent-node" id="agent-node-3" role="listitem">
+        <div class="agent-node-top">
+          <span class="agent-num">03</span>
+          <span class="agent-state-pill" id="agent-status-3">Standby</span>
+        </div>
+        <div class="agent-name">Jazz Channel &amp; Validation Gate</div>
+        <div class="agent-desc">Noise Filter &amp; 2nd-Pass Verification</div>
+      </div>
+
+      <div class="pipeline-arrow" aria-hidden="true">→</div>
+
+      <div class="agent-node" id="agent-node-4" role="listitem">
+        <div class="agent-node-top">
+          <span class="agent-num">04</span>
+          <span class="agent-state-pill" id="agent-status-4">Standby</span>
+        </div>
+        <div class="agent-name">Pain/Gain &amp; Black Swan Brain</div>
+        <div class="agent-desc">Save Money vs. Growth · Macro Shock</div>
+      </div>
+
+      <div class="pipeline-arrow" aria-hidden="true">→</div>
+
+      <div class="agent-node" id="agent-node-5" role="listitem">
+        <div class="agent-node-top">
+          <span class="agent-num">05</span>
+          <span class="agent-state-pill" id="agent-status-5">Standby</span>
+        </div>
+        <div class="agent-name">Peer Suggestor &amp; HITL Drafter</div>
+        <div class="agent-desc">Top-Performer Angle &amp; VR Drill Link</div>
+      </div>
+    </div>
+
+    <div class="pipeline-activity-bar" aria-live="polite">
+      <span class="activity-tag">CYBERNETIC LOOP</span>
+      <span id="pipeline-activity-line">All 5 agents calibrated &amp; listening. Click "Run Live Agent Scan" or inject any breaking headline to watch the pipeline operate live.</span>
+    </div>
+  </section>
+
+  <!-- ==================== 3-COLUMN EXECUTIVE COMMAND CENTER ==================== -->
+  <main class="command-grid">
+    <!-- ======================================================================
+         LEFT PANEL: PERSONAL "JAZZ CHANNEL" SUBSCRIPTION & NOISE FILTER
+         ====================================================================== -->
+    <aside class="panel-card panel-left" aria-label="Personal Jazz Channel Subscription and Noise Filter">
+      <div class="panel-header">
+        <div>
+          <h2 class="panel-title">Personal "Jazz Channel"</h2>
+          <p class="panel-sub">Tune your signal subscriptions &amp; noise filter</p>
+        </div>
+        <button type="button" id="btn-reset-jazz" class="btn-ghost-xs" title="Reset Jazz Channel settings and weights">Reset</button>
+      </div>
+
+      <!-- Role Lens Selector -->
+      <div class="control-block">
+        <label class="block-label" id="role-selector-label">Executive Role Lens</label>
+        <div class="role-grid" id="role-selector" role="radiogroup" aria-labelledby="role-selector-label">
+          <button type="button" class="role-pill is-active" data-role="cso_cro" role="radio" aria-checked="true">CSO / CRO</button>
+          <button type="button" class="role-pill" data-role="regional_mgr" role="radio" aria-checked="false">Regional Manager</button>
+          <button type="button" class="role-pill" data-role="sales_rep" role="radio" aria-checked="false">Sales Rep</button>
+          <button type="button" class="role-pill" data-role="cmo_marketing" role="radio" aria-checked="false">CMO / Marketing</button>
+        </div>
+        <p class="role-hint" id="role-hint-text">Prioritizes Black Swans, £2M+ forecast risk, and board-level macro shifts.</p>
+      </div>
+
+      <!-- Jazz Channel Noise-vs-Edge Slider -->
+      <div class="control-block noise-slider-box">
+        <div class="slider-header">
+          <label class="block-label" for="edge-threshold-slider">Jazz Channel Min Edge Threshold</label>
+          <span class="edge-threshold-badge" id="edge-threshold-val">68 / 100</span>
+        </div>
+        <input type="range" id="edge-threshold-slider" min="50" max="90" step="1" value="68" aria-label="Minimum Edge Threshold from 50 to 90" />
+        <div class="slider-scale">
+          <span>50 · Broad Radar</span>
+          <span>70 · Balanced</span>
+          <span>90 · Razor Edge</span>
+        </div>
+        <div class="jazz-filter-summary" id="jazz-filter-summary">
+          <div class="jazz-stat-pair">
+            <span class="jazz-stat-delivered"><strong id="jazz-delivered-count">7</strong> High-Edge Delivered</span>
+            <span class="jazz-stat-blocked"><strong id="jazz-blocked-count">44</strong> Noisy Items Blocked</span>
+          </div>
+          <div class="mini-progress-track" aria-hidden="true">
+            <div class="mini-progress-fill" id="jazz-noise-bar" style="width: 86%;"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- External & Internal Channel Toggles -->
+      <div class="control-block">
+        <div class="block-header-row">
+          <span class="block-label">External &amp; Internal Channels</span>
+          <span class="weight-legend" title="Channel weight adjusted live by your Self-Learning Feedback">Self-Learned Wt</span>
+        </div>
+        <div class="channel-list" id="channel-list">
+          <!-- Populated dynamically by intel-app.js -->
+        </div>
+      </div>
+
+      <!-- Custom Keyword / Topic Subscriptions -->
+      <div class="control-block">
+        <label class="block-label" for="custom-topic-input">Custom Keyword / Topic Boost (+5 Edge)</label>
+        <form class="topic-form" id="custom-topic-form">
+          <input type="text" id="custom-topic-input" class="text-input" placeholder="e.g. Tariff, Capex, CSRD..." maxlength="36" autocomplete="off" />
+          <button type="submit" id="btn-add-topic" class="btn-secondary-sm">+ Add</button>
+        </form>
+        <div class="topic-chips" id="custom-topic-list" aria-live="polite">
+          <!-- Populated dynamically -->
+        </div>
+      </div>
+    </aside>
+
+    <!-- ======================================================================
+         CENTER PANEL: LIVE ACTIONABLE INTELLIGENCE FEED
+         ====================================================================== -->
+    <section class="panel-center" aria-label="Live Actionable Intelligence Feed">
+      <div class="feed-toolbar">
+        <div class="feed-toolbar-top">
+          <div>
+            <h2 class="feed-title">Live Actionable Intelligence Feed</h2>
+            <p class="feed-sub" id="feed-subtitle">High-edge validated signals matched to anonymized CRM deals · Forced Binary HITL Actions</p>
+          </div>
+          <div class="feed-meta-actions">
+            <span class="feed-dismissed-chip is-hidden" id="dismissed-counter-chip">
+              <span id="dismissed-counter-text">0 dismissed</span>
+              <button type="button" id="btn-restore-dismissed" class="link-btn">Restore</button>
+            </span>
+          </div>
+        </div>
+
+        <!-- Category Filter Pills -->
+        <div class="category-pills" id="category-filters" role="tablist" aria-label="Filter signals by intelligence category">
+          <button type="button" class="cat-pill is-active" data-category="all" role="tab" aria-selected="true">
+            All Edge Signals <span class="cat-count" id="cat-count-all">0</span>
+          </button>
+          <button type="button" class="cat-pill cat-pill-pain" data-category="pain" role="tab" aria-selected="false">
+            Pain · Save Money <span class="cat-count" id="cat-count-pain">0</span>
+          </button>
+          <button type="button" class="cat-pill cat-pill-gain" data-category="gain" role="tab" aria-selected="false">
+            Gain · Growth <span class="cat-count" id="cat-count-gain">0</span>
+          </button>
+          <button type="button" class="cat-pill cat-pill-champion" data-category="champion" role="tab" aria-selected="false">
+            Champion Move <span class="cat-count" id="cat-count-champion">0</span>
+          </button>
+          <button type="button" class="cat-pill cat-pill-blackswan" data-category="black_swan" role="tab" aria-selected="false">
+            Black Swan <span class="cat-count" id="cat-count-black_swan">0</span>
+          </button>
+          <button type="button" class="cat-pill cat-pill-story" data-category="good_story" role="tab" aria-selected="false">
+            Good Story <span class="cat-count" id="cat-count-good_story">0</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Signal Cards List -->
+      <div class="signal-feed-list" id="signal-feed-list" aria-live="polite">
+        <!-- Populated dynamically by intel-app.js -->
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         RIGHT PANEL: CYBERNETIC TELEMETRY & "HAS THE WORLD CHANGED?" RADAR
+         ====================================================================== -->
+    <aside class="panel-right" aria-label="Cybernetic Telemetry and Black Swan Radar">
+      <!-- 1. "Has The World Changed?" Black Swan Radar Card -->
+      <section class="panel-card blackswan-card" id="black-swan-card">
+        <div class="card-kicker-row">
+          <span class="kicker-badge kicker-alert" id="blackswan-status-badge">BLACK SWAN ALERT</span>
+          <span class="kicker-meta" id="blackswan-count-meta">1 Active Shock</span>
+        </div>
+        <h2 class="panel-title">"Has The World Changed?" Radar</h2>
+        <p class="blackswan-headline" id="blackswan-top-headline">
+          Emergency EU Freight Corridor Rerouting &amp; Port Congestion Spike (+38% Delay)
+        </p>
+        <div class="blackswan-exposure-row">
+          <span class="exposure-label">Active Macro Exposure</span>
+          <strong class="exposure-value" id="blackswan-exposure-val">£2.3M exposed</strong>
+        </div>
+        <div class="blackswan-actions">
+          <a href="../gym-vr/" id="btn-blackswan-vr" class="btn-danger-sm" target="_blank" rel="noopener">
+            🎮 Launch VR Black Swan Drill →
+          </a>
+          <a href="../app/" class="btn-secondary-sm" title="Open Macro Override inside Helmsman Live Forecast App">
+            Macro Override →
+          </a>
+        </div>
+      </section>
+
+      <!-- 2. Pain (Save Money) vs. Gain (Growth) Split Meter -->
+      <section class="panel-card" id="pain-gain-card">
+        <div class="panel-header-compact">
+          <h2 class="panel-title">Pain vs. Gain Market Balance</h2>
+          <span class="mono-chip" id="pain-gain-ratio-chip">57% Pain / 43% Gain</span>
+        </div>
+        <div class="split-meter-labels">
+          <span class="label-pain">Pain · Save Money (<strong id="pain-pct-val">57%</strong>)</span>
+          <span class="label-gain">Gain · Growth (<strong id="gain-pct-val">43%</strong>)</span>
+        </div>
+        <div class="split-meter-track" role="img" aria-label="Pain versus Gain percentage split">
+          <div class="split-bar-pain" id="pain-bar-fill" style="width: 57%;"></div>
+          <div class="split-bar-gain" id="gain-bar-fill" style="width: 43%;"></div>
+        </div>
+        <p class="telemetry-note" id="pain-gain-guidance">
+          Buyer environment skews Pain-driven — lead with 90-day payback, EBITDA protection, and risk containment.
+        </p>
+      </section>
+
+      <!-- 3. Noise Blocked vs. Edge Delivered Efficiency Gauge -->
+      <section class="panel-card" id="efficiency-card">
+        <div class="panel-header-compact">
+          <h2 class="panel-title">Jazz Channel Noise Filtration</h2>
+          <span class="mono-chip mono-chip-green" id="enriched-chip">5 Enriched 2nd-Pass</span>
+        </div>
+
+        <div class="gauge-wrap">
+          <svg class="efficiency-svg" viewBox="0 0 220 122" aria-label="Noise filtration efficiency gauge">
+            <path class="gauge-bg-arc" d="M 24 106 A 86 86 0 0 1 196 106" fill="none" stroke-width="14" stroke-linecap="round" />
+            <path class="gauge-fg-arc" id="efficiency-gauge-arc" d="M 24 106 A 86 86 0 0 1 196 106" fill="none" stroke-width="14" stroke-linecap="round" stroke-dasharray="270.18" stroke-dashoffset="40" />
+            <text x="110" y="84" text-anchor="middle" class="gauge-pct-text" id="efficiency-gauge-pct">86%</text>
+            <text x="110" y="104" text-anchor="middle" class="gauge-sub-text">NOISE BLOCKED</text>
+          </svg>
+        </div>
+
+        <div class="telemetry-kpi-grid">
+          <div class="kpi-mini">
+            <span class="kpi-mini-label">Raw Scanned</span>
+            <strong class="kpi-mini-val" id="kpi-raw-scanned">51</strong>
+          </div>
+          <div class="kpi-mini">
+            <span class="kpi-mini-label">Noise Blocked</span>
+            <strong class="kpi-mini-val kpi-val-muted" id="kpi-noise-blocked">44</strong>
+          </div>
+          <div class="kpi-mini">
+            <span class="kpi-mini-label">Edge Delivered</span>
+            <strong class="kpi-mini-val kpi-val-accent" id="kpi-edge-delivered">7</strong>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. Self-Learning Calibration Log -->
+      <section class="panel-card">
+        <div class="panel-header-compact">
+          <h2 class="panel-title">Self-Learning Calibration Log</h2>
+          <span class="mono-chip" id="calibration-count-chip">1</span>
+        </div>
+        <ul class="log-list" id="calibration-log" aria-live="polite">
+          <!-- Populated dynamically -->
+        </ul>
+      </section>
+
+      <!-- 5. HITL Audit Trail -->
+      <section class="panel-card">
+        <div class="panel-header-compact">
+          <h2 class="panel-title">HITL Governance Audit Trail</h2>
+          <div class="audit-actions-mini">
+            <button type="button" id="btn-export-audit" class="btn-ghost-xs" title="Copy Audit Trail JSON to clipboard">Copy JSON</button>
+            <button type="button" id="btn-clear-audit" class="btn-ghost-xs" title="Reset session logs">Reset</button>
+          </div>
+        </div>
+        <ul class="log-list" id="audit-log" aria-live="polite">
+          <!-- Populated dynamically -->
+        </ul>
+      </section>
+    </aside>
+  </main>
+
+  <!-- ==================== MODAL 1: HITL OUTREACH DRAFT WORKBENCH ==================== -->
+  <div class="modal-backdrop is-hidden" id="draft-modal" role="dialog" aria-modal="true" aria-labelledby="draft-modal-title">
+    <div class="modal-dialog modal-lg">
+      <div class="modal-header">
+        <div>
+          <div class="modal-kicker">AGENT 05 · HUMAN-IN-THE-LOOP OUTREACH WORKBENCH</div>
+          <h2 class="modal-title" id="draft-modal-title">Review &amp; Approve Outreach Draft</h2>
+        </div>
+        <button type="button" class="modal-close" id="btn-close-draft-modal" aria-label="Close outreach draft modal">✕</button>
+      </div>
+
+      <div class="modal-body">
+        <div class="hitl-banner">
+          <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+            <path d="m9 12 2 2 4-4" />
+          </svg>
+          <span><strong>Zero Autonomous Sends:</strong> Helmsman Vision drafts executive outreach grounded in live intelligence, but never emails or contacts buyers without explicit human approval.</span>
+        </div>
+
+        <div class="draft-context-strip" id="draft-context-strip">
+          <!-- Filled with Account, Stage, Edge Score, Peer Angle -->
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="draft-subject">Email Subject Line</label>
+          <input type="text" id="draft-subject" class="text-input" />
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="draft-body">Executive Email Body (Editable)</label>
+          <textarea id="draft-body" class="textarea-input" rows="7"></textarea>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="draft-call-opener">30-Second Executive Call Opener (Editable)</label>
+          <textarea id="draft-call-opener" class="textarea-input" rows="3"></textarea>
+        </div>
+      </div>
+
+      <div class="modal-footer">
+        <div class="modal-footer-left">
+          <a href="../gym-vr/" id="draft-modal-vr-link" class="btn-vr-outline" target="_blank" rel="noopener">
+            🎮 Rehearse This Call in VR Gym →
+          </a>
+        </div>
+        <div class="modal-footer-right">
+          <button type="button" id="btn-copy-draft" class="btn-secondary">Copy Package</button>
+          <button type="button" id="btn-approve-draft" class="btn-primary">✓ Approve &amp; Log to Audit Trail</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL 2: INJECT BREAKING NEWS EVENT ==================== -->
+  <div class="modal-backdrop is-hidden" id="injector-modal" role="dialog" aria-modal="true" aria-labelledby="injector-modal-title">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <div>
+          <div class="modal-kicker">LIVE CYBERNETIC PIPELINE TESTER</div>
+          <h2 class="modal-title" id="injector-modal-title">Inject Breaking News Event</h2>
+        </div>
+        <button type="button" class="modal-close" id="btn-close-injector-modal" aria-label="Close breaking news injector">✕</button>
+      </div>
+
+      <form id="injector-form">
+        <div class="modal-body">
+          <p class="modal-intro">
+            Type any breaking prospect, competitor, or macro headline and watch all 5 agents scan, match to your CRM portfolio, run 2nd-pass validation, classify Pain/Gain/Black Swan, and draft a human-approved outreach + VR drill in real time.
+          </p>
+
+          <div class="quick-presets-label">1-Click Executive Examples:</div>
+          <div class="preset-chips" id="injector-presets">
+            <button type="button" class="preset-chip" data-headline="Nordic Steel Corp announces 15% capex cut across Q4 operations" data-channel="fx_markets">Nordic Steel 15% capex cut</button>
+            <button type="button" class="preset-chip" data-headline="ECB surprises with emergency 50bp rate hike &amp; EUR/SEK currency shock" data-channel="fx_markets">ECB 50bp Black Swan shock</button>
+            <button type="button" class="preset-chip" data-headline="VP Operations at Northern Logistics promoted to Chief Operating Officer" data-channel="champion_moves">Champion promoted to COO</button>
+            <button type="button" class="preset-chip" data-headline="Rival enterprise software vendor raises fees 22% after reporting outage" data-channel="competitor_moves">Rival 22% fee hike + outage</button>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="inject-headline">Breaking News Headline</label>
+            <input type="text" id="inject-headline" class="text-input" placeholder="e.g. Nordic Steel Corp announces 15% capex cut" maxlength="160" required />
+          </div>
+
+          <div class="form-row-2">
+            <div class="form-group">
+              <label class="form-label" for="inject-channel">Source Wire / Channel</label>
+              <select id="inject-channel" class="select-input">
+                <option value="reuters_global">Reuters &amp; Global News</option>
+                <option value="fx_markets">Financial Markets &amp; FX</option>
+                <option value="eu_legal">EU Legal &amp; Regulatory</option>
+                <option value="champion_moves">Champion Job Changes</option>
+                <option value="competitor_moves">Competitor Moves</option>
+                <option value="support_finance">Support &amp; Finance Alerts</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="inject-account">Target CRM Account</label>
+              <select id="inject-account" class="select-input">
+                <option value="auto">Auto-Match via Agent 02 (AI)</option>
+                <!-- Populated with 6 anonymized accounts -->
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <div class="modal-footer">
+          <button type="button" id="btn-cancel-injector" class="btn-secondary">Cancel</button>
+          <button type="submit" id="btn-submit-injector" class="btn-primary">⚡ Run 5-Agent Pipeline</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL 3: HITL & CYBERNETIC GOVERNANCE INFO ==================== -->
+  <div class="modal-backdrop is-hidden" id="hitl-modal" role="dialog" aria-modal="true" aria-labelledby="hitl-modal-title">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <div>
+          <div class="modal-kicker">THE HELMSMAN · CYBERNETIC GOVERNANCE</div>
+          <h2 class="modal-title" id="hitl-modal-title">Zero Autonomous Sends · Human-in-the-Loop Guarantee</h2>
+        </div>
+        <button type="button" class="modal-close" id="btn-close-hitl-modal" aria-label="Close governance modal">✕</button>
+      </div>
+      <div class="modal-body">
+        <p class="modal-intro">
+          Grounded in Helmsman Vision's Cybernetic Loop, active intelligence agents continuously scan external and internal feeds to eliminate noise and surface high-edge commercial signals — while keeping executives and sellers strictly in command of every customer interaction.
+        </p>
+        <ul class="governance-list">
+          <li><strong>Forced Binary-Choice HITL:</strong> Every actionable signal requires explicit human approval (<em>Approve &amp; Edit Draft</em>) or dismissal (<em>Dismiss</em>), logged to a timestamped audit trail.</li>
+          <li><strong>2nd-Pass Cybernetic Validation:</strong> High-impact macro and deal signals undergo cross-source verification before reaching your personal Jazz Channel.</li>
+          <li><strong>Self-Learning Noise Calibration:</strong> Your feedback (<em>Spot-On Edge</em>, <em>Too Noisy</em>, <em>Validate Deeper</em>) tunes personal channel weights locally without leaking private customer data.</li>
+          <li><strong>Instant VR Rehearsal Bridge:</strong> Every breaking signal compiles into a live Curveball scenario inside the 3D/WebXR Skills Gym so teams rehearse executive composure before picking up the phone.</li>
+        </ul>
+      </div>
+      <div class="modal-footer">
+        <button type="button" id="btn-ok-hitl-modal" class="btn-primary">Understood</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== TOAST NOTIFICATION ==================== -->
+  <div class="toast-stack" id="toast-stack" aria-live="polite" aria-atomic="true"></div>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="intel-footer">
+    <span>Helmsman Vision · Active Intelligence Agents Command Center (All accounts anonymized · 100% browser-side simulation · Zero autonomous sends)</span>
+    <span class="footer-links">
+      <a href="../index.html">Website</a> ·
+      <a href="../app/">Live App</a> ·
+      <a href="../gym-vr/">VR &amp; FIFA Gym</a> ·
+      <a href="../demo/">Guided Demo</a>
+    </span>
+  </footer>
+
+  <script src="intel-agents.js"></script>
+  <script src="intel-app.js"></script>
+</body>
+</html>
