@@ -1,0 +1,647 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Helmsman App — Executive Pipeline Governance &amp; Steering</title>
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg" />
+  <link rel="stylesheet" href="../tokens.css" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-layout">
+    <!-- Left Executive Sidebar -->
+    <aside class="sidebar">
+      <div class="brand-lockup">
+        <img src="../assets/helmsman-mark.svg" alt="Helmsman App" />
+        <div>
+          <div class="brand-name">HELMSMAN <span>APP</span></div>
+          <div class="brand-sub">v0.2 · EU GDPR</div>
+        </div>
+      </div>
+
+      <!-- 5-Tier Need-to-Know Role Switcher -->
+      <div class="sidebar-section">
+        <div class="sidebar-label">Need-to-Know Role Scope</div>
+        <div id="role-switcher" class="role-switcher">
+          <button class="role-btn active" data-role="exec">
+            <span>Executive / CSO</span><span class="nav-badge tier-badge">L4</span>
+          </button>
+          <button class="role-btn" data-role="country_mgr">
+            <span>Country Manager</span><span class="nav-badge tier-badge">L3</span>
+          </button>
+          <button class="role-btn" data-role="mgr_2nd">
+            <span>2nd-Line Manager</span><span class="nav-badge tier-badge">L2</span>
+          </button>
+          <button class="role-btn" data-role="mgr_1st">
+            <span>1st-Line Manager</span><span class="nav-badge tier-badge">L1</span>
+          </button>
+          <button class="role-btn" data-role="rep">
+            <span>Sales Rep</span><span class="nav-badge tier-badge">L0</span>
+          </button>
+        </div>
+
+        <div id="person-picker-wrap" class="person-picker-wrap">
+          <label for="select-person" class="picker-label">Active Person / Scope</label>
+          <select id="select-person" aria-label="Select Person or Scope"></select>
+          <div id="person-scope-hint" class="picker-hint">Global Steering Scope</div>
+        </div>
+      </div>
+
+      <!-- 7-Module Navigation -->
+      <div class="sidebar-section">
+        <div class="sidebar-label">Platform Modules</div>
+        <nav class="nav-list" aria-label="Platform Modules">
+          <button class="nav-btn active" data-tab="dashboard">
+            <span>1. Role Dashboard</span><span id="badge-pending" class="nav-badge">0</span>
+          </button>
+          <button class="nav-btn" data-tab="changes">
+            <span>2. Daily Changes &amp; Time-Travel</span><span id="badge-changes" class="nav-badge">0</span>
+          </button>
+          <button class="nav-btn" data-tab="deals">
+            <span>3. Deals &amp; Live Status Editor</span><span id="badge-deals" class="nav-badge">0</span>
+          </button>
+          <button class="nav-btn" data-tab="reports">
+            <span>4. Role-Specific Reports</span><span class="nav-badge">PDF</span>
+          </button>
+          <button class="nav-btn" data-tab="setup">
+            <span>5. Products, Team &amp; Health Setup</span><span class="nav-badge">Cfg</span>
+          </button>
+          <button class="nav-btn" data-tab="targets">
+            <span>6. Targets &amp; What-If</span><span class="nav-badge">Sim</span>
+          </button>
+          <button class="nav-btn" data-tab="governance">
+            <span>7. Data Quality, CSV &amp; Audit</span><span id="badge-hygiene" class="nav-badge">0</span>
+          </button>
+        </nav>
+      </div>
+
+      <div class="sidebar-footer">
+        <button id="btn-export-brief" class="primary" style="width:100%;">Open Role Report (PDF)</button>
+        <button id="btn-theme" style="width:100%;">Switch to K-Vision Light</button>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <main class="main-area">
+      <!-- Top Status & Global Filter Bar -->
+      <header class="topbar">
+        <div class="status-chip">
+          <span class="dot-live"></span>
+          <span id="health-line">Connecting to Helmsman SQLite backend...</span>
+        </div>
+        <div class="controls">
+          <select id="filter-region" aria-label="Filter Region"></select>
+          <select id="filter-bu" aria-label="Filter Business Unit"></select>
+          <button id="btn-macro">Black Swan Override: OFF</button>
+        </div>
+      </header>
+
+      <!-- Top Time-Travel & Baseline Control Bar -->
+      <section class="timetravel-bar" aria-label="Time-Travel and Baseline Controls">
+        <div class="tt-left">
+          <span class="tt-date-pill">
+            <span class="tt-label">As of:</span>
+            <strong id="tt-active-date" class="mono">Loading...</strong>
+          </span>
+          <span id="tt-baseline-pill" class="tt-meta-pill mono">Baseline: —</span>
+        </div>
+        <div class="tt-controls">
+          <button id="btn-roll-back-1" class="tt-btn" title="Roll backward 1 day">&minus;1 Day</button>
+          <button id="btn-roll-fwd-1" class="tt-btn" title="Simulate forward 1 day">+1 Day</button>
+          <button id="btn-roll-fwd-7" class="tt-btn" title="Simulate forward 7 days">+7 Days</button>
+          <select id="select-as-of-date" aria-label="Jump to date" title="Jump to any available date"></select>
+          <button id="btn-lock-baseline-top" class="primary tt-btn">Lock Baseline</button>
+        </div>
+      </section>
+
+      <!-- Need-to-Know Scope Banner -->
+      <section id="scope-banner" class="scope-banner" aria-label="Need-to-Know Visibility Scope">
+        <div class="scope-banner-head">
+          <div class="scope-identity">
+            <span id="scope-role-badge" class="pill INFO">L4 · Executive / CSO</span>
+            <strong id="scope-person-name">Global Executive</strong>
+          </div>
+          <div id="scope-resp-tags" class="scope-tags"></div>
+        </div>
+        <div class="scope-banner-grid">
+          <div class="scope-col visible-col">
+            <span class="scope-col-label">Visible (Need-to-Know)</span>
+            <span id="scope-visible-text" class="scope-col-val">Loading active scope...</span>
+          </div>
+          <div class="scope-col hidden-col">
+            <span class="scope-col-label">Hidden (Privacy &amp; Least Privilege)</span>
+            <span id="scope-hidden-text" class="scope-col-val">Private rep coaching notes &amp; out-of-scope territories protected.</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- =============================================================== -->
+      <!-- TAB 1: ROLE DASHBOARD                                           -->
+      <!-- =============================================================== -->
+      <section id="tab-dashboard" class="tab-panel">
+        <div class="page-header">
+          <div>
+            <h1 id="cockpit-title">Executive Steering Cockpit &amp; Action Engine</h1>
+            <p id="cockpit-subtitle">Live SQLite-backed GAP diagnostics, Pipeline Health Index, and human-approved actions.</p>
+          </div>
+          <div class="header-pills">
+            <span id="role-scope-pill" class="pill INFO">Role: Executive / CSO</span>
+          </div>
+        </div>
+
+        <!-- 4 Executive KPI Cards -->
+        <div id="kpi-grid" class="grid grid-4" style="margin-bottom:16px;"></div>
+
+        <!-- 1st-of-Month Baseline vs Current Waterfall Bridge -->
+        <div class="card" style="margin-bottom:16px;">
+          <div class="card-head-row">
+            <div>
+              <h3>1st-of-Month Baseline vs. Current Pipeline Bridge</h3>
+              <div id="bridge-subtitle" class="kpi-sub">Comparing locked month-start baseline against active simulation date.</div>
+            </div>
+            <span id="bridge-delta-pill" class="pill INFO">Net Delta: —</span>
+          </div>
+          <div id="waterfall-chart" class="chart-wrap"></div>
+          <div id="bridge-metrics" class="bridge-strip"></div>
+        </div>
+
+        <!-- Trajectory Chart + Role-Scoped Rollup -->
+        <div class="grid grid-2" style="margin-bottom:16px;">
+          <div class="card">
+            <div class="card-head-row">
+              <div>
+                <h3 id="trajectory-title">Pipeline Trajectory vs. Target</h3>
+                <div id="trajectory-sub" class="kpi-sub">Daily time-travel progression &amp; 12-week snapshots</div>
+              </div>
+              <div class="seg-toggle" role="group" aria-label="Trajectory Mode">
+                <button id="btn-traj-daily" class="seg-btn active" type="button">Daily</button>
+                <button id="btn-traj-weekly" class="seg-btn" type="button">12-Week</button>
+              </div>
+            </div>
+            <div id="trajectory-chart" class="chart-wrap"></div>
+          </div>
+
+          <div class="card">
+            <div class="card-head-row">
+              <div>
+                <h3 id="rollup-title">Role-Scoped Rollup &amp; Mix</h3>
+                <div class="kpi-sub">Filtered strictly to your active Need-to-Know responsibility scope</div>
+              </div>
+              <div class="seg-toggle" role="group" aria-label="Rollup View">
+                <button class="seg-btn active" data-rollup-view="team" type="button">Team / Scope</button>
+                <button class="seg-btn" data-rollup-view="regions" type="button">Regions</button>
+                <button class="seg-btn" data-rollup-view="products" type="button">Products</button>
+              </div>
+            </div>
+            <div style="overflow-x:auto;">
+              <table id="rollup-table"></table>
+            </div>
+          </div>
+        </div>
+
+        <!-- Forced Binary-Choice HITL Actions + Stage Funnel & Health Breakdown -->
+        <div class="grid grid-2">
+          <div class="card">
+            <div class="card-head-row">
+              <h3>Forced Binary-Choice Action Queue (Persisted HITL)</h3>
+              <span id="actions-count-pill" class="pill INFO">0 pending</span>
+            </div>
+            <div id="actions-list"></div>
+          </div>
+
+          <div class="card">
+            <h3>Open Stage Funnel</h3>
+            <div id="stages-bars"></div>
+
+            <h4>Pipeline Health Components</h4>
+            <div id="health-components" class="health-comp-grid"></div>
+
+            <h4>Top Weighted Contributors (Active Scope)</h4>
+            <div style="overflow-x:auto;">
+              <table id="reps-table"></table>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =============================================================== -->
+      <!-- TAB 2: DAILY CHANGES & TIME-TRAVEL                              -->
+      <!-- =============================================================== -->
+      <section id="tab-changes" class="tab-panel hidden">
+        <div class="page-header">
+          <div>
+            <h1>Daily Changes Ledger &amp; Time-Travel Simulator</h1>
+            <p>Roll forward or backward day-by-day, freeze monthly baselines, and audit every pipeline movement.</p>
+          </div>
+          <span id="changes-total-pill" class="pill INFO">0 changes</span>
+        </div>
+
+        <div class="grid grid-2" style="margin-bottom:16px;">
+          <!-- Interactive Roll Forward / Backward Simulator -->
+          <div class="card">
+            <h3>Roll Forward / Backward Simulator</h3>
+            <p class="kpi-sub">Adjust daily transition rates and roll the pipeline clock forward or backward without losing Day 0 data.</p>
+
+            <div class="sim-sliders">
+              <div class="slider-row">
+                <label for="sim-win-rate">Win Rate %: <strong id="lbl-sim-win" class="mono">20%</strong></label>
+                <input id="sim-win-rate" type="range" min="5" max="60" step="1" value="20" />
+              </div>
+              <div class="slider-row">
+                <label for="sim-slip-rate">Close-Date Slip Rate %: <strong id="lbl-sim-slip" class="mono">15%</strong></label>
+                <input id="sim-slip-rate" type="range" min="0" max="50" step="1" value="15" />
+              </div>
+              <div class="slider-row">
+                <label for="sim-stage-adv">Stage Advance Rate %: <strong id="lbl-sim-adv" class="mono">25%</strong></label>
+                <input id="sim-stage-adv" type="range" min="5" max="60" step="1" value="25" />
+              </div>
+              <div class="slider-row">
+                <label for="sim-new-deals">New Deals / Day: <strong id="lbl-sim-new" class="mono">2</strong></label>
+                <input id="sim-new-deals" type="range" min="0" max="10" step="1" value="2" />
+              </div>
+            </div>
+
+            <div class="btn-row" style="margin-top:14px;">
+              <button id="btn-sim-back-1">&minus;1 Day</button>
+              <button id="btn-sim-fwd-1" class="primary">Roll +1 Day</button>
+              <button id="btn-sim-fwd-7" class="primary">Roll +7 Days</button>
+              <button id="btn-sim-reset" class="danger-outline">Reset to Day 1</button>
+            </div>
+            <div id="sim-status-banner" class="banner success hidden" style="margin-top:12px;"></div>
+          </div>
+
+          <!-- Locked Baseline Checkpoints -->
+          <div class="card">
+            <h3>Locked Baseline Checkpoints</h3>
+            <p class="kpi-sub">Freeze any date (e.g., 1st of Month or Quarter Start) to power the Baseline vs. Current Waterfall Bridge.</p>
+
+            <div class="checkpoint-form">
+              <input id="cp-label-input" type="text" placeholder="e.g., 2026-01-01 · 1st of Month Baseline" />
+              <input id="cp-date-input" type="date" aria-label="Checkpoint Date" />
+              <button id="btn-create-checkpoint" class="primary">Lock Current Date as Baseline</button>
+            </div>
+
+            <div style="overflow-x:auto;margin-top:12px;">
+              <table id="checkpoints-table"></table>
+            </div>
+          </div>
+        </div>
+
+        <!-- Day-by-Day Change Ledger -->
+        <div class="card">
+          <div class="card-head-row">
+            <div>
+              <h3>Day-by-Day Change Ledger (Scoped to Active Role)</h3>
+              <div class="kpi-sub">Every live deal status edit and simulated daily movement, grouped chronologically.</div>
+            </div>
+            <div class="controls">
+              <input id="changes-date-from" type="date" aria-label="Date from" />
+              <span class="kpi-sub">to</span>
+              <input id="changes-date-to" type="date" aria-label="Date to" />
+              <button id="btn-filter-changes">Apply Range</button>
+              <button id="btn-clear-changes-filter">All Days</button>
+            </div>
+          </div>
+          <div id="changes-ledger" class="ledger-list"></div>
+        </div>
+      </section>
+
+      <!-- =============================================================== -->
+      <!-- TAB 3: DEALS & LIVE STATUS EDITOR                               -->
+      <!-- =============================================================== -->
+      <section id="tab-deals" class="tab-panel hidden">
+        <div class="page-header">
+          <div>
+            <h1>Active Deals &amp; Live Status Editor</h1>
+            <p>Update stage, probability, amount, close date, or Win/Lost status — recalculates KPIs and logs to Daily Changes immediately.</p>
+          </div>
+          <span id="deals-scope-count" class="pill INFO">0 deals</span>
+        </div>
+
+        <div class="grid grid-2 deals-layout">
+          <div class="card" style="overflow-x:auto;">
+            <div class="card-head-row" style="margin-bottom:10px;">
+              <h3>Scoped Opportunities</h3>
+              <div class="controls">
+                <input id="deals-search" type="text" placeholder="Search CRM ID, account, rep..." style="min-width:200px;" />
+                <select id="deals-stage-filter" aria-label="Filter by stage">
+                  <option value="ALL">All Stages</option>
+                </select>
+                <label class="inline-check">
+                  <input id="deals-flagged-only" type="checkbox" />
+                  <span>Anomalies only</span>
+                </label>
+              </div>
+            </div>
+            <table id="deals-table"></table>
+          </div>
+
+          <div class="card">
+            <h3>Pre-1:1 Meeting Checklist ("All Ducks in a Line")</h3>
+            <p class="kpi-sub">Auto-generated from active scope GAP, stale/slipped deals, and probability anomalies.</p>
+            <div id="prep-checklist" style="margin-top:8px;"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =============================================================== -->
+      <!-- TAB 4: ROLE-SPECIFIC REPORTS                                    -->
+      <!-- =============================================================== -->
+      <section id="tab-reports" class="tab-panel hidden">
+        <div class="page-header">
+          <div>
+            <h1>Role-Specific Report Studio</h1>
+            <p>Generate Need-to-Know reports tailored by management tier and responsibility scope — preview inline or open printable PDF.</p>
+          </div>
+        </div>
+
+        <div class="card" style="margin-bottom:16px;">
+          <h3>Configure Report Format &amp; Responsibility Scope</h3>
+          <div class="report-controls-grid">
+            <div class="form-field">
+              <label for="report-role-select">Report Template / Role Tier</label>
+              <select id="report-role-select">
+                <option value="exec">Format D — Executive / CSO Brief (L4)</option>
+                <option value="country_mgr">Format C — Country Manager Commercial Report (L3)</option>
+                <option value="mgr_2nd">Format B — 2nd-Line Manager Rollup Report (L2)</option>
+                <option value="mgr_1st">Format A — 1st-Line Manager Coaching &amp; Triage Report (L1)</option>
+                <option value="rep">Personal Action Sheet &amp; Pre-1:1 Brief (L0)</option>
+              </select>
+            </div>
+            <div class="form-field">
+              <label for="report-person-select">Person / Responsibility Scope</label>
+              <select id="report-person-select"></select>
+            </div>
+            <div class="report-actions">
+              <button id="btn-generate-report" class="primary">Generate Inline Preview</button>
+              <button id="btn-open-report-html">Open Printable / PDF Report</button>
+            </div>
+          </div>
+        </div>
+
+        <div id="report-preview-card" class="card">
+          <div id="report-preview-body">
+            <p class="kpi-sub">Select a role template and scope, then click <strong>Generate Inline Preview</strong>.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- =============================================================== -->
+      <!-- TAB 5: PRODUCTS, TEAM & HEALTH SETUP                            -->
+      <!-- =============================================================== -->
+      <section id="tab-setup" class="tab-panel hidden">
+        <div class="page-header">
+          <div>
+            <h1>Products, Team &amp; Company Health Rules Setup</h1>
+            <p>Configure in-house strategic products, sales hierarchy targets, and company pipeline health thresholds.</p>
+          </div>
+        </div>
+
+        <!-- Card 1: Company Pipeline Health Rules -->
+        <div class="card" style="margin-bottom:16px;">
+          <div class="card-head-row">
+            <div>
+              <h3>1. Company Pipeline Health Rules (0–100 Health Index)</h3>
+              <div class="kpi-sub">Changes save to SQLite and immediately recalculate Pipeline Health Score across all roles.</div>
+            </div>
+            <button id="btn-save-health-rules" class="primary">Save Health Rules &amp; Recalculate</button>
+          </div>
+          <div id="health-rules-form" class="rules-grid"></div>
+        </div>
+
+        <!-- Card 2: In-House Product Catalog -->
+        <div class="card" style="margin-bottom:16px;">
+          <div class="card-head-row">
+            <div>
+              <h3>2. In-House Product Catalog</h3>
+              <div id="products-summary-sub" class="kpi-sub">Tag proprietary in-house products to track strategic product mix %.</div>
+            </div>
+            <div class="controls">
+              <input id="products-search" type="text" placeholder="Filter products..." />
+              <button id="btn-save-products" class="primary">Save Product Catalog</button>
+            </div>
+          </div>
+          <div style="overflow-x:auto;max-height:380px;overflow-y:auto;">
+            <table id="products-setup-table"></table>
+          </div>
+        </div>
+
+        <!-- Card 3: Sales People & Targets -->
+        <div class="card">
+          <div class="card-head-row">
+            <div>
+              <h3>3. Sales People, Hierarchy &amp; Annual Targets</h3>
+              <div id="people-summary-sub" class="kpi-sub">Edit individual annual quotas and 1st/2nd-line manager reporting assignments.</div>
+            </div>
+            <div class="controls">
+              <input id="people-search" type="text" placeholder="Filter by name, role, country..." />
+              <button id="btn-save-sales-people" class="primary">Save Sales People &amp; Targets</button>
+            </div>
+          </div>
+          <div style="overflow-x:auto;max-height:420px;overflow-y:auto;">
+            <table id="sales-people-table"></table>
+          </div>
+        </div>
+      </section>
+
+      <!-- =============================================================== -->
+      <!-- TAB 6: TARGETS & WHAT-IF                                        -->
+      <!-- =============================================================== -->
+      <section id="tab-targets" class="tab-panel hidden">
+        <div class="page-header">
+          <div>
+            <h1>Target Plan Editor &amp; Strategic What-If Simulator</h1>
+            <p>Enter real regional quotas (persisted to SQLite) and stress-test coverage vs. team burnout.</p>
+          </div>
+        </div>
+
+        <div class="grid grid-2">
+          <div class="card">
+            <h3>Editable Regional Targets (GBP)</h3>
+            <p class="kpi-sub">Updating targets recalculates GAP, Traffic Lights, and Recommender Actions immediately.</p>
+            <div id="targets-form" style="margin-top:12px;display:flex;flex-direction:column;gap:10px;"></div>
+            <div class="btn-row">
+              <button id="btn-save-targets" class="primary">Save Targets to SQLite</button>
+            </div>
+          </div>
+
+          <div class="card">
+            <h3>Strategic What-If Simulator (Live Backend Math)</h3>
+            <label style="display:block;font-size:13px;margin-top:8px;">Pipeline Coverage Multiplier: <strong id="lbl-cov" class="mono">4.6x</strong></label>
+            <input id="sl-cov" type="range" min="2.5" max="6.5" step="0.1" value="4.6" style="width:100%;" />
+            <label style="display:block;font-size:13px;margin-top:12px;">Negotiate-to-Win Conversion Lift: <strong id="lbl-win" class="mono">0%</strong></label>
+            <input id="sl-win" type="range" min="-10" max="20" step="1" value="0" style="width:100%;" />
+            <label style="display:block;font-size:13px;margin-top:12px;">Raw Call Pressure Multiplier: <strong id="lbl-call" class="mono">1.0x</strong></label>
+            <input id="sl-call" type="range" min="0.8" max="3.0" step="0.1" value="1.0" style="width:100%;" />
+            <div id="whatif-output" style="margin-top:16px;"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =============================================================== -->
+      <!-- TAB 7: DATA QUALITY, CSV & AUDIT                                -->
+      <!-- =============================================================== -->
+      <section id="tab-governance" class="tab-panel hidden">
+        <div class="page-header">
+          <div>
+            <h1>Data Quality Gate, CSV Import Wizard &amp; EU Audit Trail</h1>
+            <p>Deterministic imputation protection, 30-second customer CSV hygiene audits, immutable snapshots, and GDPR audit trail.</p>
+          </div>
+          <div class="controls">
+            <button id="btn-reset-baseline">Reset to Canonical Dataset</button>
+          </div>
+        </div>
+
+        <!-- Section A: Data Quality Gate -->
+        <div id="quality-summary" class="grid grid-4" style="margin-bottom:16px;"></div>
+        <div class="grid grid-2" style="margin-bottom:16px;">
+          <div class="card" style="overflow-x:auto;">
+            <h3>Top Probability Anomalies (Coaching &amp; Forecast Risk)</h3>
+            <table id="anomalies-table"></table>
+          </div>
+          <div class="card" style="overflow-x:auto;">
+            <h3>Phantom Closed-Lost Stripped &amp; Human-Review Queue</h3>
+            <table id="phantom-table"></table>
+            <h4>Ambiguous Country Fields (Flagged — Never Guessed)</h4>
+            <table id="country-review-table"></table>
+          </div>
+        </div>
+
+        <!-- Section B: Customer CSV Import Mapping Wizard -->
+        <div class="card" style="margin-bottom:16px;">
+          <h3>Customer CSV Import Mapping Wizard</h3>
+          <p class="kpi-sub">Upload any CRM CSV export or test immediately with our sample messy Nordic Pilot dataset.</p>
+          <div class="btn-row" style="align-items:center;">
+            <input id="csv-file" type="file" accept=".csv,text/csv" />
+            <button id="btn-load-sample" class="primary">Load Sample Messy Nordic Pilot CSV</button>
+          </div>
+          <div id="import-status-banner" class="banner success hidden" style="margin-top:12px;"></div>
+
+          <div id="mapping-card" class="hidden" style="margin-top:14px;padding-top:14px;border-top:1px solid var(--hv-border);">
+            <h4>Step 2 — Confirm Auto-Detected Column Mapping (<span id="preview-meta"></span>)</h4>
+            <div id="mapping-grid" class="mapping-grid"></div>
+            <h4>5-Row Raw Preview</h4>
+            <div style="overflow-x:auto;"><table id="preview-table"></table></div>
+            <div class="btn-row">
+              <button id="btn-ingest-csv" class="primary">Step 3 — Ingest Snapshot &amp; Run Hygiene Gate</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Section C: Snapshot History & Governance Audit Trail -->
+        <div class="card" style="margin-bottom:16px;overflow-x:auto;">
+          <h3>Uploaded Pipeline Snapshots</h3>
+          <table id="snapshots-table"></table>
+        </div>
+        <div class="card" style="overflow-x:auto;">
+          <div class="card-head-row">
+            <h3>Governance &amp; HITL Audit Log</h3>
+            <span id="badge-audit" class="pill INFO">0 entries</span>
+          </div>
+          <table id="audit-table"></table>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- HITL Editable Draft Modal -->
+  <div id="draft-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal">
+      <h3 id="modal-title" style="margin-top:0;">Review &amp; Approve HITL Draft</h3>
+      <label for="modal-subject">Subject</label>
+      <input id="modal-subject" type="text" />
+      <label for="modal-body">Editable Action Draft</label>
+      <textarea id="modal-body" rows="6"></textarea>
+      <label for="modal-feedback">Self-Learning Feedback Note (Optional)</label>
+      <input id="modal-feedback" type="text" placeholder="e.g., Valid anomaly; scheduled co-visit with Nordic CFO" />
+      <div class="btn-row" style="justify-content:flex-end;">
+        <button id="modal-cancel">Cancel</button>
+        <button id="modal-approve" class="primary">Approve &amp; Persist to Audit Log</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Live Deal Status Editor Modal -->
+  <div id="deal-edit-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="deal-modal-title">
+    <div class="modal">
+      <div class="card-head-row" style="margin-bottom:8px;">
+        <div>
+          <h3 id="deal-modal-title" style="margin:0;">Update Deal Status</h3>
+          <div id="deal-modal-sub" class="kpi-sub"></div>
+        </div>
+        <span id="deal-modal-crm-pill" class="pill INFO mono">CRM-ID</span>
+      </div>
+
+      <div class="modal-grid-2">
+        <div>
+          <label for="deal-edit-stage">Sales Stage</label>
+          <select id="deal-edit-stage">
+            <option value="Opportunity Identified">Opportunity Identified</option>
+            <option value="Opportunity Qualified">Opportunity Qualified</option>
+            <option value="Influence & Develop">Influence &amp; Develop</option>
+            <option value="Prepare & Bid">Prepare &amp; Bid</option>
+            <option value="Negotiate to Win">Negotiate to Win</option>
+            <option value="Closed Won">Closed Won</option>
+            <option value="Closed Lost">Closed Lost</option>
+          </select>
+        </div>
+        <div>
+          <label for="deal-edit-grouping">Deal Status (Sales Grouping)</label>
+          <select id="deal-edit-grouping">
+            <option value="Open">Open</option>
+            <option value="Won">Won</option>
+            <option value="Lost">Lost</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="modal-grid-3">
+        <div>
+          <label for="deal-edit-prob">Probability (%)</label>
+          <input id="deal-edit-prob" type="number" min="0" max="100" step="1" class="mono" />
+        </div>
+        <div>
+          <label for="deal-edit-amount">Deal Amount (GBP)</label>
+          <input id="deal-edit-amount" type="number" min="0" step="1000" class="mono" />
+        </div>
+        <div>
+          <label for="deal-edit-close">Expected Close Date</label>
+          <input id="deal-edit-close" type="date" />
+        </div>
+      </div>
+
+      <div id="deal-edit-preview" class="deal-preview-box"></div>
+
+      <label for="deal-edit-note">Change Note / Context (Recorded in Daily Change Ledger)</label>
+      <input id="deal-edit-note" type="text" placeholder="e.g., Buyer CFO signed commercial review; advancing stage" />
+
+      <div class="btn-row" style="justify-content:flex-end;margin-top:14px;">
+        <button id="deal-modal-cancel">Cancel</button>
+        <button id="deal-modal-save" class="primary">Save Deal &amp; Recalculate Pipeline</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Lock Baseline Modal -->
+  <div id="baseline-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="baseline-modal-title">
+    <div class="modal" style="max-width:480px;">
+      <h3 id="baseline-modal-title" style="margin-top:0;">Lock Baseline Checkpoint</h3>
+      <p class="kpi-sub">Freeze the pipeline state on this date so every future change is measured in the Baseline vs. Current Waterfall Bridge.</p>
+      <label for="bm-label">Checkpoint Label</label>
+      <input id="bm-label" type="text" placeholder="e.g., 2026-01-01 · 1st of Month Baseline" />
+      <label for="bm-date">Checkpoint Date</label>
+      <input id="bm-date" type="date" />
+      <div class="btn-row" style="justify-content:flex-end;margin-top:14px;">
+        <button id="bm-cancel">Cancel</button>
+        <button id="bm-confirm" class="primary">Lock Baseline Checkpoint</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+
+  <script src="api-shim.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
