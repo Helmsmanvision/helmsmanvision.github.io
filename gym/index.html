@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Helmsman Vision — Adaptive AI Skills Gym (Challenger + EASI + Outliers)</title>
+  <meta name="description" content="Executive B2B sales simulation combining Challenger Sale methodology, EASI behavioral profiling, and statistical Black Swan outlier drills. Advisory coaching only." />
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../tokens.css" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- ==================== TOP EXECUTIVE HEADER ==================== -->
+  <header class="gym-topbar" role="banner">
+    <div class="topbar-left">
+      <a class="brand-lockup" href="../index.html" aria-label="Helmsman Vision Home">
+        <img src="../assets/helmsman-mark.svg" alt="Helmsman Vision Mark" class="brand-mark" width="34" height="34" />
+        <div class="brand-copy">
+          <div class="brand-title">HELMSMAN VISION <span class="brand-sep">·</span> <span class="brand-accent">ADAPTIVE AI SKILLS GYM</span></div>
+          <div class="brand-sub">Challenger Sale × EASI Profiling × Statistical Outlier Drills</div>
+        </div>
+      </a>
+    </div>
+
+    <nav class="topbar-nav" aria-label="Primary Navigation">
+      <a href="../index.html" class="nav-link">← Website</a>
+      <a href="../app/" class="nav-link">Live App</a>
+      <a href="../demo/" class="nav-link">Guided Demo</a>
+    </nav>
+
+    <div class="topbar-right">
+      <button type="button" id="btn-guardrail-pill" class="guardrail-pill" title="EU AI Act Advisory Coaching Guarantee — click to view details">
+        <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+          <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+          <path d="m9 12 2 2 4-4"/>
+        </svg>
+        <span>Coaching Only · Zero Automated HR</span>
+      </button>
+
+      <button type="button" id="btn-theme-toggle" class="theme-toggle" aria-label="Switch color theme" title="Toggle between Helmsman Dark and K-Vision Light">
+        <span class="theme-dot" aria-hidden="true"></span>
+        <span id="theme-toggle-label">Helmsman Dark</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- ==================== 3-PANE INTERACTIVE WORKSPACE ==================== -->
+  <div class="gym-workspace">
+    <!-- ========== LEFT PANEL: SCENARIO, EASI & OUTLIER COMPOSER ========== -->
+    <aside class="pane pane-left" aria-label="Scenario, EASI and Outlier Composer">
+      <div class="pane-header">
+        <div>
+          <span class="eyebrow">1 · Simulation Composer</span>
+          <h2>Scenario, EASI &amp; Outliers</h2>
+        </div>
+        <span class="pill pill-accent" id="composer-turn-pill">Turn 1 / 4</span>
+      </div>
+
+      <!-- Deal Context -->
+      <section class="composer-card">
+        <label for="select-deal" class="field-label">Anonymized Enterprise Deal Context</label>
+        <select id="select-deal" class="hv-select" aria-label="Select anonymized deal context"></select>
+        <div id="deal-meta-strip" class="deal-meta-strip"></div>
+      </section>
+
+      <!-- Rep EASI Profile -->
+      <section class="composer-card">
+        <div class="field-label-row">
+          <span class="field-label">Your Rep EASI Color</span>
+          <span class="field-hint" id="rep-easi-tag">Yellow · Influence</span>
+        </div>
+        <div class="easi-chip-grid" id="rep-easi-chips" role="radiogroup" aria-label="Your Rep EASI Color">
+          <button type="button" class="easi-chip easi-red" data-color="red" role="radio" aria-checked="false">
+            <span class="easi-swatch"></span>
+            <span class="easi-name">Red</span>
+            <span class="easi-code">Driver</span>
+          </button>
+          <button type="button" class="easi-chip easi-yellow active" data-color="yellow" role="radio" aria-checked="true">
+            <span class="easi-swatch"></span>
+            <span class="easi-name">Yellow</span>
+            <span class="easi-code">Inspire</span>
+          </button>
+          <button type="button" class="easi-chip easi-green" data-color="green" role="radio" aria-checked="false">
+            <span class="easi-swatch"></span>
+            <span class="easi-name">Green</span>
+            <span class="easi-code">Steady</span>
+          </button>
+          <button type="button" class="easi-chip easi-blue" data-color="blue" role="radio" aria-checked="false">
+            <span class="easi-swatch"></span>
+            <span class="easi-name">Blue</span>
+            <span class="easi-code">Analytic</span>
+          </button>
+        </div>
+        <div id="rep-easi-summary" class="easi-mini-note"></div>
+      </section>
+
+      <!-- Buyer EASI & Challenger Role -->
+      <section class="composer-card">
+        <div class="field-label-row">
+          <span class="field-label">Buyer EASI Color</span>
+          <span class="field-hint" id="buyer-easi-tag">Blue · Analytical</span>
+        </div>
+        <div class="easi-chip-grid" id="buyer-easi-chips" role="radiogroup" aria-label="Buyer EASI Color">
+          <button type="button" class="easi-chip easi-red" data-color="red" role="radio" aria-checked="false">
+            <span class="easi-swatch"></span>
+            <span class="easi-name">Red</span>
+            <span class="easi-code">Driver</span>
+          </button>
+          <button type="button" class="easi-chip easi-yellow" data-color="yellow" role="radio" aria-checked="false">
+            <span class="easi-swatch"></span>
+            <span class="easi-name">Yellow</span>
+            <span class="easi-code">Inspire</span>
+          </button>
+          <button type="button" class="easi-chip easi-green" data-color="green" role="radio" aria-checked="false">
+            <span class="easi-swatch"></span>
+            <span class="easi-name">Green</span>
+            <span class="easi-code">Steady</span>
+          </button>
+          <button type="button" class="easi-chip easi-blue active" data-color="blue" role="radio" aria-checked="true">
+            <span class="easi-swatch"></span>
+            <span class="easi-name">Blue</span>
+            <span class="easi-code">Analytic</span>
+          </button>
+        </div>
+
+        <label for="select-archetype" class="field-label" style="margin-top: 12px;">Challenger Buyer Archetype</label>
+        <select id="select-archetype" class="hv-select" aria-label="Select Challenger buyer archetype"></select>
+      </section>
+
+      <!-- Statistical Outlier & Black Swan Engine -->
+      <section class="composer-card outlier-card">
+        <div class="field-label-row">
+          <span class="field-label">Statistical Outlier &amp; Black Swan Engine</span>
+          <span id="outlier-tier-badge" class="tier-pill tier-baseline">Baseline</span>
+        </div>
+
+        <label for="select-distribution" class="sr-only">Statistical Distribution</label>
+        <select id="select-distribution" class="hv-select" aria-label="Select statistical distribution">
+          <option value="normal">Normal (Gaussian · μ=0, σ=1)</option>
+          <option value="lognormal">Lognormal (Right-Skew · σ=0.70)</option>
+          <option value="weibull">Weibull (Escalating Hazard · k=1.55)</option>
+          <option value="kappa" selected>Kappa (4-Param Heavy Tail · Hosking)</option>
+        </select>
+
+        <!-- Live Interactive SVG Probability Density Curve -->
+        <div class="curve-frame" id="outlier-curve-wrap">
+          <svg id="outlier-svg" viewBox="0 0 320 128" role="img" aria-label="Probability density curve with sampled outlier marker"></svg>
+          <div class="curve-stats-row">
+            <span id="outlier-stat-x" class="mono-stat">x = 1.42</span>
+            <span id="outlier-stat-pct" class="mono-stat">p84.2</span>
+            <span id="outlier-stat-params" class="mono-stat-muted">k=-0.22, h=0.25</span>
+          </div>
+        </div>
+
+        <div id="outlier-shock-preview" class="shock-preview"></div>
+
+        <button type="button" id="btn-roll-outlier" class="btn btn-secondary btn-full">
+          <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/>
+          </svg>
+          <span>Roll New Outlier Shock</span>
+        </button>
+      </section>
+
+      <!-- Primary Simulation CTA -->
+      <button type="button" id="btn-start-sim" class="btn btn-primary btn-full btn-lg">
+        <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+          <polygon points="6 4 20 12 6 20 6 4"/>
+        </svg>
+        <span id="btn-start-label">Start / Reset 4-Turn Simulation</span>
+      </button>
+    </aside>
+
+    <!-- ========== CENTER PANEL: LIVE ROLEPLAY ARENA + FIFA REPLAY ========== -->
+    <main class="pane pane-center" aria-label="Live Roleplay Arena and Replay">
+      <!-- Mode Switcher Tabs -->
+      <div class="arena-tabs" role="tablist" aria-label="Gym Views">
+        <button type="button" class="arena-tab active" data-view="live" role="tab" aria-selected="true" id="tab-live">
+          <span>Live Roleplay</span>
+          <span class="tab-badge" id="badge-live-turn">1/4</span>
+        </button>
+        <button type="button" class="arena-tab" data-view="replay" role="tab" aria-selected="false" id="tab-replay">
+          <span>FIFA Replay &amp; Debrief</span>
+          <span class="tab-badge tab-badge-muted" id="badge-replay-state">0 turns</span>
+        </button>
+        <button type="button" class="arena-tab" data-view="history" role="tab" aria-selected="false" id="tab-history">
+          <span>Saved Sessions</span>
+          <span class="tab-badge tab-badge-muted" id="badge-history-count">0</span>
+        </button>
+      </div>
+
+      <!-- ==================== VIEW 1: LIVE ROLEPLAY ==================== -->
+      <div id="view-live" class="arena-view active" role="tabpanel" aria-labelledby="tab-live">
+        <!-- Buyer Persona Header Card -->
+        <section class="persona-header-card" aria-label="Active Buyer Persona">
+          <div class="persona-top-row">
+            <div class="persona-identity">
+              <div id="persona-avatar" class="persona-avatar easi-bg-blue">BC</div>
+              <div>
+                <div class="persona-name-row">
+                  <h1 id="persona-title" class="persona-title">Skeptic CFO · Account 12269</h1>
+                  <span id="persona-archetype-badge" class="pill pill-amber">Blocker</span>
+                  <span id="persona-easi-badge" class="pill easi-pill-blue">Blue Buyer</span>
+                </div>
+                <div id="persona-deal-sub" class="persona-sub">£2.31M · Negotiate-to-Win · Closes in 14d</div>
+              </div>
+            </div>
+
+            <div class="persona-controls">
+              <button type="button" id="btn-tts-toggle" class="btn-icon-pill" aria-pressed="false" title="Toggle buyer voice readout (Web Speech Synthesis)">
+                <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
+                  <path d="M15.54 8.46a5 5 0 0 1 0 7.07"/>
+                  <path d="M19.07 4.93a10 10 0 0 1 0 14.14"/>
+                </svg>
+                <span id="tts-toggle-label">Voice: Off</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- EASI Pairing Cue -->
+          <div id="pairing-cue-bar" class="pairing-cue-bar"></div>
+
+          <!-- Active Outlier / Black Swan Modifier Banner -->
+          <div id="shock-banner" class="shock-banner tier-baseline"></div>
+
+          <!-- 4-Turn Stepper -->
+          <div class="turn-stepper" id="turn-stepper" aria-label="4-Turn Simulation Progress">
+            <div class="step active" data-step="1"><span class="step-num">1</span><span class="step-label">Reframe</span></div>
+            <div class="step" data-step="2"><span class="step-num">2</span><span class="step-label">Discovery</span></div>
+            <div class="step" data-step="3"><span class="step-num">3</span><span class="step-label">Outlier Shock</span></div>
+            <div class="step" data-step="4"><span class="step-num">4</span><span class="step-label">Commit</span></div>
+          </div>
+        </section>
+
+        <!-- Conversation Transcript -->
+        <section class="transcript-panel" id="transcript-panel" aria-label="Roleplay Transcript" aria-live="polite"></section>
+
+        <!-- Post-Session Completion Banner (visible after Turn 4) -->
+        <div id="sim-complete-banner" class="complete-banner hidden">
+          <div>
+            <strong>4-Turn Simulation Complete!</strong>
+            <span id="complete-banner-summary">Your FIFA Replay, Turning Point analysis, and printable coaching debrief are ready.</span>
+          </div>
+          <div class="complete-banner-actions">
+            <button type="button" id="btn-open-replay" class="btn btn-primary">Open FIFA Replay &amp; Debrief</button>
+            <button type="button" id="btn-run-again" class="btn btn-secondary">New Drill</button>
+          </div>
+        </div>
+
+        <!-- Tactical Response Cards + Free-Text / Voice Input -->
+        <section class="response-dock" id="response-dock" aria-label="Your Tactical Response">
+          <div class="dock-header">
+            <span class="field-label">Choose a Tactical Move — or Speak / Type Your Own</span>
+            <span class="field-hint" id="dock-turn-hint">Turn 1 · Establish Challenger Control</span>
+          </div>
+
+          <!-- 3 Tactical Response Cards -->
+          <div id="tactical-cards" class="tactical-cards"></div>
+
+          <!-- Free-Text & Browser Voice Input Bar -->
+          <form id="custom-response-form" class="voice-input-bar" autocomplete="off">
+            <button type="button" id="btn-mic" class="btn-mic" aria-label="Dictate response with microphone" title="Voice dictate via Web Speech API">
+              <svg class="icon-md" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3z"/>
+                <path d="M19 10v2a7 7 0 0 1-14 0v-2"/>
+                <line x1="12" y1="19" x2="12" y2="22"/>
+              </svg>
+            </button>
+            <textarea id="custom-response-input" rows="2" placeholder="Or type / dictate your own Challenger response (e.g., ask an open question, quantify ROI, reframe the risk)..." aria-label="Custom response text"></textarea>
+            <button type="submit" id="btn-send-custom" class="btn btn-primary btn-send">
+              <span>Send</span>
+              <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+                <line x1="22" y1="2" x2="11" y2="13"/>
+                <polygon points="22 2 15 22 11 13 2 9 22 2"/>
+              </svg>
+            </button>
+          </form>
+          <div id="voice-status-line" class="voice-status-line" aria-live="polite"></div>
+        </section>
+      </div>
+
+      <!-- ==================== VIEW 2: FIFA REPLAY & DEBRIEF ==================== -->
+      <div id="view-replay" class="arena-view" role="tabpanel" aria-labelledby="tab-replay">
+        <div id="replay-empty-state" class="empty-state-card">
+          <h3>FIFA Turn-by-Turn Replay Unlocks as You Play</h3>
+          <p>Complete at least one turn (or all 4 turns for the full executive debrief) to scrub momentum swings, inspect EASI blind spots, and print your Coaching Debrief.</p>
+          <button type="button" id="btn-return-live" class="btn btn-primary">Return to Live Roleplay</button>
+        </div>
+
+        <div id="replay-content" class="replay-content hidden">
+          <!-- Match Scoreboard Header -->
+          <div class="replay-scoreboard">
+            <div class="replay-grade-box">
+              <span class="replay-grade" id="replay-grade">A</span>
+              <span class="replay-score-num" id="replay-score-num">84/100</span>
+            </div>
+            <div class="replay-meta">
+              <div class="eyebrow">FIFA-Style Behavioral Match Replay</div>
+              <h2 id="replay-title">Account 12269 — Yellow Rep × Blue Blocker</h2>
+              <div id="replay-subtitle" class="replay-subtitle">Kappa Heavy Tail · Stress Tail (p88.4) · 4 Turns Completed</div>
+            </div>
+            <div class="replay-actions">
+              <button type="button" id="btn-print-debrief" class="btn btn-primary">
+                <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <polyline points="6 9 6 2 18 2 18 9"/>
+                  <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/>
+                  <rect x="6" y="14" width="12" height="8"/>
+                </svg>
+                <span>Print Coaching Debrief</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Interactive Scrubber & Trajectory SVG -->
+          <section class="replay-scrubber-card">
+            <div class="scrubber-top">
+              <div>
+                <span class="field-label">Turn-by-Turn Score Progression</span>
+                <span class="field-hint">Click any turn marker or scrub to replay behavioral telemetry</span>
+              </div>
+              <div class="scrubber-controls">
+                <button type="button" id="btn-replay-prev" class="btn btn-secondary btn-xs" aria-label="Previous turn">← Prev</button>
+                <button type="button" id="btn-replay-auto" class="btn btn-secondary btn-xs">▶ Play</button>
+                <button type="button" id="btn-replay-next" class="btn btn-secondary btn-xs" aria-label="Next turn">Next →</button>
+              </div>
+            </div>
+
+            <div class="replay-chart-wrap">
+              <svg id="replay-chart-svg" viewBox="0 0 640 150" role="img" aria-label="Turn-by-turn score progression chart"></svg>
+            </div>
+
+            <div class="scrubber-pills" id="scrubber-pills"></div>
+          </section>
+
+          <!-- Selected Turn Deep-Dive -->
+          <section class="replay-turn-detail" id="replay-turn-detail"></section>
+
+          <!-- 4 FIFA Highlight Reel Cards -->
+          <section class="highlight-grid" aria-label="Coaching Highlights">
+            <article class="highlight-card highlight-turning">
+              <div class="highlight-kicker">Turning Point</div>
+              <h3 id="hl-turning-title">—</h3>
+              <p id="hl-turning-body">—</p>
+            </article>
+            <article class="highlight-card highlight-best">
+              <div class="highlight-kicker">Best Moment</div>
+              <h3 id="hl-best-title">—</h3>
+              <p id="hl-best-body">—</p>
+            </article>
+            <article class="highlight-card highlight-missed">
+              <div class="highlight-kicker">Missed EASI Cue</div>
+              <h3 id="hl-missed-title">—</h3>
+              <p id="hl-missed-body">—</p>
+            </article>
+            <article class="highlight-card highlight-next">
+              <div class="highlight-kicker">Recommended Next Drill</div>
+              <h3 id="hl-next-title">—</h3>
+              <p id="hl-next-body">—</p>
+              <button type="button" id="btn-load-recommended" class="btn btn-secondary btn-xs" style="margin-top:8px;">Load This Drill →</button>
+            </article>
+          </section>
+
+          <!-- Print-Only Full Transcript & EU AI Act Footer -->
+          <section class="print-only-appendix" id="print-appendix"></section>
+        </div>
+      </div>
+
+      <!-- ==================== VIEW 3: SAVED SESSIONS ==================== -->
+      <div id="view-history" class="arena-view" role="tabpanel" aria-labelledby="tab-history">
+        <div class="history-header">
+          <div>
+            <h2>Saved Local Coaching Sessions</h2>
+            <p class="field-hint">Stored exclusively in your browser's localStorage — never uploaded to HR or CRM.</p>
+          </div>
+          <button type="button" id="btn-clear-history" class="btn btn-secondary btn-xs">Clear Local History</button>
+        </div>
+        <div id="history-list" class="history-list"></div>
+      </div>
+    </main>
+
+    <!-- ========== RIGHT PANEL: LIVE BEHAVIORAL TELEMETRY & GUARDRAIL ========== -->
+    <aside class="pane pane-right" aria-label="Live Behavioral Telemetry and EU AI Act Guardrail">
+      <div class="pane-header">
+        <div>
+          <span class="eyebrow">3 · Real-Time Coaching</span>
+          <h2>Behavioral Telemetry</h2>
+        </div>
+        <span class="pill pill-green" id="telemetry-status-pill">Live</span>
+      </div>
+
+      <!-- Composite Score Ring SVG -->
+      <section class="telemetry-card composite-card">
+        <div class="ring-layout">
+          <div class="ring-wrap">
+            <svg id="composite-ring-svg" viewBox="0 0 120 120" width="112" height="112" role="img" aria-label="Composite behavioral score gauge">
+              <circle class="ring-track" cx="60" cy="60" r="48" />
+              <circle id="ring-progress" class="ring-progress" cx="60" cy="60" r="48" stroke-dasharray="301.59" stroke-dashoffset="105" />
+            </svg>
+            <div class="ring-center">
+              <span id="composite-score-val" class="ring-score">65</span>
+              <span class="ring-label">/ 100</span>
+            </div>
+          </div>
+
+          <div class="ring-summary">
+            <div class="ring-grade-row">
+              <span class="field-label">Composite Readiness</span>
+              <span id="composite-delta" class="delta-badge delta-neutral">—</span>
+            </div>
+            <div id="composite-tier-label" class="composite-tier">Baseline Calibrated</div>
+            <p id="composite-micro-note" class="composite-micro">Balanced across Empathy, Confidence, Listening, and Value Framing.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4 Live Animated Meter Bars -->
+      <section class="telemetry-card meters-card" aria-label="Four Behavioral Dimension Scores">
+        <div class="field-label-row" style="margin-bottom: 10px;">
+          <span class="field-label">4-Dimension Live Meters</span>
+          <span class="field-hint">Turn Δ</span>
+        </div>
+
+        <div class="meter-row" data-metric="empathy">
+          <div class="meter-head">
+            <span class="meter-name">Empathy</span>
+            <div class="meter-nums">
+              <span id="val-empathy" class="meter-val">65</span>
+              <span id="delta-empathy" class="delta-badge delta-neutral">0</span>
+            </div>
+          </div>
+          <div class="meter-track"><div id="bar-empathy" class="meter-fill meter-empathy" style="width:65%"></div></div>
+        </div>
+
+        <div class="meter-row" data-metric="confidence">
+          <div class="meter-head">
+            <span class="meter-name">Confidence</span>
+            <div class="meter-nums">
+              <span id="val-confidence" class="meter-val">65</span>
+              <span id="delta-confidence" class="delta-badge delta-neutral">0</span>
+            </div>
+          </div>
+          <div class="meter-track"><div id="bar-confidence" class="meter-fill meter-confidence" style="width:65%"></div></div>
+        </div>
+
+        <div class="meter-row" data-metric="listening">
+          <div class="meter-head">
+            <span class="meter-name">Listening</span>
+            <div class="meter-nums">
+              <span id="val-listening" class="meter-val">65</span>
+              <span id="delta-listening" class="delta-badge delta-neutral">0</span>
+            </div>
+          </div>
+          <div class="meter-track"><div id="bar-listening" class="meter-fill meter-listening" style="width:65%"></div></div>
+        </div>
+
+        <div class="meter-row" data-metric="valueFraming">
+          <div class="meter-head">
+            <span class="meter-name">Value Framing</span>
+            <div class="meter-nums">
+              <span id="val-valueFraming" class="meter-val">65</span>
+              <span id="delta-valueFraming" class="delta-badge delta-neutral">0</span>
+            </div>
+          </div>
+          <div class="meter-track"><div id="bar-valueFraming" class="meter-fill meter-value" style="width:65%"></div></div>
+        </div>
+      </section>
+
+      <!-- Live EASI Strengths & Growth Watch-out Card -->
+      <section class="telemetry-card easi-pairing-card" id="easi-pairing-card" aria-label="EASI Pairing Intelligence">
+        <div class="field-label-row">
+          <span class="field-label">EASI Pairing Coaching Card</span>
+          <span id="pairing-pill" class="pill pill-accent">Yellow × Blue</span>
+        </div>
+        <div id="easi-pairing-body" class="easi-pairing-body"></div>
+      </section>
+
+      <!-- Strict EU AI Act & GDPR Coaching Guardrail Card -->
+      <section class="telemetry-card guardrail-card" id="guardrail-card" aria-label="EU AI Act and GDPR Guardrail">
+        <div class="guardrail-head">
+          <svg class="icon-md guardrail-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" aria-hidden="true">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+            <path d="m9 12 2 2 4-4"/>
+          </svg>
+          <div>
+            <div class="guardrail-title">EU AI Act &amp; GDPR Guardrail</div>
+            <div class="guardrail-sub">Article 5 &amp; Annex III Safe Harbor</div>
+          </div>
+        </div>
+        <p class="guardrail-quote">
+          <strong>Advisory Coaching Only</strong> — never used for automated HR, compensation, ranking, or disciplinary scoring.
+        </p>
+        <ul class="guardrail-list">
+          <li>100% browser-local simulation · zero server PII transmission</li>
+          <li>Anonymized deal contexts · zero real customer identifiers</li>
+          <li>Rep owns session history with 1-click local wipe</li>
+        </ul>
+      </section>
+    </aside>
+  </div>
+
+  <script src="gym-engine.js"></script>
+  <script src="gym-app.js"></script>
+</body>
+</html>
