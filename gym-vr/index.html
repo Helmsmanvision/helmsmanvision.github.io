@@ -1,0 +1,684 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Helmsman Vision — VR &amp; FIFA Skills Gym + Manager Stress-Test Studio</title>
+  <meta name="description" content="VR-ready executive B2B sales simulation combining WebXR 3D boardroom roleplay, FIFA-style Seller Skill Games, Manager Stress-Test Studio, and on-device CRM Deal Anonymization. Advisory coaching only." />
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg" />
+  <link rel="stylesheet" href="../tokens.css" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- ==================== TOP EXECUTIVE HEADER ==================== -->
+  <header class="vr-topbar" role="banner">
+    <div class="topbar-left">
+      <a class="brand-lockup" href="../index.html" aria-label="Helmsman Vision Home">
+        <img src="../assets/helmsman-mark.svg" alt="Helmsman Vision Mark" class="brand-mark" width="34" height="34" />
+        <div class="brand-copy">
+          <div class="brand-title">HELMSMAN VISION <span class="brand-sep">·</span> <span class="brand-accent">VR &amp; FIFA SKILLS GYM</span></div>
+          <div class="brand-sub">WebXR Executive Boardroom · Ultimate Seller Card · Manager Stress-Test Studio</div>
+        </div>
+      </a>
+    </div>
+
+    <nav class="topbar-nav" aria-label="Primary Navigation">
+      <a href="../index.html" class="nav-link">← Website</a>
+      <a href="../gym/" class="nav-link">Standard Gym</a>
+      <a href="../app/" class="nav-link">Live App</a>
+    </nav>
+
+    <div class="topbar-right">
+      <button type="button" id="btn-enter-vr" class="btn-vr-launch" title="Launch WebXR immersive-vr session (Meta Quest 3 / Apple Vision Pro) or view VR status">
+        <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <rect x="2" y="6" width="20" height="12" rx="4" />
+          <path d="M9.5 18 11 14.5a1 1 0 0 1 2 0L14.5 18" />
+          <circle cx="8" cy="12" r="1.6" />
+          <circle cx="16" cy="12" r="1.6" />
+        </svg>
+        <span id="btn-enter-vr-label">Enter VR (WebXR)</span>
+      </button>
+
+      <button type="button" id="btn-theme-toggle" class="theme-toggle" aria-label="Switch color theme" title="Toggle between Dark Maritime and K-Vision Light">
+        <span class="theme-dot" aria-hidden="true"></span>
+        <span id="theme-toggle-label">Dark Maritime</span>
+      </button>
+
+      <button type="button" id="btn-guardrail-pill" class="guardrail-pill" title="EU AI Act Coaching-Only Guarantee — click for details">
+        <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+          <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+          <path d="m9 12 2 2 4-4" />
+        </svg>
+        <span>EU AI Act · Coaching Only</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- ==================== 4-MODE TAB BAR + LIVE TELEMETRY STRIP ==================== -->
+  <div class="mode-bar-wrap">
+    <div class="mode-tabs" role="tablist" aria-label="VR Skills Gym Modes">
+      <button type="button" class="mode-tab is-active" id="tab-arena" role="tab" aria-selected="true" aria-controls="panel-arena" data-tab="arena">
+        <span class="tab-num">01</span>
+        <span class="tab-label">3D / VR Arena &amp; Roleplay</span>
+      </button>
+      <button type="button" class="mode-tab" id="tab-fifa" role="tab" aria-selected="false" aria-controls="panel-fifa" data-tab="fifa">
+        <span class="tab-num">02</span>
+        <span class="tab-label">FIFA Skill Games &amp; Seller Card</span>
+      </button>
+      <button type="button" class="mode-tab" id="tab-stress" role="tab" aria-selected="false" aria-controls="panel-stress" data-tab="stress">
+        <span class="tab-num">03</span>
+        <span class="tab-label">Manager / Trainer Stress-Test Studio</span>
+      </button>
+      <button type="button" class="mode-tab" id="tab-crm" role="tab" aria-selected="false" aria-controls="panel-crm" data-tab="crm">
+        <span class="tab-num">04</span>
+        <span class="tab-label">CRM Deal → Anonymous Case Replicator</span>
+      </button>
+    </div>
+
+    <div class="topbar-status-strip" aria-live="polite">
+      <span class="status-chip" id="strip-active-scenario">Nordic Industrial Enterprise A</span>
+      <span class="status-chip status-chip-accent" id="strip-ovr-chip">OVR 68 · Silver</span>
+      <span class="status-chip status-chip-xr" id="strip-xr-chip">3D Boardroom Ready</span>
+    </div>
+  </div>
+
+  <!-- ==================== MAIN WORKSPACE CONTAINER ==================== -->
+  <main class="vr-main">
+
+    <!-- ======================================================================
+         TAB 1: 3D / VR ARENA & ROLEPLAY
+         ====================================================================== -->
+    <section id="panel-arena" class="tab-panel is-active" role="tabpanel" aria-labelledby="tab-arena">
+      <!-- 3D / WebXR Boardroom Viewport -->
+      <div class="vr-stage-shell">
+        <div class="vr-viewport-frame" id="vr-viewport-frame">
+          <canvas id="vrBoardroomCanvas" width="1080" height="440" aria-label="Interactive 3D Executive Boardroom Simulation. Drag to orbit 360 degrees."></canvas>
+
+          <!-- Top-Left Spatial Deal HUD -->
+          <div class="hud-overlay hud-top-left">
+            <div class="hud-title-row">
+              <span class="hud-live-dot" aria-hidden="true"></span>
+              <strong id="hud-scenario-title">Nordic Industrial Enterprise A</strong>
+              <span class="hud-pill hud-pill-stage" id="hud-stage-badge">Solution Proposed</span>
+            </div>
+            <div class="hud-meta-row">
+              <span class="hud-chip" id="hud-deal-band">£1.5M–£2.0M</span>
+              <span class="hud-chip" id="hud-buyer-easi">Buyer: Blue · Analyst</span>
+              <span class="hud-chip" id="hud-buyer-challenger">Blocker</span>
+              <span class="hud-chip" id="hud-outlier-model">Weibull Tail</span>
+              <span class="hud-chip hud-chip-stress" id="hud-stress-index">Stress 62/100</span>
+            </div>
+          </div>
+
+          <!-- Top-Right Spatial Trust, Tension & Timer HUD -->
+          <div class="hud-overlay hud-top-right">
+            <div class="hud-mood-row">
+              <span class="hud-mood-badge mood-cyan" id="hud-mood-badge">Calm Cyan</span>
+              <span class="hud-timer-pill is-off" id="arena-timer-pill" title="Manager Stress-Test Response Countdown">Timer: Off</span>
+            </div>
+            <div class="hud-bars">
+              <div class="hud-bar-item">
+                <div class="hud-bar-label"><span>Executive Trust</span><strong id="hud-trust-val">54%</strong></div>
+                <div class="hud-bar-track"><div class="hud-bar-fill fill-trust" id="hud-trust-bar" style="width: 54%"></div></div>
+              </div>
+              <div class="hud-bar-item">
+                <div class="hud-bar-label"><span>Room Tension</span><strong id="hud-tension-val">42%</strong></div>
+                <div class="hud-bar-track"><div class="hud-bar-fill fill-tension" id="hud-tension-bar" style="width: 42%"></div></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Spatial Drag Hint -->
+          <div class="hud-drag-hint" id="hud-drag-hint">Drag canvas to orbit 360° · Scroll to zoom · WebXR Ready</div>
+        </div>
+
+        <!-- Viewport Action Bar -->
+        <div class="vr-controls-bar">
+          <div class="vr-controls-group">
+            <button type="button" id="btn-viewport-vr" class="btn btn-primary btn-sm">
+              <span>🥽 Enter VR (WebXR)</span>
+            </button>
+            <button type="button" id="btn-orbit-toggle" class="btn btn-ghost btn-sm" aria-pressed="true">
+              <span>🔄 360° Orbit: On</span>
+            </button>
+            <button type="button" id="btn-reset-view" class="btn btn-ghost btn-sm">
+              <span>⌖ Center View</span>
+            </button>
+          </div>
+
+          <div class="vr-controls-group">
+            <button type="button" id="btn-voice-mic" class="btn btn-ghost btn-sm" title="Speak your executive response using browser Speech-to-Text">
+              <span id="voice-mic-label">🎙️ Voice Mic (STT)</span>
+            </button>
+            <button type="button" id="btn-voice-tts" class="btn btn-ghost btn-sm" aria-pressed="false" title="Hear the simulated buyer speak aloud via Text-to-Speech">
+              <span id="voice-tts-label">🔇 Buyer Voice: Off</span>
+            </button>
+            <button type="button" id="btn-inject-curveball" class="btn btn-danger btn-sm" title="Inject a live Black Swan shock into the boardroom right now">
+              <span>⚡ Inject Curveball</span>
+            </button>
+            <button type="button" id="btn-reset-drill" class="btn btn-ghost btn-sm">
+              <span>↺ Restart Drill</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Roleplay Transcript + Tactical Deck + Side Telemetry -->
+      <div class="arena-grid">
+        <!-- Left Main Column: Transcript, WWAD, Tactical Cards, Input -->
+        <div class="arena-roleplay-col">
+          <!-- Quick Rep EASI + Turn Strip -->
+          <div class="panel-card compact-bar">
+            <div class="compact-bar-left">
+              <span class="field-label-inline">Your Rep EASI:</span>
+              <div class="mini-easi-group" id="rep-easi-selector" role="radiogroup" aria-label="Select your Rep EASI behavioral color">
+                <button type="button" class="mini-easi-btn easi-red" data-color="red" role="radio" aria-checked="false">Red</button>
+                <button type="button" class="mini-easi-btn easi-yellow is-active" data-color="yellow" role="radio" aria-checked="true">Yellow</button>
+                <button type="button" class="mini-easi-btn easi-green" data-color="green" role="radio" aria-checked="false">Green</button>
+                <button type="button" class="mini-easi-btn easi-blue" data-color="blue" role="radio" aria-checked="false">Blue</button>
+              </div>
+              <span class="friction-badge" id="arena-friction-badge">Rep Yellow vs Buyer Blue · High Detail Friction</span>
+            </div>
+            <div class="compact-bar-right">
+              <span class="pill pill-accent" id="arena-turn-badge">Turn 1 / 4</span>
+            </div>
+          </div>
+
+          <!-- 4-Turn Roleplay Transcript -->
+          <div class="panel-card transcript-card">
+            <div class="card-header-row">
+              <div>
+                <span class="eyebrow">Executive Boardroom Transcript</span>
+                <h2 class="card-title" id="transcript-drill-heading">Active Drill Session</h2>
+              </div>
+              <button type="button" id="btn-wwad" class="btn btn-gold btn-sm">
+                <span>💡 What Would Top Performer ABC Do Here?</span>
+              </button>
+            </div>
+
+            <div class="transcript-feed" id="arena-transcript" aria-live="polite"></div>
+
+            <!-- Collapsible Side-by-Side 3-Master Comparison Drawer (WWAD) -->
+            <div class="wwad-drawer is-hidden" id="wwad-panel" aria-label="What Would Top Performer ABC Do Comparison">
+              <div class="wwad-header">
+                <div>
+                  <span class="eyebrow">Top Performer ABC Benchmark · Context-Calibrated</span>
+                  <h3>3 Elite Executive Playbooks for This Exact Moment</h3>
+                </div>
+                <button type="button" id="btn-close-wwad" class="btn btn-ghost btn-xs" aria-label="Close Top Performer ABC Panel">✕ Close</button>
+              </div>
+              <div class="wwad-grid" id="wwad-cards-container"></div>
+            </div>
+
+            <!-- 3 Tactical Response Cards -->
+            <div class="tactical-section" id="tactical-section">
+              <div class="tactical-header">
+                <span class="eyebrow">Choose a Tactical Move — or Speak / Type Your Own</span>
+                <span class="tactical-hint" id="tactical-hint">Evaluated live across Challenger, EASI Fit &amp; Commercial Rigor</span>
+              </div>
+              <div class="tactical-grid" id="tactical-cards"></div>
+            </div>
+
+            <!-- Free-Text / Voice Composer -->
+            <form class="custom-reply-form" id="custom-reply-form">
+              <label for="rep-custom-input" class="sr-only">Type or dictate your executive response</label>
+              <input type="text" id="rep-custom-input" class="hv-input" placeholder="Type your exact executive response — or click 🎙️ Voice Mic above to dictate..." autocomplete="off" />
+              <button type="submit" id="btn-send-custom" class="btn btn-primary">Send Response →</button>
+            </form>
+          </div>
+        </div>
+
+        <!-- Right Telemetry & Post-Drill Debrief Column -->
+        <aside class="arena-side-col" aria-label="Live Coaching Telemetry">
+          <!-- Active Scenario & Curveball Status -->
+          <div class="panel-card">
+            <span class="eyebrow">Live Boardroom Intelligence</span>
+            <h3 class="side-title">Stakeholder &amp; Shock Profile</h3>
+            <div class="telemetry-list" id="arena-telemetry-list"></div>
+            <div class="active-curveball-box" id="active-curveball-box">
+              <div class="curveball-box-head">
+                <span class="curveball-tag" id="curveball-status-tag">No Shock Active</span>
+                <span class="curveball-prob" id="curveball-tail-risk">Tail Risk: Moderate</span>
+              </div>
+              <p class="curveball-desc" id="curveball-status-desc">Trigger <strong>⚡ Inject Curveball</strong> at any moment to stress-test composure under an unexpected enterprise shock.</p>
+            </div>
+          </div>
+
+          <!-- Real-Time Coaching Signals -->
+          <div class="panel-card">
+            <span class="eyebrow">Advisory Coaching Signal</span>
+            <h3 class="side-title">EASI × Challenger Guidance</h3>
+            <div class="coach-cue-box" id="arena-coach-cue">
+              Start Turn 1 by addressing the buyer's core economic anxiety before pitching features.
+            </div>
+            <div class="mini-stat-grid" id="arena-live-skill-gains">
+              <div class="mini-stat"><span>DIS</span><strong id="live-gain-DIS">+0</strong></div>
+              <div class="mini-stat"><span>PRC</span><strong id="live-gain-PRC">+0</strong></div>
+              <div class="mini-stat"><span>CHL</span><strong id="live-gain-CHL">+0</strong></div>
+              <div class="mini-stat"><span>SHK</span><strong id="live-gain-SHK">+0</strong></div>
+              <div class="mini-stat"><span>EAS</span><strong id="live-gain-EAS">+0</strong></div>
+              <div class="mini-stat"><span>CLS</span><strong id="live-gain-CLS">+0</strong></div>
+            </div>
+          </div>
+
+          <!-- 4-Turn Completion Debrief & FIFA XP Card -->
+          <div class="panel-card debrief-card is-hidden" id="debrief-card">
+            <div class="debrief-head">
+              <span class="eyebrow">4-Turn Session Complete</span>
+              <span class="debrief-score-pill" id="debrief-score-pill">84 / 100</span>
+            </div>
+            <h3 class="side-title" id="debrief-verdict-title">Strong Executive Recovery</h3>
+            <p class="debrief-summary" id="debrief-summary-text"></p>
+            <div class="debrief-xp-row" id="debrief-xp-row"></div>
+            <div class="debrief-actions">
+              <button type="button" id="btn-debrief-fifa" class="btn btn-primary btn-sm">View Updated FIFA Card →</button>
+              <button type="button" id="btn-debrief-replay" class="btn btn-ghost btn-sm">Replay Drill</button>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         TAB 2: FIFA SKILL GAMES & SELLER CARD
+         ====================================================================== -->
+    <section id="panel-fifa" class="tab-panel" role="tabpanel" aria-labelledby="tab-fifa" hidden>
+      <div class="fifa-layout">
+        <!-- Left: Glowing Ultimate Seller Rating Card -->
+        <div class="fifa-card-col">
+          <div class="fifa-card tier-silver" id="fifa-seller-card" aria-label="Ultimate Seller Rating Card">
+            <div class="fifa-card-shimmer" aria-hidden="true"></div>
+            <div class="fifa-card-top">
+              <div class="fifa-ovr-block">
+                <div class="fifa-ovr-num" id="fifa-ovr">68</div>
+                <div class="fifa-tier-label" id="fifa-tier">SILVER</div>
+                <div class="fifa-easi-crest" id="fifa-easi-crest">EASI · YELLOW</div>
+              </div>
+              <div class="fifa-avatar-crest" aria-hidden="true">
+                <svg viewBox="0 0 88 88" class="fifa-crest-svg">
+                  <defs>
+                    <linearGradient id="crestGrad" x1="0" y1="0" x2="1" y2="1">
+                      <stop offset="0%" stop-color="#40c8e0" />
+                      <stop offset="100%" stop-color="#1e5096" />
+                    </linearGradient>
+                  </defs>
+                  <polygon points="44,4 80,22 74,64 44,84 14,64 8,22" fill="url(#crestGrad)" fill-opacity="0.22" stroke="currentColor" stroke-width="2.2" />
+                  <circle cx="44" cy="34" r="12" fill="currentColor" fill-opacity="0.88" />
+                  <path d="M24 64c4-12 12-17 20-17s16 5 20 17" fill="currentColor" fill-opacity="0.72" />
+                </svg>
+              </div>
+            </div>
+
+            <div class="fifa-nameplate">
+              <input type="text" id="fifa-callsign-input" class="fifa-callsign-input" value="HELM-REP-07" maxlength="18" aria-label="Anonymous Seller Callsign" title="Edit anonymous callsign (no personal PII)" />
+              <div class="fifa-submeta" id="fifa-submeta">0 Drills Completed · 0 Win Streak</div>
+            </div>
+
+            <div class="fifa-stats-grid" id="fifa-stats-grid">
+              <!-- Populated dynamically: DIS PRC CHL SHK EAS CLS -->
+            </div>
+
+            <div class="fifa-card-footer">
+              <span>HELMSMAN ULTIMATE SELLER CARD</span>
+              <span id="fifa-xp-badge">XP 0</span>
+            </div>
+          </div>
+
+          <div class="fifa-card-actions">
+            <button type="button" id="btn-export-fifa" class="btn btn-ghost btn-sm">Export Anonymized Stats JSON</button>
+            <button type="button" id="btn-reset-fifa" class="btn btn-ghost btn-sm">Reset Card to Baseline</button>
+          </div>
+
+          <div class="panel-card tier-legend-card">
+            <span class="eyebrow">Mastery Tier Thresholds</span>
+            <div class="tier-pills-row">
+              <span class="tier-pill t-bronze">Bronze 0–64</span>
+              <span class="tier-pill t-silver">Silver 65–74</span>
+              <span class="tier-pill t-gold">Gold 75–85</span>
+              <span class="tier-pill t-pro">Pro 86–99</span>
+            </div>
+            <p class="muted-small">Advisory self-development telemetry stored locally in your browser. Never shared with HR or used for automated evaluation.</p>
+          </div>
+        </div>
+
+        <!-- Right: 6 FIFA-Inspired Targeted Skill Games + Continuous Improvement Box -->
+        <div class="fifa-games-col">
+          <div class="section-header-row">
+            <div>
+              <span class="eyebrow">Targeted Micro-Simulations</span>
+              <h2>6 FIFA-Inspired Executive Skill Games</h2>
+            </div>
+            <span class="pill pill-accent">Updates Seller Card Live</span>
+          </div>
+
+          <div class="skill-games-grid" id="skill-games-grid">
+            <!-- Rendered by vr-app.js -->
+          </div>
+
+          <!-- Coach Continuous-Improvement Feedback Box -->
+          <div class="panel-card feedback-card">
+            <div class="card-header-row">
+              <div>
+                <span class="eyebrow">Continuous-Improvement Calibration Loop</span>
+                <h3>Coach &amp; Rep Realism Feedback</h3>
+              </div>
+              <span class="pill" id="feedback-count-pill">0 Logs</span>
+            </div>
+            <p class="muted-small">Rate simulation realism (1–5) and record a written or spoken coaching note. Feedback stays local and calibrates future scenario packs.</p>
+
+            <form id="feedback-form" class="feedback-form">
+              <div class="feedback-row">
+                <div class="rating-field">
+                  <span class="field-label">Realism Rating (1–5)</span>
+                  <div class="rating-pills" id="feedback-rating-group" role="radiogroup" aria-label="Simulation Realism Rating 1 to 5">
+                    <button type="button" class="rating-pill" data-rating="1" role="radio" aria-checked="false">1</button>
+                    <button type="button" class="rating-pill" data-rating="2" role="radio" aria-checked="false">2</button>
+                    <button type="button" class="rating-pill" data-rating="3" role="radio" aria-checked="false">3</button>
+                    <button type="button" class="rating-pill is-active" data-rating="4" role="radio" aria-checked="true">4</button>
+                    <button type="button" class="rating-pill" data-rating="5" role="radio" aria-checked="false">5</button>
+                  </div>
+                </div>
+                <div class="category-field">
+                  <label for="feedback-category" class="field-label">Calibration Focus</label>
+                  <select id="feedback-category" class="hv-select">
+                    <option value="Buyer Realism">Buyer Realism</option>
+                    <option value="Curveball Shock Timing">Curveball Shock Timing</option>
+                    <option value="EASI Behavioral Accuracy">EASI Behavioral Accuracy</option>
+                    <option value="3D / VR Presence">3D / VR Presence</option>
+                    <option value="Top Performer ABC Playbooks">Top Performer ABC Playbooks</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="feedback-note-row">
+                <label for="feedback-note" class="sr-only">Coaching calibration note</label>
+                <input type="text" id="feedback-note" class="hv-input" placeholder="Add a verbal or written calibration note (e.g., 'Make the Blue CFO push harder on payback period')..." />
+                <button type="button" id="btn-feedback-mic" class="btn btn-ghost btn-sm" title="Dictate feedback note">🎙️</button>
+                <button type="submit" id="btn-submit-feedback" class="btn btn-primary btn-sm">Log Feedback</button>
+              </div>
+            </form>
+
+            <div class="feedback-log" id="feedback-log" aria-live="polite"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         TAB 3: MANAGER / TRAINER STRESS-TEST STUDIO
+         ====================================================================== -->
+    <section id="panel-stress" class="tab-panel" role="tabpanel" aria-labelledby="tab-stress" hidden>
+      <div class="stress-layout">
+        <!-- Left: Scenario Stress Builder Form -->
+        <div class="panel-card stress-builder-col">
+          <div class="card-header-row">
+            <div>
+              <span class="eyebrow">Manager &amp; Enablement Designer</span>
+              <h2>Stress-Test Scenario Builder</h2>
+            </div>
+            <button type="button" id="btn-st-preset-extreme" class="btn btn-ghost btn-xs">Load Extreme Preset</button>
+          </div>
+
+          <div class="form-grid-2">
+            <div class="field-block">
+              <label for="st-title" class="field-label">Scenario Title</label>
+              <input type="text" id="st-title" class="hv-input" value="Q4 CFO Capex Squeeze + P1 Escalation" maxlength="72" />
+            </div>
+            <div class="field-block">
+              <label for="st-stage" class="field-label">Sales Process Stage</label>
+              <select id="st-stage" class="hv-select">
+                <option value="Discovery">Discovery</option>
+                <option value="Solution Proposed">Solution Proposed</option>
+                <option value="Negotiate to Win" selected>Negotiate to Win</option>
+                <option value="Renewal Defense">Renewal Defense</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-grid-2">
+            <div class="field-block">
+              <span class="field-label">Buyer EASI Color</span>
+              <div class="seg-group" id="st-easi-group" role="radiogroup" aria-label="Buyer EASI Color">
+                <button type="button" class="seg-btn easi-red" data-val="red" role="radio" aria-checked="false">Red</button>
+                <button type="button" class="seg-btn easi-yellow" data-val="yellow" role="radio" aria-checked="false">Yellow</button>
+                <button type="button" class="seg-btn easi-green" data-val="green" role="radio" aria-checked="false">Green</button>
+                <button type="button" class="seg-btn easi-blue is-active" data-val="blue" role="radio" aria-checked="true">Blue</button>
+              </div>
+            </div>
+            <div class="field-block">
+              <span class="field-label">Challenger Archetype</span>
+              <div class="seg-group" id="st-challenger-group" role="radiogroup" aria-label="Buyer Challenger Archetype">
+                <button type="button" class="seg-btn is-active" data-val="blocker" role="radio" aria-checked="true">Blocker</button>
+                <button type="button" class="seg-btn" data-val="talker" role="radio" aria-checked="false">Talker</button>
+                <button type="button" class="seg-btn" data-val="mobilizer" role="radio" aria-checked="false">Mobilizer</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Sliders -->
+          <div class="slider-stack">
+            <div class="slider-field">
+              <div class="slider-label-row">
+                <label for="st-hostility" class="field-label">Buyer Hostility &amp; Skepticism</label>
+                <strong class="slider-val" id="st-hostility-val">7 / 10</strong>
+              </div>
+              <input type="range" id="st-hostility" class="hv-range" min="1" max="10" step="1" value="7" />
+            </div>
+
+            <div class="slider-field">
+              <div class="slider-label-row">
+                <label for="st-discount" class="field-label">Discount Pressure Demand</label>
+                <strong class="slider-val" id="st-discount-val">25%</strong>
+              </div>
+              <input type="range" id="st-discount" class="hv-range" min="0" max="40" step="5" value="25" />
+            </div>
+
+            <div class="slider-field">
+              <div class="slider-label-row">
+                <label for="st-lowball" class="field-label">Competitor Lowball Undercut</label>
+                <strong class="slider-val" id="st-lowball-val">20%</strong>
+              </div>
+              <input type="range" id="st-lowball" class="hv-range" min="0" max="40" step="5" value="20" />
+            </div>
+          </div>
+
+          <div class="form-grid-2">
+            <div class="field-block">
+              <span class="field-label">Response Countdown Timer</span>
+              <div class="seg-group" id="st-timer-group" role="radiogroup" aria-label="Response Timer">
+                <button type="button" class="seg-btn" data-val="0" role="radio" aria-checked="false">Off</button>
+                <button type="button" class="seg-btn" data-val="30" role="radio" aria-checked="false">30s</button>
+                <button type="button" class="seg-btn is-active" data-val="60" role="radio" aria-checked="true">60s</button>
+                <button type="button" class="seg-btn" data-val="90" role="radio" aria-checked="false">90s</button>
+              </div>
+            </div>
+
+            <div class="field-block">
+              <label for="st-distribution" class="field-label">Statistical Outlier Distribution</label>
+              <select id="st-distribution" class="hv-select">
+                <option value="normal">Normal (Baseline Variance)</option>
+                <option value="lognormal">Lognormal (Right-Skewed Slippage)</option>
+                <option value="weibull" selected>Weibull (Late-Stage Failure Hazard)</option>
+                <option value="kappa">Kappa (Extreme Fat-Tail Black Swan)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="field-block">
+            <label for="st-curveball" class="field-label">Live Curveball Injection</label>
+            <select id="st-curveball" class="hv-select">
+              <option value="capex_freeze">Sudden 15% Capex Freeze</option>
+              <option value="p1_outage" selected>P1 Support Outage #4812</option>
+              <option value="sponsor_leaves">Executive Sponsor Leaves</option>
+              <option value="competitor_lowball">30% Competitor Lowball</option>
+              <option value="procurement_break">Procurement Break-Clause</option>
+              <option value="custom">Custom Manager Curveball Text…</option>
+            </select>
+          </div>
+
+          <div class="field-block is-hidden" id="st-custom-curveball-wrap">
+            <label for="st-custom-curveball" class="field-label">Custom Manager Curveball Prompt</label>
+            <textarea id="st-custom-curveball" class="hv-textarea" rows="3" placeholder="e.g., Board CFO just demanded a 90-day pilot opt-out clause and froze all multi-year commitments until Q2..."></textarea>
+          </div>
+        </div>
+
+        <!-- Right: Live Stress Index, Actions & Saved Drills -->
+        <div class="stress-preview-col">
+          <div class="panel-card stress-gauge-card">
+            <div class="stress-gauge-top">
+              <div>
+                <span class="eyebrow">Computed Scenario Load</span>
+                <h3>Live Stress Index</h3>
+              </div>
+              <span class="difficulty-badge tier-high" id="st-difficulty-badge">High-Pressure</span>
+            </div>
+
+            <div class="stress-meter-hero">
+              <div class="stress-ring">
+                <svg viewBox="0 0 120 120" class="stress-ring-svg" aria-hidden="true">
+                  <circle cx="60" cy="60" r="50" class="ring-bg" />
+                  <circle cx="60" cy="60" r="50" class="ring-fill" id="st-ring-fill" stroke-dasharray="314" stroke-dashoffset="94" />
+                </svg>
+                <div class="stress-ring-center">
+                  <strong id="st-stress-score">74</strong>
+                  <span>/ 100</span>
+                </div>
+              </div>
+              <div class="stress-breakdown" id="st-breakdown-bars"></div>
+            </div>
+
+            <div class="stress-action-stack">
+              <button type="button" id="btn-st-launch" class="btn btn-primary">🚀 Launch Stress-Test in 3D/VR Arena</button>
+              <div class="stress-action-row">
+                <button type="button" id="btn-st-save" class="btn btn-ghost">💾 Save Custom Drill</button>
+                <button type="button" id="btn-st-share" class="btn btn-gold">🔗 Copy Shareable Stress-Test Link</button>
+              </div>
+            </div>
+            <div class="share-feedback is-hidden" id="st-share-feedback" aria-live="polite"></div>
+          </div>
+
+          <div class="panel-card">
+            <div class="card-header-row">
+              <div>
+                <span class="eyebrow">Enablement Playbook Library</span>
+                <h3>Saved Custom Stress-Test Drills</h3>
+              </div>
+              <span class="pill" id="st-saved-count">0 Saved</span>
+            </div>
+            <div class="saved-drills-list" id="st-saved-list"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         TAB 4: CRM DEAL -> ANONYMOUS CASE REPLICATOR
+         ====================================================================== -->
+    <section id="panel-crm" class="tab-panel" role="tabpanel" aria-labelledby="tab-crm" hidden>
+      <div class="section-header-row">
+        <div>
+          <span class="eyebrow">Helmsman Baseline Fixture · 100% Anonymized Enterprise Deals</span>
+          <h2>Pre-Loaded CRM Deal Cases — Ready to Train in 3D/VR</h2>
+        </div>
+        <span class="pill pill-accent">6 Verified Anonymous Cases</span>
+      </div>
+
+      <div class="crm-cases-grid" id="crm-cases-grid">
+        <!-- Rendered by vr-app.js -->
+      </div>
+
+      <!-- On-Device CRM CSV Row Anonymizer Widget -->
+      <div class="panel-card scrubber-card">
+        <div class="scrubber-header">
+          <div>
+            <span class="eyebrow">Zero-Knowledge Client-Side Privacy Engine</span>
+            <h3>Paste / Drop Customer CRM CSV Row → Instant Anonymous Training Case</h3>
+          </div>
+          <span class="privacy-lock-pill">🔒 100% On-Device · Zero Data Leaves Browser</span>
+        </div>
+
+        <p class="muted-small">Paste any CRM export line (Company, Email, Contact/Rep Name, Amount, Stage, Days Stalled, Risk Notes) or drop a `.csv` file. Helmsman scrubs all PII &amp; exact deal amounts locally in memory before creating a playable simulation.</p>
+
+        <div class="drop-zone" id="crm-drop-zone">
+          <textarea id="crm-csv-input" class="hv-textarea" rows="3" placeholder="Example: Acme Industrial Holdings Ltd, m.andersson@acme-example.test, Henrik Lindqvist, 2150000, Negotiate to Win, 31, CFO demands 25% discount after P1 support outage"></textarea>
+          <div class="scrubber-actions">
+            <button type="button" id="btn-crm-sample" class="btn btn-ghost btn-sm">Load Synthetic Sample CSV Row</button>
+            <button type="button" id="btn-crm-scrub" class="btn btn-primary btn-sm">🛡️ Scrub PII &amp; Replicate Case</button>
+          </div>
+        </div>
+
+        <!-- Before -> After Anonymized Diff -->
+        <div class="scrub-result is-hidden" id="crm-scrub-result">
+          <div class="scrub-diff-grid">
+            <div class="scrub-col scrub-before">
+              <span class="eyebrow">Detected &amp; Redacted Entities</span>
+              <ul class="scrub-badge-list" id="crm-redacted-list"></ul>
+            </div>
+            <div class="scrub-col scrub-after">
+              <span class="eyebrow">Safe Anonymized Training Case</span>
+              <div id="crm-anonymized-preview"></div>
+              <div class="scrub-result-actions">
+                <button type="button" id="btn-crm-train-scrubbed" class="btn btn-primary btn-sm">Train Scrubbed Case in 3D/VR →</button>
+                <button type="button" id="btn-crm-save-scrubbed" class="btn btn-ghost btn-sm">Add to Case Library</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ==================== EU AI ACT GUARDRAIL MODAL ==================== -->
+  <div class="modal-backdrop is-hidden" id="modal-guardrail" role="dialog" aria-modal="true" aria-labelledby="modal-guardrail-title">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3 id="modal-guardrail-title">EU AI Act Advisory Coaching Guarantee</h3>
+        <button type="button" class="btn btn-ghost btn-xs modal-close" data-close-modal="modal-guardrail" aria-label="Close modal">✕</button>
+      </div>
+      <div class="modal-body">
+        <p><strong>Helmsman Vision VR &amp; FIFA Skills Gym</strong> is engineered strictly as an advisory executive coaching sandbox:</p>
+        <ul class="modal-list">
+          <li><strong>Zero Automated HR Decisions:</strong> FIFA Seller Cards and drill scores are personal development tools only — never exported to performance appraisals, compensation, or automated employment scoring.</li>
+          <li><strong>Zero External Telemetry / PII:</strong> All CRM CSV scrubbing happens 100% locally in your browser's RAM. No customer names, emails, or deal transcripts are transmitted to external servers.</li>
+          <li><strong>Transparent Behavioral Coaching:</strong> Every EASI, Challenger, and Top Performer ABC suggestion explains the commercial rationale behind the move so the seller retains full human agency.</li>
+        </ul>
+      </div>
+      <div class="modal-foot">
+        <button type="button" class="btn btn-primary btn-sm modal-close" data-close-modal="modal-guardrail">Understood</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== WEBXR STATUS MODAL ==================== -->
+  <div class="modal-backdrop is-hidden" id="modal-vr-status" role="dialog" aria-modal="true" aria-labelledby="modal-vr-title">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3 id="modal-vr-title">WebXR Immersive-VR Session Status</h3>
+        <button type="button" class="btn btn-ghost btn-xs modal-close" data-close-modal="modal-vr-status" aria-label="Close modal">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="vr-status-banner" id="vr-modal-status-banner">Checking navigator.xr hardware support…</div>
+        <p id="vr-modal-status-copy"></p>
+        <ul class="modal-list">
+          <li><strong>Meta Quest 3 / Quest Pro:</strong> Open this URL in Meta Quest Browser over HTTPS and tap <em>Enter VR (WebXR)</em> for stereoscopic 6DoF boardroom immersion.</li>
+          <li><strong>Apple Vision Pro:</strong> Enable WebXR in Safari Experimental Features, then tap <em>Enter VR (WebXR)</em> for spatial executive boardroom mode.</li>
+          <li><strong>Desktop &amp; Mobile Fallback:</strong> Full 60fps interactive 3D Executive Boardroom with 360° drag-orbit, real-time mood lighting, animated buyer avatar, and voice STT/TTS runs immediately with zero setup.</li>
+        </ul>
+      </div>
+      <div class="modal-foot">
+        <button type="button" id="btn-modal-launch-xr" class="btn btn-primary btn-sm is-hidden">Launch WebXR Headset Session</button>
+        <button type="button" class="btn btn-ghost btn-sm modal-close" data-close-modal="modal-vr-status">Continue in 3D Boardroom</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="hv-toast is-hidden" id="hv-toast" role="status" aria-live="polite"></div>
+
+  <!-- Zero-Build Vanilla Scripts -->
+  <script src="vr-scene.js"></script>
+  <script src="vr-coach-engine.js"></script>
+  <script src="vr-app.js"></script>
+</body>
+</html>
