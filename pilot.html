@@ -11,6 +11,195 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="tokens.css" />
   <link rel="stylesheet" href="styles.css" />
+  <style>
+    .roi-grid {
+      display: grid;
+      grid-template-columns: 0.95fr 1.05fr;
+      gap: 24px;
+      align-items: start;
+    }
+    .roi-controls {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+    .roi-field {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .roi-field-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 12px;
+    }
+    .roi-field-head label {
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--hv-text-primary);
+    }
+    .roi-val {
+      font-family: var(--hv-font-mono);
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--hv-accent-bright);
+      background: var(--hv-bg-subtle);
+      border: 1px solid var(--hv-border-strong);
+      padding: 2px 10px;
+      border-radius: 999px;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+    .roi-range {
+      width: 100%;
+      height: 6px;
+      border-radius: 999px;
+      background: var(--hv-bg-canvas);
+      border: 1px solid var(--hv-border);
+      accent-color: var(--hv-accent);
+      cursor: pointer;
+    }
+    .roi-range:focus-visible {
+      outline: 2px solid var(--hv-accent-bright);
+      outline-offset: 4px;
+    }
+    .roi-scale {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.74rem;
+      color: var(--hv-text-muted);
+      font-variant-numeric: tabular-nums;
+    }
+    .roi-viz-box {
+      background: var(--hv-bg-canvas);
+      border: 1px solid var(--hv-border);
+      border-radius: var(--hv-radius-md);
+      padding: 16px 18px;
+      margin-bottom: 18px;
+    }
+    .roi-viz-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    .roi-viz-title {
+      font-size: 0.76rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--hv-text-muted);
+    }
+    .roi-status-pill {
+      font-size: 0.76rem;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-variant-numeric: tabular-nums;
+    }
+    .roi-status-pill.is-gap {
+      background: var(--hv-red-soft);
+      color: var(--hv-red);
+    }
+    .roi-status-pill.is-amber {
+      background: var(--hv-amber-soft);
+      color: var(--hv-amber);
+    }
+    .roi-status-pill.is-surplus {
+      background: var(--hv-green-soft);
+      color: var(--hv-green);
+    }
+    .roi-outputs-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+    .roi-tile {
+      background: var(--hv-bg-canvas);
+      border: 1px solid var(--hv-border);
+      border-radius: var(--hv-radius-md);
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .roi-tile.is-highlight {
+      border-color: var(--hv-border-strong);
+      background: color-mix(in srgb, var(--hv-accent) 7%, var(--hv-bg-canvas));
+    }
+    .roi-tile-label {
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--hv-text-muted);
+    }
+    .roi-tile-value {
+      font-size: 1.55rem;
+      font-weight: 800;
+      line-height: 1.15;
+      color: var(--hv-text-primary);
+      font-variant-numeric: tabular-nums;
+    }
+    .roi-tile-value.is-accent {
+      color: var(--hv-accent-bright);
+    }
+    .roi-tile-value.is-green {
+      color: var(--hv-green);
+    }
+    .roi-tile-value.is-red {
+      color: var(--hv-red);
+    }
+    .roi-tile-value.is-amber {
+      color: var(--hv-amber);
+    }
+    .roi-tile-sub {
+      font-size: 0.8rem;
+      color: var(--hv-text-secondary);
+      line-height: 1.35;
+    }
+    .roi-actions-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-top: 14px;
+      border-top: 1px solid var(--hv-border);
+    }
+    .roi-actions-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+    .roi-footnote {
+      font-size: 0.78rem;
+      color: var(--hv-text-muted);
+      margin: 12px 0 0;
+      line-height: 1.45;
+    }
+    .roi-copy-status {
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--hv-green);
+      min-height: 1.2em;
+    }
+    @media (max-width: 960px) {
+      .roi-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+    @media (max-width: 560px) {
+      .roi-outputs-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
 </head>
 <body>
   <header class="site-header">
@@ -24,12 +213,9 @@
       </a>
       <nav class="nav-links" id="nav-links">
         <a href="index.html#platform">Product</a>
+        <a href="index.html#roles">How It Works</a>
         <a href="security.html">Security</a>
         <a href="pilot.html" class="active-link">4–8 Wk Pilot</a>
-        <a href="intel/">Active Agents</a>
-        <a href="gym-vr/">VR &amp; FIFA Gym</a>
-        <a href="demo/">Guided Demo</a>
-        <a href="app/" style="color:var(--hv-accent-bright);font-weight:700;">Live App</a>
         <button type="button" class="theme-toggle" id="theme-toggle">
           <span class="theme-dot" aria-hidden="true"></span>
           <span id="theme-label">K-Vision Light</span>
@@ -69,7 +255,7 @@
           <article class="card">
             <span class="pill-accent">Weeks 2–3</span>
             <h3>Connect &amp; Align</h3>
-            <p class="card-intro">Load regional/BU targets, configure role views (CSO, Country &amp; Regional Managers, Reps), and enable weekly immutable snapshots.</p>
+            <p class="card-intro">Load regional/BU targets, configure role views (CSO, Regional Managers, Reps), and enable weekly immutable snapshots.</p>
           </article>
           <article class="card">
             <span class="pill-accent">Weeks 4–6</span>
@@ -79,42 +265,174 @@
           <article class="card">
             <span class="pill-accent">Weeks 7–8</span>
             <h3>Measure ROI</h3>
-            <p class="card-intro">Review quantified time saved, forecast accuracy gain, and rescued pipeline against your Week-1 baseline snapshot.</p>
+            <p class="card-intro">Review quantified time saved, forecast accuracy gain, and rescued pipeline against your baseline snapshot.</p>
           </article>
         </div>
       </div>
     </section>
 
-    <section class="section section-alt" id="anonymize">
+    <section class="section section-alt" id="roi-calculator">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-kicker">Interactive Buyer Modeler</span>
+          <h2>48-Hour Pipeline &amp; Pilot ROI Calculator (&ldquo;Magic Formula&rdquo;)</h2>
+          <p>
+            Model your required top-of-funnel coverage, reclaimed selling capacity, conservative pipeline lift,
+            and payback window against the flat <strong>&euro;6,000 Nordic Pilot fee</strong> (100% credited to annual SaaS).
+            All calculations run locally in your browser&mdash;zero data leaves your device.
+          </p>
+        </div>
+
+        <div class="roi-grid">
+          <article class="card">
+            <span class="pill-accent">1. Your Sales Organization</span>
+            <h3>Adjust Baseline Parameters</h3>
+            <div class="roi-controls">
+              <div class="roi-field">
+                <div class="roi-field-head">
+                  <label for="roi-sellers">Number of Sellers</label>
+                  <span class="roi-val" id="roi-sellers-val">25 reps</span>
+                </div>
+                <input class="roi-range" type="range" id="roi-sellers" min="5" max="150" step="1" value="25" />
+                <div class="roi-scale"><span>5</span><span>75</span><span>150</span></div>
+              </div>
+
+              <div class="roi-field">
+                <div class="roi-field-head">
+                  <label for="roi-target">Annual Revenue Target (&euro;M)</label>
+                  <span class="roi-val" id="roi-target-val">&euro;15.0M</span>
+                </div>
+                <input class="roi-range" type="range" id="roi-target" min="1" max="100" step="0.5" value="15" />
+                <div class="roi-scale"><span>&euro;1M</span><span>&euro;50M</span><span>&euro;100M</span></div>
+              </div>
+
+              <div class="roi-field">
+                <div class="roi-field-head">
+                  <label for="roi-close">Current Close Rate (%)</label>
+                  <span class="roi-val" id="roi-close-val">22%</span>
+                </div>
+                <input class="roi-range" type="range" id="roi-close" min="5" max="60" step="1" value="22" />
+                <div class="roi-scale"><span>5%</span><span>30%</span><span>60%</span></div>
+              </div>
+
+              <div class="roi-field">
+                <div class="roi-field-head">
+                  <label for="roi-pipeline">Current Open Pipeline (&euro;M)</label>
+                  <span class="roi-val" id="roi-pipeline-val">&euro;55.0M</span>
+                </div>
+                <input class="roi-range" type="range" id="roi-pipeline" min="1" max="250" step="1" value="55" />
+                <div class="roi-scale"><span>&euro;1M</span><span>&euro;125M</span><span>&euro;250M</span></div>
+              </div>
+
+              <div class="roi-field">
+                <div class="roi-field-head">
+                  <label for="roi-admin">Weekly CRM Admin Hours / Rep</label>
+                  <span class="roi-val" id="roi-admin-val">4.5 hrs/wk</span>
+                </div>
+                <input class="roi-range" type="range" id="roi-admin" min="1" max="15" step="0.5" value="4.5" />
+                <div class="roi-scale"><span>1 hr</span><span>8 hrs</span><span>15 hrs</span></div>
+              </div>
+            </div>
+          </article>
+
+          <article class="card" aria-live="polite">
+            <span class="pill-accent">2. Live Pilot ROI Projection</span>
+            <h3>Magic Formula Coverage &amp; Payback</h3>
+
+            <div class="roi-viz-box">
+              <div class="roi-viz-head">
+                <span class="roi-viz-title">Open Pipeline vs. Required Magic Formula Coverage</span>
+                <span class="roi-status-pill is-gap" id="roi-coverage-pill">-&euro;13.18M Gap</span>
+              </div>
+              <svg id="roi-svg" viewBox="0 0 480 86" width="100%" height="86" role="img" aria-label="Pipeline coverage bar comparing open pipeline against required Magic Formula pipeline">
+                <text x="0" y="14" fill="var(--hv-text-muted)" font-size="11" font-weight="600" font-family="var(--hv-font-sans)">Current Open Pipeline</text>
+                <text id="svg-open-label" x="480" y="14" text-anchor="end" fill="var(--hv-text-primary)" font-size="11" font-weight="700" font-family="var(--hv-font-mono)">&euro;55.00M (3.67x)</text>
+                <rect x="0" y="21" width="480" height="14" rx="7" fill="var(--hv-bg-elevated)" stroke="var(--hv-border)" />
+                <rect id="svg-open-bar" x="0" y="21" width="387" height="14" rx="7" fill="var(--hv-accent)" />
+
+                <text x="0" y="56" fill="var(--hv-text-muted)" font-size="11" font-weight="600" font-family="var(--hv-font-sans)">Required Top-of-Funnel (Target &divide; Close Rate)</text>
+                <text id="svg-req-label" x="480" y="56" text-anchor="end" fill="var(--hv-accent-bright)" font-size="11" font-weight="700" font-family="var(--hv-font-mono)">&euro;68.18M (4.55x)</text>
+                <rect x="0" y="63" width="480" height="14" rx="7" fill="var(--hv-bg-elevated)" stroke="var(--hv-border)" />
+                <rect id="svg-req-bar" x="0" y="63" width="480" height="14" rx="7" fill="var(--hv-accent-bright)" fill-opacity="0.45" />
+              </svg>
+            </div>
+
+            <div class="roi-outputs-grid">
+              <div class="roi-tile">
+                <span class="roi-tile-label">Required Pipeline (&ldquo;Magic Formula&rdquo;)</span>
+                <strong class="roi-tile-value is-accent" id="out-required">&euro;68.18M</strong>
+                <span class="roi-tile-sub" id="out-required-sub">4.55&times; target coverage needed at 22% close rate</span>
+              </div>
+
+              <div class="roi-tile">
+                <span class="roi-tile-label">Coverage Surplus / Gap</span>
+                <strong class="roi-tile-value is-red" id="out-gap">-&euro;13.18M</strong>
+                <span class="roi-tile-sub" id="out-gap-sub">Current 3.67&times; vs. 4.55&times; required</span>
+              </div>
+
+              <div class="roi-tile">
+                <span class="roi-tile-label">Reclaimed Selling Hours / Year</span>
+                <strong class="roi-tile-value is-green" id="out-hours">2,070 hrs</strong>
+                <span class="roi-tile-sub" id="out-hours-sub">1.8 hrs/rep/wk reclaimed (40% admin drag cut)</span>
+              </div>
+
+              <div class="roi-tile">
+                <span class="roi-tile-label">Conservative Pipeline Lift / Year</span>
+                <strong class="roi-tile-value is-green" id="out-lift">&euro;825K</strong>
+                <span class="roi-tile-sub" id="out-lift-sub">&euro;275K hygiene cleanup + &euro;550K +2pt conv. lift</span>
+              </div>
+
+              <div class="roi-tile is-highlight" style="grid-column: 1 / -1;">
+                <span class="roi-tile-label">Estimated Pilot Payback Window (vs. &euro;6,000 Flat Fee)</span>
+                <strong class="roi-tile-value is-accent" id="out-payback">1.9 weeks</strong>
+                <span class="roi-tile-sub" id="out-payback-sub">Modeled on conservative 20% contribution margin of annual lift &middot; 100% of &euro;6,000 pilot fee credited to annual SaaS</span>
+              </div>
+            </div>
+
+            <div class="roi-actions-bar">
+              <div class="roi-actions-group">
+                <button type="button" class="btn btn-primary btn-sm" id="roi-copy-btn">Copy ROI Brief</button>
+                <button type="button" class="btn btn-ghost btn-sm" id="roi-reset-btn">Reset Defaults</button>
+              </div>
+              <span class="roi-copy-status" id="roi-copy-status" role="status" aria-live="polite"></span>
+            </div>
+
+            <p class="roi-footnote">
+              <strong>Transparent methodology:</strong> Magic Formula = Annual Target &divide; Close Rate.
+              Reclaimed Hours = Sellers &times; Weekly Admin &times; 40% reduction &times; 46 Nordic working weeks.
+              Conservative Lift = 0.5% hygiene rescue + 50% realized value of a +2pt close-rate lift on active pipeline.
+              Payback = &euro;6,000 &divide; (Conservative Lift &times; 20% margin &divide; 52 wks). Privacy-safe: zero PII collected or stored.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="request">
       <div class="container two-col-grid">
         <article class="card">
-          <span class="section-kicker">Zero-Friction IT &amp; Legal Approval</span>
-          <h3>5-Minute Anonymized CSV Export Checklist</h3>
-          <p class="card-intro">
-            Export directly from <strong>Salesforce</strong>, <strong>HubSpot</strong>, <strong>Dynamics 365</strong>, or <strong>Excel</strong>. Strip personal names and emails — Helmsman only needs structural codes:
-          </p>
+          <span class="section-kicker">What's Included</span>
+          <h3>48-Hour Pipeline Hygiene &amp; Action Brief</h3>
           <ul class="styled-list">
-            <li><strong>Include:</strong> Deal ID, Anonymized Account Code (e.g. <code>ACC-042</code>), Owner Code (<code>Rep-12</code>), Region/Area, Sales Stage, Amount, Probability %, Close Date, Last Modified Date, and Optional Parent Account Code.</li>
-            <li><strong>Exclude (Zero PII):</strong> Customer contact names, email addresses, phone numbers, free-text personal notes, and legal contract PDFs.</li>
-            <li><strong>Test Privately Right Now:</strong> Open the <a href="app/" style="color:var(--hv-accent-bright);font-weight:600;">Live Helmsman App</a> (Module 7 &rarr; CSV Import) to run our Mapping Wizard 100% locally in your browser — zero bytes leave your computer.</li>
+            <li>Detection of phantom Closed Lost forecast inflation &amp; zombie deals.</li>
+            <li>Deterministic derivation of missing fiscal quarters &amp; probability anomalies.</li>
+            <li>Protection of structural blanks (standalone companies never blindly imputed).</li>
+            <li>Live walkthrough with your CSO &amp; Sales Leadership on your own anonymized numbers.</li>
           </ul>
         </article>
 
-        <article class="card" id="request">
-          <span class="section-kicker">Start Your 48-Hour Audit</span>
+        <article class="card">
+          <span class="section-kicker">Start a Conversation</span>
           <h3>Book Your Nordic Pilot Discovery</h3>
           <p class="card-intro">
-            Built for Nordic B2B organizations (20–300 employees, 10–50 pilot seats).
-            <strong>Flat pilot fee (&euro;4,500–&euro;7,500) is 100% credited</strong> toward your annual Helmsman Vision SaaS subscription.
+            Designed for Nordic B2B organizations (20–300 employees) running Salesforce, HubSpot, Dynamics 365, or Excel/CSV pipeline exports.
           </p>
-          <ul class="styled-list" style="margin-bottom:1.25rem;">
-            <li><strong>Deliverable 1:</strong> Printable 48-Hour Executive Pipeline Hygiene &amp; Action Audit Brief on your anonymized CSV.</li>
-            <li><strong>Deliverable 2:</strong> Phantom Closed-Lost removal, derived fiscal quarters, structural-blank protection &amp; probability-anomaly list.</li>
-            <li><strong>Deliverable 3:</strong> Live 30-minute walkthrough with J&oslash;rgen Kaufmann &amp; your sales leadership team.</li>
-          </ul>
-          <div class="hero-actions" style="margin-bottom:0;flex-wrap:wrap;gap:0.75rem;">
-            <a href="mailto:jkrog@helmsmanvision.com?subject=Helmsman%20Vision%20%E2%80%94%2048-Hour%20Anonymized%20Pipeline%20Audit%20Request&body=Hi%20J%C3%B8rgen%2C%0A%0AWe%27d%20like%20to%20schedule%20a%2030-minute%20discovery%20call%20and%2048-hour%20anonymized%20Pipeline%20Hygiene%20Audit.%0A%0ACompany%3A%20%0ACRM%20(Salesforce%20%2F%20HubSpot%20%2F%20Dynamics%20%2F%20Excel)%3A%20%0AEstimated%20Sales%20Team%20Size%3A%20%0APreferred%20Time%20Window%3A%20" class="btn btn-primary btn-lg">Request 48h Pipeline Audit</a>
-            <a href="app/" class="btn btn-ghost btn-lg">Test CSV in Live App &rarr;</a>
+          <p class="card-intro">
+            <strong>Pilot fee credit:</strong> Flat 4–8 week pilot fee is credited directly toward your annual Helmsman Vision SaaS subscription.
+          </p>
+          <div class="hero-actions" style="margin-bottom:0;">
+            <a href="https://github.com/Helmsmanvision" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-lg">Connect with Helmsman Vision</a>
+            <a href="index.html" class="btn btn-ghost btn-lg">&larr; Back to Overview</a>
           </div>
         </article>
       </div>
@@ -130,17 +448,259 @@
       </div>
       <div class="footer-links">
         <a href="index.html">Home</a>
-        <a href="app/">Live App</a>
-        <a href="intel/">Active Agents</a>
-        <a href="gym-vr/">VR &amp; FIFA Gym</a>
         <a href="pilot.html">Pilot Program</a>
         <a href="security.html">Security &amp; GDPR</a>
-        <a href="privacy.html">Privacy</a>
-        <a href="terms.html">Terms</a>
       </div>
       <div class="footer-copy">&copy; <span id="year"></span> Helmsman Vision / K-Vision.</div>
     </div>
   </footer>
   <script src="script.js"></script>
+  <script>
+    (function () {
+      "use strict";
+
+      var DEFAULTS = {
+        sellers: 25,
+        target: 15,
+        close: 22,
+        pipeline: 55,
+        admin: 4.5
+      };
+
+      var PILOT_FEE_EUR = 6000;
+      var WORKING_WEEKS = 46;
+      var ADMIN_REDUCTION = 0.40;
+      var HYGIENE_RATE = 0.005;
+      var CONV_LIFT_RATE = 0.02;
+      var CONSERVATIVE_REALIZATION = 0.50;
+      var MARGIN_FACTOR = 0.20;
+
+      var inputs = {
+        sellers: document.getElementById("roi-sellers"),
+        target: document.getElementById("roi-target"),
+        close: document.getElementById("roi-close"),
+        pipeline: document.getElementById("roi-pipeline"),
+        admin: document.getElementById("roi-admin")
+      };
+
+      if (!inputs.sellers) return;
+
+      var els = {
+        sellersVal: document.getElementById("roi-sellers-val"),
+        targetVal: document.getElementById("roi-target-val"),
+        closeVal: document.getElementById("roi-close-val"),
+        pipelineVal: document.getElementById("roi-pipeline-val"),
+        adminVal: document.getElementById("roi-admin-val"),
+        coveragePill: document.getElementById("roi-coverage-pill"),
+        svgOpenLabel: document.getElementById("svg-open-label"),
+        svgReqLabel: document.getElementById("svg-req-label"),
+        svgOpenBar: document.getElementById("svg-open-bar"),
+        svgReqBar: document.getElementById("svg-req-bar"),
+        outRequired: document.getElementById("out-required"),
+        outRequiredSub: document.getElementById("out-required-sub"),
+        outGap: document.getElementById("out-gap"),
+        outGapSub: document.getElementById("out-gap-sub"),
+        outHours: document.getElementById("out-hours"),
+        outHoursSub: document.getElementById("out-hours-sub"),
+        outLift: document.getElementById("out-lift"),
+        outLiftSub: document.getElementById("out-lift-sub"),
+        outPayback: document.getElementById("out-payback"),
+        copyBtn: document.getElementById("roi-copy-btn"),
+        resetBtn: document.getElementById("roi-reset-btn"),
+        copyStatus: document.getElementById("roi-copy-status")
+      };
+
+      function fmtEurM(valM) {
+        var abs = Math.abs(valM);
+        var sign = valM < 0 ? "-" : "";
+        return sign + "\u20AC" + abs.toFixed(2) + "M";
+      }
+
+      function fmtEurCompact(eur) {
+        if (eur >= 1000000) {
+          return "\u20AC" + (eur / 1000000).toFixed(2) + "M";
+        }
+        return "\u20AC" + Math.round(eur / 1000).toLocaleString("en-US") + "K";
+      }
+
+      function compute() {
+        var sellers = parseInt(inputs.sellers.value, 10);
+        var targetM = parseFloat(inputs.target.value);
+        var closePct = parseFloat(inputs.close.value);
+        var openM = parseFloat(inputs.pipeline.value);
+        var adminHrs = parseFloat(inputs.admin.value);
+
+        var closeRate = closePct / 100;
+        var requiredM = targetM / closeRate;
+        var gapM = openM - requiredM;
+        var reqMultiple = 1 / closeRate;
+        var curMultiple = openM / targetM;
+
+        var reclaimedPerRepWk = adminHrs * ADMIN_REDUCTION;
+        var reclaimedHoursYr = Math.round(sellers * reclaimedPerRepWk * WORKING_WEEKS);
+
+        var openEur = openM * 1000000;
+        var hygieneLiftEur = openEur * HYGIENE_RATE;
+        var convLiftEur = openEur * CONV_LIFT_RATE * CONSERVATIVE_REALIZATION;
+        var totalLiftEur = hygieneLiftEur + convLiftEur;
+
+        var weeklyNetContribution = (totalLiftEur * MARGIN_FACTOR) / 52;
+        var paybackWeeks = weeklyNetContribution > 0 ? PILOT_FEE_EUR / weeklyNetContribution : 52;
+        var paybackText = paybackWeeks < 1 ? "< 1 week" : paybackWeeks.toFixed(1) + " weeks";
+
+        return {
+          sellers: sellers,
+          targetM: targetM,
+          closePct: closePct,
+          openM: openM,
+          adminHrs: adminHrs,
+          requiredM: requiredM,
+          gapM: gapM,
+          reqMultiple: reqMultiple,
+          curMultiple: curMultiple,
+          reclaimedPerRepWk: reclaimedPerRepWk,
+          reclaimedHoursYr: reclaimedHoursYr,
+          hygieneLiftEur: hygieneLiftEur,
+          convLiftEur: convLiftEur,
+          totalLiftEur: totalLiftEur,
+          paybackWeeks: paybackWeeks,
+          paybackText: paybackText
+        };
+      }
+
+      function render() {
+        var r = compute();
+
+        els.sellersVal.textContent = r.sellers + " reps";
+        els.targetVal.textContent = "\u20AC" + r.targetM.toFixed(1) + "M";
+        els.closeVal.textContent = r.closePct + "%";
+        els.pipelineVal.textContent = "\u20AC" + r.openM.toFixed(1) + "M";
+        els.adminVal.textContent = r.adminHrs.toFixed(1) + " hrs/wk";
+
+        els.outRequired.textContent = fmtEurM(r.requiredM);
+        els.outRequiredSub.textContent =
+          r.reqMultiple.toFixed(2) + "\u00D7 target coverage needed at " + r.closePct + "% close rate";
+
+        var gapPrefix = r.gapM >= 0 ? "+" : "";
+        var gapLabel = r.gapM >= 0 ? "Surplus" : "Gap";
+        els.outGap.textContent = gapPrefix + fmtEurM(r.gapM);
+        els.outGapSub.textContent =
+          "Current " + r.curMultiple.toFixed(2) + "\u00D7 vs. " + r.reqMultiple.toFixed(2) + "\u00D7 required (" + gapLabel + ")";
+
+        els.outGap.classList.remove("is-green", "is-amber", "is-red");
+        els.coveragePill.classList.remove("is-surplus", "is-amber", "is-gap");
+        if (r.gapM >= 0) {
+          els.outGap.classList.add("is-green");
+          els.coveragePill.classList.add("is-surplus");
+          els.svgOpenBar.setAttribute("fill", "var(--hv-green)");
+        } else if (r.openM / r.requiredM >= 0.85) {
+          els.outGap.classList.add("is-amber");
+          els.coveragePill.classList.add("is-amber");
+          els.svgOpenBar.setAttribute("fill", "var(--hv-amber)");
+        } else {
+          els.outGap.classList.add("is-red");
+          els.coveragePill.classList.add("is-gap");
+          els.svgOpenBar.setAttribute("fill", "var(--hv-accent)");
+        }
+        els.coveragePill.textContent = gapPrefix + fmtEurM(r.gapM) + " " + gapLabel;
+
+        var maxVal = Math.max(r.openM, r.requiredM, 1);
+        var openWidth = Math.max(12, Math.round((r.openM / maxVal) * 480));
+        var reqWidth = Math.max(12, Math.round((r.requiredM / maxVal) * 480));
+        els.svgOpenBar.setAttribute("width", String(openWidth));
+        els.svgReqBar.setAttribute("width", String(reqWidth));
+        els.svgOpenLabel.textContent = fmtEurM(r.openM) + " (" + r.curMultiple.toFixed(2) + "x)";
+        els.svgReqLabel.textContent = fmtEurM(r.requiredM) + " (" + r.reqMultiple.toFixed(2) + "x)";
+
+        els.outHours.textContent = r.reclaimedHoursYr.toLocaleString("en-US") + " hrs";
+        els.outHoursSub.textContent =
+          r.reclaimedPerRepWk.toFixed(1) + " hrs/rep/wk reclaimed (40% admin drag cut)";
+
+        els.outLift.textContent = fmtEurCompact(r.totalLiftEur);
+        els.outLiftSub.textContent =
+          fmtEurCompact(r.hygieneLiftEur) + " hygiene cleanup + " + fmtEurCompact(r.convLiftEur) + " +2pt conv. lift";
+
+        els.outPayback.textContent = r.paybackText;
+      }
+
+      function buildSummaryText() {
+        var r = compute();
+        var gapPrefix = r.gapM >= 0 ? "+" : "";
+        var gapLabel = r.gapM >= 0 ? "Surplus" : "Gap";
+        return [
+          "Helmsman Vision \u2014 48-Hour Pipeline & Pilot ROI Brief (Privacy-Safe)",
+          "--------------------------------------------------------------------",
+          "Inputs:",
+          "- Sellers: " + r.sellers + " reps",
+          "- Annual Revenue Target: \u20AC" + r.targetM.toFixed(1) + "M",
+          "- Current Close Rate: " + r.closePct + "%",
+          "- Current Open Pipeline: \u20AC" + r.openM.toFixed(1) + "M (" + r.curMultiple.toFixed(2) + "x coverage)",
+          "- Weekly CRM Admin Hours / Rep: " + r.adminHrs.toFixed(1) + " hrs/wk",
+          "",
+          "Projected Pilot Outcomes:",
+          "- Required Top-of-Funnel Pipeline (Magic Formula): " + fmtEurM(r.requiredM) + " (" + r.reqMultiple.toFixed(2) + "x target)",
+          "- Coverage " + gapLabel + ": " + gapPrefix + fmtEurM(r.gapM),
+          "- Reclaimed Selling Hours / Year: " + r.reclaimedHoursYr.toLocaleString("en-US") + " hrs (" + r.reclaimedPerRepWk.toFixed(1) + " hrs/rep/wk @ 40% drag cut)",
+          "- Conservative Pipeline Lift / Year: " + fmtEurCompact(r.totalLiftEur) + " (" + fmtEurCompact(r.hygieneLiftEur) + " hygiene + " + fmtEurCompact(r.convLiftEur) + " +2pt conv. lift)",
+          "- Estimated Pilot Payback Window: " + r.paybackText + " (vs. \u20AC6,000 flat pilot fee, 100% credited to annual SaaS)",
+          "",
+          "Next Step: 48-Hour Anonymized CSV Pipeline Hygiene Audit \u2014 https://helmsmanvision.github.io/pilot.html"
+        ].join("\n");
+      }
+
+      function copyBrief() {
+        var text = buildSummaryText();
+        function onSuccess() {
+          els.copyBtn.textContent = "Copied ROI Brief \u2713";
+          els.copyStatus.textContent = "Privacy-safe ROI brief copied to clipboard.";
+          setTimeout(function () {
+            els.copyBtn.textContent = "Copy ROI Brief";
+            els.copyStatus.textContent = "";
+          }, 2600);
+        }
+        function fallbackCopy() {
+          var ta = document.createElement("textarea");
+          ta.value = text;
+          ta.setAttribute("readonly", "");
+          ta.style.position = "fixed";
+          ta.style.left = "-9999px";
+          document.body.appendChild(ta);
+          ta.select();
+          try {
+            document.execCommand("copy");
+            onSuccess();
+          } catch (_) {
+            els.copyStatus.textContent = "Copy unavailable in this browser context.";
+          }
+          document.body.removeChild(ta);
+        }
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(onSuccess, fallbackCopy);
+        } else {
+          fallbackCopy();
+        }
+      }
+
+      Object.keys(inputs).forEach(function (k) {
+        inputs[k].addEventListener("input", render);
+      });
+
+      els.copyBtn.addEventListener("click", copyBrief);
+      els.resetBtn.addEventListener("click", function () {
+        inputs.sellers.value = String(DEFAULTS.sellers);
+        inputs.target.value = String(DEFAULTS.target);
+        inputs.close.value = String(DEFAULTS.close);
+        inputs.pipeline.value = String(DEFAULTS.pipeline);
+        inputs.admin.value = String(DEFAULTS.admin);
+        render();
+        els.copyStatus.textContent = "Defaults restored.";
+        setTimeout(function () {
+          els.copyStatus.textContent = "";
+        }, 1800);
+      });
+
+      render();
+    })();
+  </script>
 </body>
 </html>
