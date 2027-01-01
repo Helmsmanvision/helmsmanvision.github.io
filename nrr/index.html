@@ -1,0 +1,2839 @@
+<!DOCTYPE html>
+<html lang="en-GB" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Helmsman NRR, LAER &amp; Budget Studio — Helmsman Vision</title>
+  <meta name="description" content="Standalone executive browser studio for Net Retention Rate (NRR) modelling, TSIA XaaS unit economics, 5-Tier Account Pyramid, 1:8 management span audit, LAER 10-step RACI, Annual Budget Exit-Rate Bridge, Intelligence v2 P10/P50/P90 forecasts, and all six Helmsman architecture diagrams." />
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg" />
+  <link rel="stylesheet" href="../tokens.css" />
+  <style>
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: var(--hv-font-sans);
+      background: var(--hv-bg-canvas);
+      color: var(--hv-text-primary);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      color: var(--hv-accent-bright);
+      text-decoration: none;
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+
+    button, input, textarea, select {
+      font-family: inherit;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--hv-accent-bright);
+      outline-offset: 2px;
+    }
+
+    /* ==================== TOP EXECUTIVE BAR ==================== */
+    .studio-topbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      padding: 12px 24px;
+      background: var(--hv-bg-surface);
+      border-bottom: 1px solid var(--hv-border);
+      box-shadow: var(--hv-shadow-card);
+    }
+
+    .brand-lockup {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      color: var(--hv-text-primary);
+      text-decoration: none;
+    }
+
+    .brand-lockup:hover {
+      text-decoration: none;
+    }
+
+    .brand-mark {
+      width: 34px;
+      height: 34px;
+      flex-shrink: 0;
+    }
+
+    .brand-title {
+      font-size: 0.96rem;
+      font-weight: 800;
+      letter-spacing: 0.02em;
+      color: var(--hv-text-primary);
+    }
+
+    .brand-title .accent {
+      color: var(--hv-accent-bright);
+    }
+
+    .brand-sub {
+      font-size: 0.72rem;
+      color: var(--hv-text-muted);
+      letter-spacing: 0.02em;
+    }
+
+    .topbar-nav {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .nav-pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 6px 11px;
+      border-radius: var(--hv-radius-sm);
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--hv-text-secondary);
+      border: 1px solid transparent;
+      transition: background 0.16s ease, color 0.16s ease, border-color 0.16s ease;
+    }
+
+    .nav-pill:hover {
+      background: var(--hv-bg-subtle);
+      color: var(--hv-text-primary);
+      border-color: var(--hv-border);
+      text-decoration: none;
+    }
+
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .theme-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--hv-border-strong);
+      background: var(--hv-bg-elevated);
+      color: var(--hv-text-primary);
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .theme-btn:hover {
+      background: var(--hv-bg-subtle);
+    }
+
+    .theme-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--hv-accent-bright);
+      display: inline-block;
+    }
+
+    .guardrail-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 11px;
+      border-radius: 999px;
+      font-size: 0.74rem;
+      font-weight: 600;
+      background: var(--hv-green-soft);
+      color: var(--hv-green);
+      border: 1px solid rgba(16, 185, 129, 0.3);
+    }
+
+    /* ==================== SHELL & TAB STRIP ==================== */
+    .studio-shell {
+      max-width: 1380px;
+      margin: 0 auto;
+      padding: 20px 24px 64px;
+    }
+
+    .studio-hero {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
+      padding: 20px 24px;
+      background: var(--hv-bg-surface);
+      border: 1px solid var(--hv-border);
+      border-radius: var(--hv-radius-lg);
+      box-shadow: var(--hv-shadow-card);
+    }
+
+    .studio-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--hv-accent-bright);
+      margin-bottom: 6px;
+    }
+
+    .studio-hero h1 {
+      margin: 0 0 6px;
+      font-size: clamp(1.35rem, 2.2vw, 1.85rem);
+      font-weight: 800;
+      line-height: 1.2;
+    }
+
+    .studio-hero p {
+      margin: 0;
+      max-width: 780px;
+      font-size: 0.9rem;
+      color: var(--hv-text-secondary);
+    }
+
+    .hero-meta-strip {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .meta-chip {
+      padding: 8px 12px;
+      border-radius: var(--hv-radius-md);
+      background: var(--hv-bg-elevated);
+      border: 1px solid var(--hv-border);
+      font-size: 0.76rem;
+      color: var(--hv-text-secondary);
+    }
+
+    .meta-chip strong {
+      display: block;
+      font-size: 0.95rem;
+      color: var(--hv-text-primary);
+      font-family: var(--hv-font-mono);
+    }
+
+    /* Main 5-Tab Navigation */
+    .tab-bar {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 20px;
+      padding: 8px;
+      background: var(--hv-bg-surface);
+      border: 1px solid var(--hv-border);
+      border-radius: var(--hv-radius-lg);
+    }
+
+    .tab-btn {
+      flex: 1 1 190px;
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      padding: 11px 14px;
+      border: 1px solid transparent;
+      border-radius: var(--hv-radius-md);
+      background: transparent;
+      color: var(--hv-text-secondary);
+      font-size: 0.84rem;
+      font-weight: 700;
+      text-align: left;
+      cursor: pointer;
+      transition: background 0.16s ease, color 0.16s ease, border-color 0.16s ease;
+    }
+
+    .tab-btn:hover {
+      background: var(--hv-bg-subtle);
+      color: var(--hv-text-primary);
+    }
+
+    .tab-btn.active {
+      background: var(--hv-accent);
+      color: var(--hv-accent-fg);
+      border-color: var(--hv-accent-bright);
+    }
+
+    .tab-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 22px;
+      height: 22px;
+      border-radius: 6px;
+      font-family: var(--hv-font-mono);
+      font-size: 0.74rem;
+      font-weight: 800;
+      background: rgba(255, 255, 255, 0.14);
+      flex-shrink: 0;
+    }
+
+    .tab-btn.active .tab-num {
+      background: rgba(0, 16, 32, 0.22);
+    }
+
+    .tab-panel {
+      display: none;
+    }
+
+    .tab-panel.active {
+      display: block;
+    }
+
+    /* ==================== SHARED CARDS & GRIDS ==================== */
+    .card {
+      background: var(--hv-bg-surface);
+      border: 1px solid var(--hv-border);
+      border-radius: var(--hv-radius-lg);
+      padding: 20px 22px;
+      box-shadow: var(--hv-shadow-card);
+    }
+
+    .card-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+    }
+
+    .card-title {
+      margin: 0;
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: var(--hv-text-primary);
+    }
+
+    .card-sub {
+      margin: 3px 0 0;
+      font-size: 0.82rem;
+      color: var(--hv-text-muted);
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .grid-4 {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .stack {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .kpi-card {
+      background: var(--hv-bg-surface);
+      border: 1px solid var(--hv-border);
+      border-radius: var(--hv-radius-md);
+      padding: 16px 18px;
+      box-shadow: var(--hv-shadow-card);
+    }
+
+    .kpi-label {
+      font-size: 0.74rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--hv-text-muted);
+    }
+
+    .kpi-value {
+      margin-top: 6px;
+      font-size: 1.7rem;
+      font-weight: 800;
+      font-family: var(--hv-font-mono);
+      line-height: 1.15;
+      color: var(--hv-text-primary);
+    }
+
+    .kpi-foot {
+      margin-top: 6px;
+      font-size: 0.78rem;
+      color: var(--hv-text-secondary);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 0.73rem;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .pill-green {
+      background: var(--hv-green-soft);
+      color: var(--hv-green);
+    }
+
+    .pill-amber {
+      background: var(--hv-amber-soft);
+      color: var(--hv-amber);
+    }
+
+    .pill-red {
+      background: var(--hv-red-soft);
+      color: var(--hv-red);
+    }
+
+    .pill-accent {
+      background: var(--hv-bg-subtle);
+      color: var(--hv-accent-bright);
+      border: 1px solid var(--hv-border-strong);
+    }
+
+    .btn-row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 13px;
+      border-radius: var(--hv-radius-sm);
+      border: 1px solid var(--hv-border-strong);
+      background: var(--hv-bg-elevated);
+      color: var(--hv-text-primary);
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+
+    .btn:hover {
+      background: var(--hv-bg-subtle);
+    }
+
+    .btn.active,
+    .btn-primary {
+      background: var(--hv-accent);
+      color: var(--hv-accent-fg);
+      border-color: var(--hv-accent-bright);
+    }
+
+    .btn-primary:hover {
+      filter: brightness(1.06);
+    }
+
+    /* ==================== SLIDERS ==================== */
+    .slider-list {
+      display: flex;
+      flex-direction: column;
+      gap: 13px;
+    }
+
+    .slider-row {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .slider-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 10px;
+      font-size: 0.83rem;
+    }
+
+    .slider-head label {
+      font-weight: 600;
+      color: var(--hv-text-secondary);
+    }
+
+    .slider-val {
+      font-family: var(--hv-font-mono);
+      font-weight: 800;
+      color: var(--hv-accent-bright);
+    }
+
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--hv-accent-bright);
+      cursor: pointer;
+    }
+
+    /* ==================== TABLES ==================== */
+    .table-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--hv-border);
+      border-radius: var(--hv-radius-md);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.82rem;
+    }
+
+    th, td {
+      padding: 10px 12px;
+      text-align: left;
+      border-bottom: 1px solid var(--hv-border);
+      vertical-align: top;
+    }
+
+    th {
+      background: var(--hv-bg-elevated);
+      font-size: 0.73rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--hv-text-muted);
+      white-space: nowrap;
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    .num {
+      text-align: right;
+      font-family: var(--hv-font-mono);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    /* ==================== SVG CONTAINERS ==================== */
+    .svg-box {
+      width: 100%;
+      background: var(--hv-bg-elevated);
+      border: 1px solid var(--hv-border);
+      border-radius: var(--hv-radius-md);
+      padding: 12px;
+      overflow: hidden;
+    }
+
+    .svg-box svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    /* ==================== TSIA & BARS ==================== */
+    .bar-track {
+      height: 11px;
+      border-radius: 999px;
+      background: var(--hv-bg-elevated);
+      border: 1px solid var(--hv-border);
+      overflow: hidden;
+    }
+
+    .bar-fill {
+      height: 100%;
+      border-radius: 999px;
+      transition: width 0.25s ease;
+    }
+
+    .tsia-item {
+      padding: 12px 14px;
+      border-radius: var(--hv-radius-md);
+      background: var(--hv-bg-elevated);
+      border: 1px solid var(--hv-border);
+    }
+
+    .tsia-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 6px;
+      flex-wrap: wrap;
+    }
+
+    .tsia-cost {
+      font-family: var(--hv-font-mono);
+      font-weight: 800;
+      font-size: 1.05rem;
+    }
+
+    /* ==================== TAB 2: PYRAMID & SPAN ==================== */
+    .pyramid-stack {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 7px;
+      margin-bottom: 16px;
+    }
+
+    .pyramid-tier {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 14px;
+      border-radius: var(--hv-radius-sm);
+      border: 1px solid var(--hv-border-strong);
+      background: var(--hv-bg-elevated);
+      color: var(--hv-text-primary);
+      cursor: pointer;
+      transition: transform 0.14s ease, border-color 0.14s ease, background 0.14s ease;
+      font-size: 0.81rem;
+    }
+
+    .pyramid-tier:hover,
+    .pyramid-tier.selected {
+      background: var(--hv-bg-subtle);
+      border-color: var(--hv-accent-bright);
+      transform: translateY(-1px);
+    }
+
+    .tier-detail-box {
+      padding: 13px 15px;
+      border-radius: var(--hv-radius-md);
+      background: var(--hv-bg-elevated);
+      border: 1px solid var(--hv-border-strong);
+      font-size: 0.83rem;
+      margin-bottom: 14px;
+    }
+
+    .span-row {
+      display: grid;
+      grid-template-columns: 122px 1fr 78px;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.79rem;
+    }
+
+    .span-bar-wrap {
+      position: relative;
+      height: 16px;
+      background: var(--hv-bg-elevated);
+      border-radius: 4px;
+      border: 1px solid var(--hv-border);
+      overflow: hidden;
+    }
+
+    .span-limit-line {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 34.8%;
+      width: 2px;
+      background: var(--hv-accent-bright);
+      z-index: 2;
+    }
+
+    .span-bar-fill {
+      height: 100%;
+      border-radius: 3px;
+    }
+
+    /* ==================== TAB 3: RACI, PACKAGES & VOCAB ==================== */
+    .raci-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 34px;
+      padding: 3px 7px;
+      border-radius: 5px;
+      font-family: var(--hv-font-mono);
+      font-size: 0.75rem;
+      font-weight: 800;
+    }
+
+    .raci-AR { background: var(--hv-accent); color: var(--hv-accent-fg); }
+    .raci-A  { background: var(--hv-green-soft); color: var(--hv-green); border: 1px solid rgba(16, 185, 129, 0.35); }
+    .raci-R  { background: var(--hv-bg-subtle); color: var(--hv-accent-bright); border: 1px solid var(--hv-border-strong); }
+    .raci-C  { background: var(--hv-amber-soft); color: var(--hv-amber); }
+    .raci-I  { background: var(--hv-bg-elevated); color: var(--hv-text-muted); border: 1px solid var(--hv-border); }
+
+    .raci-dim {
+      opacity: 0.28;
+    }
+
+    .layer-card {
+      padding: 16px 18px;
+      border-radius: var(--hv-radius-md);
+      background: var(--hv-bg-elevated);
+      border: 1px solid var(--hv-border);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .layer-tag {
+      font-size: 0.71rem;
+      font-weight: 800;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      color: var(--hv-accent-bright);
+    }
+
+    .vocab-search {
+      width: 100%;
+      max-width: 340px;
+      padding: 8px 12px;
+      border-radius: var(--hv-radius-sm);
+      border: 1px solid var(--hv-border-strong);
+      background: var(--hv-bg-elevated);
+      color: var(--hv-text-primary);
+      font-size: 0.84rem;
+    }
+
+    .vocab-card {
+      padding: 14px 16px;
+      border-radius: var(--hv-radius-md);
+      background: var(--hv-bg-elevated);
+      border: 1px solid var(--hv-border);
+    }
+
+    .vocab-term {
+      font-weight: 800;
+      font-size: 0.94rem;
+      color: var(--hv-accent-bright);
+    }
+
+    .vocab-full {
+      font-size: 0.76rem;
+      color: var(--hv-text-muted);
+      margin-bottom: 6px;
+    }
+
+    .vocab-def {
+      margin: 0 0 8px;
+      font-size: 0.81rem;
+      color: var(--hv-text-secondary);
+    }
+
+    /* ==================== TAB 4: CALENDAR & FAB SCORER ==================== */
+    .cal-grid {
+      display: grid;
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .cal-month {
+      padding: 12px;
+      border-radius: var(--hv-radius-md);
+      background: var(--hv-bg-elevated);
+      border: 1px solid var(--hv-border);
+      cursor: pointer;
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+
+    .cal-month:hover,
+    .cal-month.active {
+      border-color: var(--hv-accent-bright);
+      background: var(--hv-bg-subtle);
+    }
+
+    .cal-m-code {
+      font-family: var(--hv-font-mono);
+      font-size: 0.74rem;
+      font-weight: 800;
+      color: var(--hv-accent-bright);
+      text-transform: uppercase;
+    }
+
+    .cal-m-title {
+      margin-top: 4px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--hv-text-primary);
+    }
+
+    .cal-m-sub {
+      margin-top: 4px;
+      font-size: 0.74rem;
+      color: var(--hv-text-muted);
+    }
+
+    .fab-textarea {
+      width: 100%;
+      min-height: 112px;
+      padding: 12px;
+      border-radius: var(--hv-radius-md);
+      border: 1px solid var(--hv-border-strong);
+      background: var(--hv-bg-elevated);
+      color: var(--hv-text-primary);
+      font-size: 0.86rem;
+      line-height: 1.5;
+      resize: vertical;
+    }
+
+    .fab-alert {
+      padding: 11px 14px;
+      border-radius: var(--hv-radius-md);
+      font-size: 0.82rem;
+      font-weight: 600;
+    }
+
+    /* ==================== TAB 5: GALLERY ==================== */
+    .diagram-frame {
+      background: #001020;
+      border: 1px solid var(--hv-border-strong);
+      border-radius: var(--hv-radius-md);
+      padding: 10px;
+      overflow: hidden;
+    }
+
+    .diagram-frame img {
+      width: 100%;
+      height: auto;
+      display: block;
+      border-radius: 6px;
+    }
+
+    .takeaway-list {
+      margin: 12px 0 0;
+      padding-left: 18px;
+      font-size: 0.85rem;
+      color: var(--hv-text-secondary);
+    }
+
+    .takeaway-list li {
+      margin-bottom: 5px;
+    }
+
+    /* ==================== FOOTER ==================== */
+    .studio-footer {
+      margin-top: 34px;
+      padding-top: 18px;
+      border-top: 1px solid var(--hv-border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+      font-size: 0.78rem;
+      color: var(--hv-text-muted);
+    }
+
+    /* ==================== RESPONSIVE ==================== */
+    @media (max-width: 1080px) {
+      .grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .grid-3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .cal-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    }
+
+    @media (max-width: 820px) {
+      .grid-2, .grid-3 { grid-template-columns: 1fr; }
+      .cal-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .studio-topbar { padding: 12px 14px; }
+      .studio-shell { padding: 14px 14px 48px; }
+    }
+
+    /* ==================== PRINT / PDF ==================== */
+    @media print {
+      .studio-topbar,
+      .tab-bar,
+      .no-print {
+        display: none !important;
+      }
+
+      body {
+        background: #ffffff;
+        color: #0f172a;
+      }
+
+      .studio-shell {
+        max-width: 100%;
+        padding: 0;
+      }
+
+      .card {
+        box-shadow: none;
+        break-inside: avoid;
+        margin-bottom: 16px;
+      }
+
+      .diagram-card {
+        page-break-inside: avoid;
+        margin-bottom: 20px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- ==================== TOP EXECUTIVE HEADER ==================== -->
+  <header class="studio-topbar" role="banner">
+    <a class="brand-lockup" href="../index.html" aria-label="Helmsman Vision Home">
+      <img src="../assets/helmsman-mark.svg" alt="Helmsman Vision 8-spoke wheel" class="brand-mark" width="34" height="34" />
+      <div>
+        <div class="brand-title">Helmsman <span class="accent">NRR, LAER &amp; Budget Studio</span></div>
+        <div class="brand-sub">Net Retention Rate · LAER Lifecycle · Contract Conversion · Annual Exit-Rate Bridge</div>
+      </div>
+    </a>
+
+    <nav class="topbar-nav" aria-label="Helmsman Suite Navigation">
+      <a class="nav-pill" href="../">Home</a>
+      <a class="nav-pill" href="../app/">App v0.2</a>
+      <a class="nav-pill" href="../intel/">Active Intel</a>
+      <a class="nav-pill" href="../gym-vr/">VR Gym</a>
+      <a class="nav-pill" href="../pilot.html">ROI Calculator</a>
+    </nav>
+
+    <div class="topbar-actions">
+      <span class="guardrail-badge" title="Advisory commercial planning only — automated HR scoring or decisions strictly prohibited under EU AI Act Annex III">
+        EU AI Act · HITL Advisory
+      </span>
+      <button type="button" id="theme-toggle" class="theme-btn" aria-label="Toggle between Helmsman Dark and K-Vision Light colour theme">
+        <span class="theme-dot" aria-hidden="true"></span>
+        <span id="theme-label">K-Vision Light</span>
+      </button>
+    </div>
+  </header>
+
+  <main class="studio-shell">
+    <!-- ==================== STUDIO EXECUTIVE BANNER ==================== -->
+    <section class="studio-hero" aria-label="Studio overview">
+      <div>
+        <div class="studio-kicker">Helmsman Vision · Recurring Revenue &amp; Post-Sale Operating System</div>
+        <h1>Net Retention Rate (NRR), LAER Lifecycle &amp; Annual Budget Studio</h1>
+        <p>
+          Interactive executive modelling studio uniting Customer Success, Digital Sales, Field Sales, and Finance around
+          <strong>NRR &gt; 104%</strong>, <strong>5-Tier Account Segmentation</strong>, <strong>1:8 Management Span Governance</strong>,
+          <strong>Contract-to-ARR Conversion</strong>, <strong>Exit-Rate Budget Bridging</strong>, and <strong>Intelligence v2 Forecasting</strong>.
+        </p>
+      </div>
+      <div class="hero-meta-strip">
+        <div class="meta-chip"><span>Baseline Dataset</span><strong>1,024 CRM Rows</strong></div>
+        <div class="meta-chip"><span>Open Pipeline</span><strong>£210.34M</strong></div>
+        <div class="meta-chip"><span>NRR Target</span><strong>&gt; 104.0%</strong></div>
+      </div>
+    </section>
+
+    <!-- ==================== 5 INTERACTIVE TABS ==================== -->
+    <div class="tab-bar" role="tablist" aria-label="Studio modules">
+      <button type="button" class="tab-btn active" role="tab" id="tab-btn-nrr" aria-selected="true" aria-controls="panel-nrr" data-tab="nrr">
+        <span class="tab-num">01</span>
+        <span>NRR Waterfall &amp; 5-Year ROI</span>
+      </button>
+      <button type="button" class="tab-btn" role="tab" id="tab-btn-pyramid" aria-selected="false" aria-controls="panel-pyramid" data-tab="pyramid">
+        <span class="tab-num">02</span>
+        <span>5-Tier Pyramid, 1:8 Span &amp; Conversion</span>
+      </button>
+      <button type="button" class="tab-btn" role="tab" id="tab-btn-laer" aria-selected="false" aria-controls="panel-laer" data-tab="laer">
+        <span class="tab-num">03</span>
+        <span>LAER RACI, Packages &amp; Vocabulary</span>
+      </button>
+      <button type="button" class="tab-btn" role="tab" id="tab-btn-budget" aria-selected="false" aria-controls="panel-budget" data-tab="budget">
+        <span class="tab-num">04</span>
+        <span>Budget Exit-Rate &amp; Intel v2</span>
+      </button>
+      <button type="button" class="tab-btn" role="tab" id="tab-btn-gallery" aria-selected="false" aria-controls="panel-gallery" data-tab="gallery">
+        <span class="tab-num">05</span>
+        <span>Visual Architecture Gallery (6)</span>
+      </button>
+    </div>
+
+    <!-- =====================================================================
+         TAB 1 — NRR WATERFALL & 5-YEAR ROI SIMULATOR
+         ===================================================================== -->
+    <section class="tab-panel active" id="panel-nrr" role="tabpanel" aria-labelledby="tab-btn-nrr">
+      <div class="stack">
+        <!-- Preset Toolbar -->
+        <div class="card" style="padding:14px 20px;">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;">
+            <div>
+              <strong style="font-size:0.88rem;">Quick Scenario Presets:</strong>
+              <span style="font-size:0.8rem;color:var(--hv-text-muted);margin-left:6px;">Compare pre-transformation leakage against target and best-in-class recurring retention.</span>
+            </div>
+            <div class="btn-row">
+              <button type="button" class="btn active" id="preset-baseline" data-preset="baseline">Baseline 98.1%</button>
+              <button type="button" class="btn" id="preset-target" data-preset="target">Target 104%+</button>
+              <button type="button" class="btn" id="preset-bic" data-preset="bic">Best-in-Class 112%</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- 4 Live KPI Cards -->
+        <div class="grid-4" aria-live="polite">
+          <div class="kpi-card">
+            <div class="kpi-label">Net Retention Rate (NRR)</div>
+            <div class="kpi-value" id="kpi-nrr">98.1%</div>
+            <div class="kpi-foot"><span class="pill pill-red" id="kpi-nrr-band">Leaky Bucket (&lt;100%)</span></div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">Gross Retention Rate (GRR)</div>
+            <div class="kpi-value" id="kpi-grr">78.9%</div>
+            <div class="kpi-foot"><span id="kpi-grr-sub">Excludes expansion gains</span></div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">Net Retention Revenue</div>
+            <div class="kpi-value" id="kpi-net-rev">£43.08M</div>
+            <div class="kpi-foot"><span id="kpi-net-delta">−£0.83M vs. Y1 Base</span></div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">Year 2 Total Revenue</div>
+            <div class="kpi-value" id="kpi-y2-rev">£51.58M</div>
+            <div class="kpi-foot">
+              <span class="pill pill-accent" id="kpi-ontime-pill">On-Time 86%</span>
+              <span class="pill pill-green" id="kpi-res-pill">Resolved 94%</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Sliders + SVG Waterfall -->
+        <div class="grid-2">
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h2 class="card-title">NRR &amp; Operational Levers</h2>
+                <p class="card-sub">Adjust recurring cohort assumptions; New Business sits strictly below the NRR line.</p>
+              </div>
+            </div>
+            <div class="slider-list">
+              <div class="slider-row">
+                <div class="slider-head">
+                  <label for="in-base">Base Renewable ARR (£10M–£300M)</label>
+                  <span class="slider-val" id="val-base">£43.91M</span>
+                </div>
+                <input type="range" id="in-base" min="10" max="300" step="0.01" value="43.91" />
+              </div>
+
+              <div class="slider-row">
+                <div class="slider-head">
+                  <label for="in-churn">Logo Churn % (0–15%)</label>
+                  <span class="slider-val" id="val-churn">3.4% (−£1.49M)</span>
+                </div>
+                <input type="range" id="in-churn" min="0" max="15" step="0.1" value="3.4" />
+              </div>
+
+              <div class="slider-row">
+                <div class="slider-head">
+                  <label for="in-downsell">Down-sell Contraction % (0–25%)</label>
+                  <span class="slider-val" id="val-downsell">17.7% (−£7.77M)</span>
+                </div>
+                <input type="range" id="in-downsell" min="0" max="25" step="0.1" value="17.7" />
+              </div>
+
+              <div class="slider-row">
+                <div class="slider-head">
+                  <label for="in-upsell">Up-sell &amp; Cross-sell Expansion % (0–35%)</label>
+                  <span class="slider-val" id="val-upsell">19.2% (+£8.43M)</span>
+                </div>
+                <input type="range" id="in-upsell" min="0" max="35" step="0.1" value="19.2" />
+              </div>
+
+              <div class="slider-row">
+                <div class="slider-head">
+                  <label for="in-newbiz">New Business Acquisition (£0–£50M)</label>
+                  <span class="slider-val" id="val-newbiz">£8.50M</span>
+                </div>
+                <input type="range" id="in-newbiz" min="0" max="50" step="0.5" value="8.5" />
+              </div>
+
+              <div class="grid-2" style="gap:12px;margin-top:4px;">
+                <div class="slider-row">
+                  <div class="slider-head">
+                    <label for="in-ontime">On-Time Renewal %</label>
+                    <span class="slider-val" id="val-ontime">86%</span>
+                  </div>
+                  <input type="range" id="in-ontime" min="50" max="100" step="1" value="86" />
+                </div>
+                <div class="slider-row">
+                  <div class="slider-head">
+                    <label for="in-resolution">Contract Resolution %</label>
+                    <span class="slider-val" id="val-resolution">94%</span>
+                  </div>
+                  <input type="range" id="in-resolution" min="60" max="100" step="1" value="94" />
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h2 class="card-title">Live NRR Revenue Waterfall</h2>
+                <p class="card-sub">NRR (%) = (Y1 Renewable − Churn − Down-sell + Up/Cross-sell) ÷ Y1 Renewable</p>
+              </div>
+              <span class="pill pill-accent" id="waterfall-target-gap">Gap to 104%: +5.9 pp</span>
+            </div>
+            <div class="svg-box" id="nrr-waterfall-wrap" aria-label="Dynamic NRR Waterfall Bar Chart"></div>
+            <p style="margin:12px 0 0;font-size:0.79rem;color:var(--hv-text-muted);" id="nrr-operational-note">
+              Operational discipline: improving On-Time Renewal from 86% toward 95% and resolving 94%+ of legacy contract disputes eliminates silent quarterly slippage.
+            </p>
+          </div>
+        </div>
+
+        <!-- TSIA Economics + 5-Year Business Case -->
+        <div class="grid-2">
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h2 class="card-title">TSIA High-Margin XaaS Unit Economics</h2>
+                <p class="card-sub">Benchmarked cost per £1 of ARR (Sales &amp; Marketing = 30% of revenue)</p>
+              </div>
+              <span class="pill pill-green">Switch Investment Proof</span>
+            </div>
+            <div class="stack" style="gap:12px;">
+              <div class="tsia-item">
+                <div class="tsia-top">
+                  <div>
+                    <strong>CAC — New Acquisition</strong>
+                    <div style="font-size:0.76rem;color:var(--hv-text-muted);">65% of S&amp;M spend · 19.5% of total revenue</div>
+                  </div>
+                  <div style="text-align:right;">
+                    <div class="tsia-cost" style="color:var(--hv-red);">£1.07</div>
+                    <span class="pill pill-red">1.0&times; Baseline</span>
+                  </div>
+                </div>
+                <div class="bar-track"><div class="bar-fill" style="width:100%;background:var(--hv-red);"></div></div>
+              </div>
+
+              <div class="tsia-item">
+                <div class="tsia-top">
+                  <div>
+                    <strong>CEC — Customer Expansion (Up/Cross-sell)</strong>
+                    <div style="font-size:0.76rem;color:var(--hv-text-muted);">15% of S&amp;M spend · 4.5% of total revenue</div>
+                  </div>
+                  <div style="text-align:right;">
+                    <div class="tsia-cost" style="color:var(--hv-accent-bright);">£0.18</div>
+                    <span class="pill pill-accent">5.9&times; More Efficient</span>
+                  </div>
+                </div>
+                <div class="bar-track"><div class="bar-fill" style="width:16.8%;background:var(--hv-accent-bright);"></div></div>
+              </div>
+
+              <div class="tsia-item">
+                <div class="tsia-top">
+                  <div>
+                    <strong>CRC — Customer Retention (Renewals &amp; CS)</strong>
+                    <div style="font-size:0.76rem;color:var(--hv-text-muted);">20% of S&amp;M spend · 6.0% of total revenue</div>
+                  </div>
+                  <div style="text-align:right;">
+                    <div class="tsia-cost" style="color:var(--hv-green);">£0.12</div>
+                    <span class="pill pill-green">8.9&times; More Efficient</span>
+                  </div>
+                </div>
+                <div class="bar-track"><div class="bar-fill" style="width:11.2%;background:var(--hv-green);"></div></div>
+              </div>
+
+              <div style="padding:11px 14px;border-radius:var(--hv-radius-md);background:var(--hv-bg-subtle);border:1px solid var(--hv-border-strong);font-size:0.81rem;">
+                <strong>Executive Mandate (Switch Investments):</strong> Retaining £1 of existing ARR costs <strong>£0.12</strong> and expanding £1 costs <strong>£0.18</strong>, versus <strong>£1.07</strong> to acquire a new logo. Rebalancing reactive support into proactive Customer Success delivers the fastest compounding margin gain.
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h2 class="card-title">5-Year Compounding Business Case</h2>
+                <p class="card-sub" id="bc-subtitle">Canonical £260.0M illustrative enterprise base · 50% investment ratio</p>
+              </div>
+              <div class="btn-row">
+                <button type="button" class="btn active" id="bc-mode-260" data-bcmode="260">£260M Base</button>
+                <button type="button" class="btn" id="bc-mode-slider" data-bcmode="slider">Slider Base</button>
+              </div>
+            </div>
+
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Year</th>
+                    <th class="num">CS Uplift</th>
+                    <th class="num">Renewals Uplift</th>
+                    <th class="num">Gross Outcome</th>
+                    <th class="num">Investment</th>
+                    <th class="num">Net Return</th>
+                  </tr>
+                </thead>
+                <tbody id="bc-tbody"></tbody>
+              </table>
+            </div>
+
+            <div class="grid-3" style="margin-top:12px;gap:10px;">
+              <div class="meta-chip">
+                <span>5-Yr Gross Outcome</span>
+                <strong id="bc-gross">£122.0M</strong>
+              </div>
+              <div class="meta-chip">
+                <span>5-Yr Investment</span>
+                <strong id="bc-invest">£48.0M</strong>
+              </div>
+              <div class="meta-chip" style="border-color:var(--hv-green);">
+                <span>5-Yr Net Return</span>
+                <strong style="color:var(--hv-green);" id="bc-net">£74.0M</strong>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         TAB 2 — 5-TIER ACCOUNT PYRAMID, 1:8 SPAN & CONTRACT CONVERSION
+         ===================================================================== -->
+    <section class="tab-panel" id="panel-pyramid" role="tabpanel" aria-labelledby="tab-btn-pyramid">
+      <div class="stack">
+        <!-- Context Banner -->
+        <div class="card" style="padding:14px 20px;">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;">
+            <div>
+              <strong style="font-size:0.9rem;">Verified Anonymised CRM Baseline (1,024 rows · 427 open accounts · £210.34M open pipeline)</strong>
+              <div style="font-size:0.8rem;color:var(--hv-text-muted);">£79,240 phantom Closed-Lost pipeline automatically stripped · 371 standalone accounts protected from blind imputation.</div>
+            </div>
+            <span class="pill pill-accent">Zero Personal Identifiers</span>
+          </div>
+        </div>
+
+        <!-- Top Row: 5-Tier Pyramid + 1:8 Management Span Audit -->
+        <div class="grid-2">
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h2 class="card-title">5-Tier Strategic Account Segmentation Pyramid</h2>
+                <p class="card-sub">Select any tier to inspect coverage roles, CSM ratio, and operating cadence.</p>
+              </div>
+              <span class="pill pill-accent">427 Accounts · £210.34M</span>
+            </div>
+
+            <div class="pyramid-stack" id="pyramid-visual" role="listbox" aria-label="5-Tier Account Pyramid"></div>
+            <div class="tier-detail-box" id="pyramid-detail"></div>
+
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Tier</th>
+                    <th class="num">Accounts</th>
+                    <th class="num">Open Pipeline</th>
+                    <th class="num">Share</th>
+                    <th>Coverage Motion</th>
+                  </tr>
+                </thead>
+                <tbody id="pyramid-tbody"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h2 class="card-title">1:8 Maximum Management Span Audit</h2>
+                <p class="card-sub">Organisational guardrail protecting coaching capacity across first-line sales and CS leaders.</p>
+              </div>
+              <span class="pill pill-red">6 / 8 Over Limit</span>
+            </div>
+
+            <div class="grid-4" style="gap:10px;margin-bottom:14px;">
+              <div class="meta-chip"><span>Managers</span><strong>8</strong></div>
+              <div class="meta-chip"><span>Avg Span</span><strong style="color:var(--hv-amber);">15.5</strong></div>
+              <div class="meta-chip"><span>Max Span</span><strong style="color:var(--hv-red);">23</strong></div>
+              <div class="meta-chip"><span>Add'l Needed</span><strong style="color:var(--hv-accent-bright);">+9</strong></div>
+            </div>
+
+            <div class="stack" style="gap:9px;margin-bottom:14px;" id="span-bars"></div>
+
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;font-size:0.78rem;color:var(--hv-text-muted);padding-top:8px;border-top:1px solid var(--hv-border);">
+              <span>Vertical cyan marker = <strong>1:8 Maximum Span Standard</strong> (124 total sellers across 8 anonymised first-line managers).</span>
+              <span class="pill pill-green">2 Compliant (25.0%)</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Bottom Row: Contract Conversion Queue + Customer 360 MDM Readiness -->
+        <div class="grid-2">
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h2 class="card-title">Contract Conversion Engine Queue</h2>
+                <p class="card-sub">Migrating legacy perpetual licence and standalone support lines into harmonised ARR.</p>
+              </div>
+              <span class="pill pill-green">+£63.79M Projected ARR</span>
+            </div>
+
+            <div class="grid-3" style="gap:10px;margin-bottom:14px;">
+              <div class="meta-chip"><span>Eligible Legacy Lines</span><strong>648 / 356 accts</strong></div>
+              <div class="meta-chip"><span>Convertible Legacy</span><strong>£115.33M</strong></div>
+              <div class="meta-chip"><span>Harmonised ARR Lift</span><strong style="color:var(--hv-green);">£63.79M</strong></div>
+            </div>
+
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Anonymised Account</th>
+                    <th>Region</th>
+                    <th class="num">Lines</th>
+                    <th class="num">Legacy Value</th>
+                    <th class="num">Projected ARR</th>
+                    <th>Priority</th>
+                  </tr>
+                </thead>
+                <tbody id="conversion-tbody"></tbody>
+              </table>
+            </div>
+            <p style="margin:10px 0 0;font-size:0.78rem;color:var(--hv-text-muted);">
+              Recurring software mix rises from <strong>5.3%</strong> (current subscriptions £11.19M) to <strong>47.2%</strong> post-conversion (£74.98M total harmonised ARR; £191.38M 3-year TCV).
+            </p>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h2 class="card-title">Customer 360 MDM Readiness Score</h2>
+                <p class="card-sub">Five mandatory single-source master pillars audited across 1,024 CRM records.</p>
+              </div>
+              <span class="pill pill-amber">63.6 / 100 · Transitional</span>
+            </div>
+
+            <div style="display:grid;grid-template-columns:150px 1fr;gap:16px;align-items:center;margin-bottom:14px;">
+              <div id="mdm-gauge-wrap" style="text-align:center;"></div>
+              <div style="font-size:0.82rem;color:var(--hv-text-secondary);">
+                <strong>Diagnosis:</strong> Resolving the <em>"Impossible Implementation"</em> requires unifying 2 CRM instances, reconciling 681 legacy entitlement lines, deploying a single TCV/AVC Contract Vault, and automating Closed-Lost hygiene.
+              </div>
+            </div>
+
+            <div class="stack" style="gap:10px;" id="mdm-pillars"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         TAB 3 — LAER 10-STEP RACI, SUCCESS PACKAGES & REVENUE VOCABULARY
+         ===================================================================== -->
+    <section class="tab-panel" id="panel-laer" role="tabpanel" aria-labelledby="tab-btn-laer">
+      <div class="stack">
+        <!-- 10-Step LAER RACI Matrix -->
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title">10-Step LAER End-to-End Lifecycle RACI Matrix</h2>
+              <p class="card-sub">TSIA division of labour across Land, Adopt, Expand, and Renew — zero handoff leakage.</p>
+            </div>
+            <div class="btn-row" aria-label="RACI legend">
+              <span class="raci-badge raci-AR">A/R</span>
+              <span class="raci-badge raci-A">A</span>
+              <span class="raci-badge raci-R">R</span>
+              <span class="raci-badge raci-C">C</span>
+              <span class="raci-badge raci-I">I</span>
+            </div>
+          </div>
+
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:14px;">
+            <div class="btn-row" id="raci-phase-filters" role="group" aria-label="Filter by LAER phase">
+              <button type="button" class="btn active" data-phase="All">All Steps (10)</button>
+              <button type="button" class="btn" data-phase="Land">L · Land (3)</button>
+              <button type="button" class="btn" data-phase="Adopt">A · Adopt (3)</button>
+              <button type="button" class="btn" data-phase="Expand">E · Expand (2)</button>
+              <button type="button" class="btn" data-phase="Renew">R · Renew (2)</button>
+            </div>
+            <div class="btn-row" id="raci-role-filters" role="group" aria-label="Highlight functional role">
+              <button type="button" class="btn active" data-role="All">All Roles</button>
+              <button type="button" class="btn" data-role="Customer Success">Customer Success</button>
+              <button type="button" class="btn" data-role="Digital Sales">Digital Sales</button>
+              <button type="button" class="btn" data-role="Field Sales">Field Sales</button>
+              <button type="button" class="btn" data-role="Renewal Specialist">Renewal Specialist</button>
+              <button type="button" class="btn" data-role="Finance">Finance</button>
+            </div>
+          </div>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>#</th>
+                  <th>Phase</th>
+                  <th>Lifecycle Process Step</th>
+                  <th style="text-align:center;">Customer Success</th>
+                  <th style="text-align:center;">Digital Sales</th>
+                  <th style="text-align:center;">Field Sales</th>
+                  <th style="text-align:center;">Renewal Specialist</th>
+                  <th style="text-align:center;">Finance</th>
+                </tr>
+              </thead>
+              <tbody id="raci-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- 3-Tier Commercial Success Packaging -->
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title">3-Tier Commercial Customer Success Packaging</h2>
+              <p class="card-sub">Monetisable offer architecture moving Customer Success from unpriced cost centre to recurring value engine.</p>
+            </div>
+            <span class="pill pill-accent">Core + 3 CS Tiers + 26 Accelerators</span>
+          </div>
+
+          <div class="grid-3">
+            <div class="layer-card">
+              <span class="layer-tag">Layer 1 · Foundation</span>
+              <h3 style="margin:0;font-size:0.98rem;">Core Subscription / Support</h3>
+              <p style="margin:0;font-size:0.81rem;color:var(--hv-text-secondary);">
+                Included within harmonised ARR licence via <strong>Helmsman Core Support (Premium &amp; Elite)</strong>.
+              </p>
+              <ul style="margin:0;padding-left:18px;font-size:0.8rem;color:var(--hv-text-secondary);">
+                <li>Core platform access, security patches, and scheduled releases.</li>
+                <li>Standardised technical support SLA and self-service knowledge centre.</li>
+                <li>Automated entitlement governance and baseline licence telemetry.</li>
+              </ul>
+            </div>
+
+            <div class="layer-card" style="border-color:var(--hv-accent-bright);">
+              <span class="layer-tag">Layer 2 · Proactive Coverage</span>
+              <h3 style="margin:0;font-size:0.98rem;">Customer Success Management Packages</h3>
+              <div class="stack" style="gap:8px;font-size:0.8rem;">
+                <div style="padding:8px 10px;border-radius:6px;background:var(--hv-bg-surface);border:1px solid var(--hv-border);">
+                  <strong>Advisory (1:100)</strong> — Digital &amp; video-led pooled CSM, self-paced hub, automated utilisation digests (Inside &lt;£75K &amp; Channel).
+                </div>
+                <div style="padding:8px 10px;border-radius:6px;background:var(--hv-bg-surface);border:1px solid var(--hv-border);">
+                  <strong>Assisted (1:20)</strong> — Named remote proactive CSM, Joint Success Plan, bi-annual EBRs &amp; 180-day renewal readiness (Territory &amp; T80).
+                </div>
+                <div style="padding:8px 10px;border-radius:6px;background:var(--hv-bg-surface);border:1px solid var(--hv-border);">
+                  <strong>Strategic (1:3)</strong> — Dedicated onsite Senior CSM embedded in executive governance, board-ready ROI modelling (T20 Global).
+                </div>
+              </div>
+            </div>
+
+            <div class="layer-card">
+              <span class="layer-tag">Layer 3 · Outcome Catalogue</span>
+              <h3 style="margin:0;font-size:0.98rem;">26 Modular Success Accelerators</h3>
+              <p style="margin:0;font-size:0.8rem;color:var(--hv-text-secondary);">
+                Fixed-scope, repeatable outcome packs prescribed at peak value &amp; renewal moments across 5 families:
+              </p>
+              <div class="btn-row" style="gap:6px;">
+                <span class="pill pill-accent">Onboarding (5)</span>
+                <span class="pill pill-green">Health Checks (6)</span>
+                <span class="pill pill-amber">Optimisation (6)</span>
+                <span class="pill pill-accent">Upgrades (4)</span>
+                <span class="pill pill-green">Adoption (5)</span>
+              </div>
+              <div style="font-size:0.77rem;color:var(--hv-text-muted);">
+                Flagship SKUs: <strong>HSA-01</strong> Rapid Onboarding · <strong>HSA-02</strong> Customer 360 MDM Audit · <strong>HSA-03</strong> Legacy-to-ARR Workshop · <strong>HSA-04</strong> Utilisation Optimiser · <strong>HSA-05</strong> Executive ROI Benchmark.
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 12-Term Standard Revenue Vocabulary -->
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title">12-Term Standard Helmsman Revenue Vocabulary</h2>
+              <p class="card-sub">Canonical Sales-to-Finance taxonomy eliminating regional reporting ambiguity across CRM and ERP.</p>
+            </div>
+            <input type="search" id="vocab-search" class="vocab-search" placeholder="Filter 12 revenue terms (e.g. ARR, TCV, SaaS)..." aria-label="Filter revenue vocabulary terms" />
+          </div>
+          <div class="grid-3" id="vocab-grid"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         TAB 4 — ANNUAL BUDGET EXIT-RATE BRIDGE & INTELLIGENCE V2
+         ===================================================================== -->
+    <section class="tab-panel" id="panel-budget" role="tabpanel" aria-labelledby="tab-btn-budget">
+      <div class="stack">
+        <!-- Exit-Rate Revenue Bridge -->
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title">Annual Budget Exit-Rate Revenue Bridge</h2>
+              <p class="card-sub">Prior Forecast − Churn − Run-Rate Reduction − Erosion = Exit Rate + Order Book + Net New = Next FY Target</p>
+            </div>
+            <div class="btn-row" role="group" aria-label="Growth scenario bands">
+              <button type="button" class="btn active" data-bpreset="organic">Organic Target (+6.7%)</button>
+              <button type="button" class="btn" data-bpreset="stretch">Double-Digit Stretch (+10.0%)</button>
+              <button type="button" class="btn" data-bpreset="super">Accelerated Super-Stretch (+12.0%)</button>
+            </div>
+          </div>
+
+          <div class="grid-4" style="margin-bottom:16px;" aria-live="polite">
+            <div class="meta-chip"><span>Audited Exit Rate</span><strong id="br-exit">£92.30M</strong></div>
+            <div class="meta-chip"><span>Total Additions</span><strong id="br-add">+£14.40M</strong></div>
+            <div class="meta-chip"><span>Next FY Target</span><strong style="color:var(--hv-accent-bright);" id="br-target">£106.70M</strong></div>
+            <div class="meta-chip"><span>Implied YoY Growth</span><strong style="color:var(--hv-green);" id="br-yoy">+6.7%</strong></div>
+          </div>
+
+          <div class="grid-2">
+            <div class="slider-list">
+              <div class="slider-row">
+                <div class="slider-head"><label for="br-in-prior">Prior FY Forecast Baseline (£50M–£250M)</label><span class="slider-val" id="br-val-prior">£100.0M</span></div>
+                <input type="range" id="br-in-prior" min="50" max="250" step="1" value="100" />
+              </div>
+              <div class="slider-row">
+                <div class="slider-head"><label for="br-in-churn">Less: Logo Churn (£0–£20M)</label><span class="slider-val" id="br-val-churn">−£3.4M</span></div>
+                <input type="range" id="br-in-churn" min="0" max="20" step="0.1" value="3.4" />
+              </div>
+              <div class="slider-row">
+                <div class="slider-head"><label for="br-in-rrr">Less: Run-Rate Reduction (£0–£15M)</label><span class="slider-val" id="br-val-rrr">−£2.5M</span></div>
+                <input type="range" id="br-in-rrr" min="0" max="15" step="0.1" value="2.5" />
+              </div>
+              <div class="slider-row">
+                <div class="slider-head"><label for="br-in-erosion">Less: Price &amp; Scope Erosion (£0–£15M)</label><span class="slider-val" id="br-val-erosion">−£1.8M</span></div>
+                <input type="range" id="br-in-erosion" min="0" max="15" step="0.1" value="1.8" />
+              </div>
+              <div class="slider-row">
+                <div class="slider-head"><label for="br-in-book">Plus: Contracted Order Book (£0–£25M)</label><span class="slider-val" id="br-val-book">+£6.2M</span></div>
+                <input type="range" id="br-in-book" min="0" max="25" step="0.1" value="6.2" />
+              </div>
+              <div class="slider-row">
+                <div class="slider-head"><label for="br-in-new">Plus: Net New Bookings (£0–£40M)</label><span class="slider-val" id="br-val-new">+£8.2M</span></div>
+                <input type="range" id="br-in-new" min="0" max="40" step="0.1" value="8.2" />
+              </div>
+            </div>
+
+            <div>
+              <div class="svg-box" id="bridge-svg-wrap" aria-label="Exit-Rate Revenue Bridge Waterfall Chart"></div>
+              <div style="margin-top:10px;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;font-size:0.79rem;color:var(--hv-text-muted);">
+                <span id="br-band-status">Matches Organic Target (+6.7%) scenario envelope.</span>
+                <span class="pill pill-green">Reconciliation Delta: £0.00</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Oct-Mar 6-Month Interlock Calendar -->
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title">October–March 6-Month Hybrid Annual Interlock Calendar</h2>
+              <p class="card-sub">Mandatory top-down target setting reconciled via bottom-up regional true-up.</p>
+            </div>
+            <span class="pill pill-accent">6-Month Governance Cycle</span>
+          </div>
+          <div class="cal-grid" id="calendar-grid"></div>
+          <div class="tier-detail-box" style="margin-top:12px;margin-bottom:0;" id="calendar-detail"></div>
+        </div>
+
+        <!-- Intelligence v2 Quick-View Panel -->
+        <div class="grid-2">
+          <!-- Probabilistic P10/P50/P90 Forecast Bands -->
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h2 class="card-title">Intelligence v2 · P10 / P50 / P90 Forecast Bands</h2>
+                <p class="card-sub">Monte Carlo probabilistic distribution vs. Rep Commit and CRM Weighted Pipeline.</p>
+              </div>
+              <span class="pill pill-green">PANDA Regime: Stable</span>
+            </div>
+
+            <div class="grid-3" style="gap:10px;margin-bottom:14px;">
+              <div class="meta-chip"><span>P10 Floor</span><strong>£36.56M</strong></div>
+              <div class="meta-chip" style="border-color:var(--hv-accent-bright);"><span>P50 Median</span><strong style="color:var(--hv-accent-bright);">£44.68M</strong></div>
+              <div class="meta-chip"><span>P90 Ceiling</span><strong style="color:var(--hv-green);">£52.47M</strong></div>
+            </div>
+
+            <div class="svg-box" id="intel-v2-svg" aria-label="Probabilistic P10 P50 P90 Forecast Band Visualisation"></div>
+
+            <div style="margin-top:12px;font-size:0.81rem;color:var(--hv-text-secondary);">
+              <strong>Data vs. Intuition Calibration:</strong> Rep Commit stands at <strong>£13.95M</strong> (97 deals) versus <strong>£44.68M</strong> P50 median and <strong>£42.07M</strong> CRM weighted pipeline — signalling <strong>£30.52M</strong> of un-committed probable upside requiring executive deal inspection.
+              <div style="margin-top:6px;font-size:0.76rem;color:var(--hv-text-muted);">
+                PANDA Telemetry · Cascade Index: <code>0.0507</code> · Lyapunov Proxy: <code>−0.0765</code> · Whale Concentration: <code>15.4%</code> · Probability Anomaly Rate: <code>10.5%</code>
+              </div>
+            </div>
+          </div>
+
+          <!-- Interactive FAB Outcome-Selling Pitch Scorer -->
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h2 class="card-title">FAB Outcome-Selling Pitch Scorer</h2>
+                <p class="card-sub">Live Features–Advantages–Benefits diagnostic with automatic Feature-Dump Detector.</p>
+              </div>
+              <span class="pill pill-accent" id="fab-score-pill">Score: 86 / 100</span>
+            </div>
+
+            <div class="btn-row" style="margin-bottom:10px;">
+              <button type="button" class="btn" data-fabsample="dump">Sample: Feature Dump</button>
+              <button type="button" class="btn" data-fabsample="balanced">Sample: Balanced Pitch</button>
+              <button type="button" class="btn active" data-fabsample="outcome">Sample: Executive Outcome</button>
+            </div>
+
+            <label for="fab-input" class="card-sub" style="display:block;margin-bottom:6px;">Paste or edit a customer pitch to score in real time:</label>
+            <textarea id="fab-input" class="fab-textarea" aria-label="Customer pitch text for FAB scoring">By consolidating your fragmented legacy licences onto Helmsman's harmonised ARR platform and automated 120-day renewal engine, your commercial organisation eliminates silent down-sell and manual quote friction—lifting Net Retention Rate by +6 percentage points to protect £3.8M in recurring revenue within 12 months.</textarea>
+
+            <div class="grid-3" style="gap:10px;margin:12px 0;">
+              <div class="meta-chip"><span>Features (F)</span><strong id="fab-f-count">2 cues</strong></div>
+              <div class="meta-chip"><span>Advantages (A)</span><strong id="fab-a-count">3 cues</strong></div>
+              <div class="meta-chip"><span>Benefits (B)</span><strong style="color:var(--hv-green);" id="fab-b-count">5 cues</strong></div>
+            </div>
+
+            <div class="bar-track" style="height:12px;margin-bottom:12px;">
+              <div class="bar-fill" id="fab-score-bar" style="width:86%;background:var(--hv-green);"></div>
+            </div>
+
+            <div class="fab-alert" id="fab-verdict" style="background:var(--hv-green-soft);color:var(--hv-green);">
+              Executive Outcome-Ready: Strong commercial benefit framing anchored in quantified financial value.
+            </div>
+            <p style="margin:8px 0 0;font-size:0.79rem;color:var(--hv-text-muted);" id="fab-coaching"></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         TAB 5 — VISUAL ARCHITECTURE GALLERY (ALL 6 HELMSMAN DIAGRAMS)
+         ===================================================================== -->
+    <section class="tab-panel" id="panel-gallery" role="tabpanel" aria-labelledby="tab-btn-gallery">
+      <div class="stack">
+        <div class="card" style="padding:16px 20px;">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:12px;">
+            <div>
+              <h2 class="card-title">Helmsman Visual Architecture Gallery (6 Canonical Diagrams)</h2>
+              <p class="card-sub">Crisp dark-maritime vector SVGs ready for board packs, executive workshops, and printable PDF briefs.</p>
+            </div>
+            <div class="btn-row no-print">
+              <button type="button" class="btn active" id="gal-mode-focus" data-galmode="focus">Focus View</button>
+              <button type="button" class="btn" id="gal-mode-all" data-galmode="all">Show All 6</button>
+              <button type="button" class="btn btn-primary" id="btn-print-pdf">Print / Save PDF</button>
+            </div>
+          </div>
+
+          <div class="btn-row no-print" id="gallery-selector" role="group" aria-label="Select architecture diagram"></div>
+        </div>
+
+        <div class="stack" id="gallery-container"></div>
+      </div>
+    </section>
+
+    <footer class="studio-footer">
+      <div><strong>Helmsman Vision</strong> · Standalone Zero-Dependency NRR, LAER &amp; Budget Studio · British English (en-GB)</div>
+      <div>Advisory commercial intelligence only · EU GDPR &amp; EU AI Act Annex III compliant · <a href="../security.html">Security &amp; Governance</a></div>
+    </footer>
+  </main>
+
+  <script>
+    (function () {
+      "use strict";
+
+      /* =====================================================================
+         1. THEME TOGGLE (CANONICAL hv_theme PERSISTENCE)
+         ===================================================================== */
+      var htmlEl = document.documentElement;
+      var themeToggle = document.getElementById("theme-toggle");
+      var themeLabel = document.getElementById("theme-label");
+
+      function applyTheme(theme) {
+        htmlEl.setAttribute("data-theme", theme);
+        if (themeLabel) {
+          themeLabel.textContent = theme === "dark" ? "K-Vision Light" : "Helmsman Dark";
+        }
+        try {
+          window.localStorage.setItem("hv_theme", theme);
+        } catch (e) {}
+      }
+
+      try {
+        var savedTheme = window.localStorage.getItem("hv_theme");
+        if (savedTheme === "light" || savedTheme === "dark") {
+          applyTheme(savedTheme);
+        }
+      } catch (e) {}
+
+      if (themeToggle) {
+        themeToggle.addEventListener("click", function () {
+          var current = htmlEl.getAttribute("data-theme") || "dark";
+          applyTheme(current === "dark" ? "light" : "dark");
+          renderNRR();
+          renderBridge();
+          renderIntelV2Chart();
+        });
+      }
+
+      /* =====================================================================
+         2. TAB NAVIGATION
+         ===================================================================== */
+      var tabButtons = Array.prototype.slice.call(document.querySelectorAll(".tab-btn"));
+      var tabPanels = Array.prototype.slice.call(document.querySelectorAll(".tab-panel"));
+
+      function activateTab(tabId) {
+        tabButtons.forEach(function (btn) {
+          var isMatch = btn.getAttribute("data-tab") === tabId;
+          btn.classList.toggle("active", isMatch);
+          btn.setAttribute("aria-selected", isMatch ? "true" : "false");
+        });
+        tabPanels.forEach(function (panel) {
+          var isMatch = panel.id === "panel-" + tabId;
+          panel.classList.toggle("active", isMatch);
+        });
+      }
+
+      tabButtons.forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          var tabId = btn.getAttribute("data-tab");
+          activateTab(tabId);
+          try {
+            window.history.replaceState(null, "", "#tab-" + tabId);
+          } catch (e) {}
+        });
+      });
+
+      if (window.location && window.location.hash && window.location.hash.indexOf("#tab-") === 0) {
+        var initialTab = window.location.hash.replace("#tab-", "");
+        if (document.getElementById("panel-" + initialTab)) {
+          activateTab(initialTab);
+        }
+      }
+
+      /* =====================================================================
+         HELPERS
+         ===================================================================== */
+      function fmtGBP(valM) {
+        var sign = valM < 0 ? "−" : "";
+        return sign + "£" + Math.abs(valM).toFixed(2) + "M";
+      }
+
+      function fmtGBP1(valM) {
+        var sign = valM < 0 ? "−" : "";
+        return sign + "£" + Math.abs(valM).toFixed(1) + "M";
+      }
+
+      function isLightTheme() {
+        return (htmlEl.getAttribute("data-theme") || "dark") === "light";
+      }
+
+      function chartPalette() {
+        if (isLightTheme()) {
+          return {
+            text: "#0f172a",
+            muted: "#475569",
+            grid: "rgba(15, 23, 42, 0.12)",
+            base: "#1e5096",
+            cyan: "#00899b",
+            green: "#059669",
+            amber: "#d97706",
+            red: "#dc2626",
+            total: "#0f172a"
+          };
+        }
+        return {
+          text: "#f8fafc",
+          muted: "#94a3b8",
+          grid: "rgba(148, 163, 184, 0.18)",
+          base: "#00b8c8",
+          cyan: "#40c8e0",
+          green: "#10b981",
+          amber: "#f59e0b",
+          red: "#ef4444",
+          total: "#38bdf8"
+        };
+      }
+
+      /* =====================================================================
+         3. TAB 1 — NRR WATERFALL & 5-YEAR ROI SIMULATOR
+         ===================================================================== */
+      var nrrInputs = {
+        base: document.getElementById("in-base"),
+        churn: document.getElementById("in-churn"),
+        downsell: document.getElementById("in-downsell"),
+        upsell: document.getElementById("in-upsell"),
+        newbiz: document.getElementById("in-newbiz"),
+        ontime: document.getElementById("in-ontime"),
+        resolution: document.getElementById("in-resolution")
+      };
+
+      var NRR_PRESETS = {
+        baseline: { base: 43.91, churn: 3.4, downsell: 17.7, upsell: 19.2, newbiz: 8.5, ontime: 86, resolution: 94 },
+        target:   { base: 43.91, churn: 2.5, downsell: 11.5, upsell: 19.5, newbiz: 10.5, ontime: 93, resolution: 97 },
+        bic:      { base: 43.91, churn: 1.8, downsell: 7.2,  upsell: 21.0, newbiz: 14.0, ontime: 97, resolution: 99 }
+      };
+
+      var bcMode = "260";
+
+      var CANONICAL_5YR = [
+        { yr: "Year 1", csPct: 3, renPct: 2, gross260: 13.0, inv260: 8.0,  net260: 5.0 },
+        { yr: "Year 2", csPct: 4, renPct: 3, gross260: 18.2, inv260: 9.0,  net260: 9.2 },
+        { yr: "Year 3", csPct: 5, renPct: 4, gross260: 23.4, inv260: 10.0, net260: 13.4 },
+        { yr: "Year 4", csPct: 8, renPct: 5, gross260: 33.8, inv260: 11.0, net260: 22.8 },
+        { yr: "Year 5", csPct: 8, renPct: 0, gross260: 33.6, inv260: 10.0, net260: 23.6 }
+      ];
+
+      function renderBusinessCase(baseM) {
+        var scale = bcMode === "260" ? 1.0 : (baseM / 260.0);
+        var tbody = document.getElementById("bc-tbody");
+        var subtitle = document.getElementById("bc-subtitle");
+        if (!tbody) return;
+
+        if (subtitle) {
+          subtitle.textContent = bcMode === "260"
+            ? "Canonical £260.0M illustrative enterprise base · 50% investment ratio"
+            : "Proportionally scaled to current £" + baseM.toFixed(2) + "M renewable base";
+        }
+
+        var sumGross = 0;
+        var sumInv = 0;
+        var sumNet = 0;
+        var html = "";
+
+        CANONICAL_5YR.forEach(function (row) {
+          var g = row.gross260 * scale;
+          var inv = row.inv260 * scale;
+          var net = row.net260 * scale;
+          sumGross += g;
+          sumInv += inv;
+          sumNet += net;
+          html += "<tr>" +
+            "<td><strong>" + row.yr + "</strong></td>" +
+            "<td class=\"num\">+" + row.csPct + "%</td>" +
+            "<td class=\"num\">" + (row.renPct > 0 ? "+" + row.renPct + "%" : "Steady (0%)") + "</td>" +
+            "<td class=\"num\">" + fmtGBP1(g) + "</td>" +
+            "<td class=\"num\">" + fmtGBP1(inv) + "</td>" +
+            "<td class=\"num\" style=\"color:var(--hv-green);font-weight:700;\">+" + fmtGBP1(net) + "</td>" +
+            "</tr>";
+        });
+
+        tbody.innerHTML = html;
+        document.getElementById("bc-gross").textContent = fmtGBP1(sumGross);
+        document.getElementById("bc-invest").textContent = fmtGBP1(sumInv);
+        document.getElementById("bc-net").textContent = "+" + fmtGBP1(sumNet);
+      }
+
+      function renderNRRWaterfallSVG(data) {
+        var wrap = document.getElementById("nrr-waterfall-wrap");
+        if (!wrap) return;
+        var pal = chartPalette();
+
+        var W = 680;
+        var H = 310;
+        var padL = 54;
+        var padR = 16;
+        var padT = 32;
+        var padB = 56;
+        var plotW = W - padL - padR;
+        var plotH = H - padT - padB;
+
+        var afterChurn = data.base - data.churnVal;
+        var afterDown = afterChurn - data.downVal;
+        var netRev = data.netRev;
+        var y2Total = data.y2Total;
+        var target104 = data.base * 1.04;
+
+        var maxVal = Math.max(data.base, netRev, y2Total, target104, 1) * 1.14;
+
+        function yPos(v) {
+          return padT + plotH - (Math.max(0, v) / maxVal) * plotH;
+        }
+
+        var bars = [
+          { label: "Y1 Base", sub: "100.0%", start: 0, end: data.base, valText: fmtGBP1(data.base), color: pal.base, total: true },
+          { label: "Churn", sub: "−" + data.churnPct.toFixed(1) + "%", start: afterChurn, end: data.base, valText: "−" + fmtGBP1(data.churnVal), color: pal.red },
+          { label: "Down-sell", sub: "−" + data.downPct.toFixed(1) + "%", start: afterDown, end: afterChurn, valText: "−" + fmtGBP1(data.downVal), color: pal.amber },
+          { label: "Up/Cross", sub: "+" + data.upPct.toFixed(1) + "%", start: afterDown, end: netRev, valText: "+" + fmtGBP1(data.upVal), color: pal.green },
+          { label: "Net Ret.", sub: data.nrrPct.toFixed(1) + "% NRR", start: 0, end: netRev, valText: fmtGBP1(netRev), color: data.nrrPct >= 104 ? pal.green : (data.nrrPct >= 100 ? pal.amber : pal.red), total: true },
+          { label: "New Biz", sub: "Below NRR", start: netRev, end: y2Total, valText: "+" + fmtGBP1(data.newbiz), color: pal.cyan },
+          { label: "Y2 Total", sub: ((y2Total / data.base) * 100).toFixed(0) + "%", start: 0, end: y2Total, valText: fmtGBP1(y2Total), color: pal.total, total: true }
+        ];
+
+        var slotW = plotW / bars.length;
+        var barW = Math.min(54, slotW * 0.62);
+
+        var svg = '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="NRR Waterfall Chart">';
+
+        // Grid lines
+        for (var g = 0; g <= 4; g++) {
+          var gv = (maxVal / 4) * g;
+          var gy = yPos(gv);
+          svg += '<line x1="' + padL + '" y1="' + gy.toFixed(1) + '" x2="' + (W - padR) + '" y2="' + gy.toFixed(1) + '" stroke="' + pal.grid + '" stroke-width="1"/>';
+          svg += '<text x="' + (padL - 8) + '" y="' + (gy + 4).toFixed(1) + '" text-anchor="end" font-size="10" fill="' + pal.muted + '">£' + gv.toFixed(0) + 'M</text>';
+        }
+
+        // 104% NRR target reference line
+        var y104 = yPos(target104);
+        svg += '<line x1="' + padL + '" y1="' + y104.toFixed(1) + '" x2="' + (W - padR) + '" y2="' + y104.toFixed(1) + '" stroke="' + pal.green + '" stroke-width="1.4" stroke-dasharray="5 4"/>';
+        svg += '<text x="' + (W - padR - 2) + '" y="' + (y104 - 5).toFixed(1) + '" text-anchor="end" font-size="10" font-weight="700" fill="' + pal.green + '">104% NRR Target (' + fmtGBP1(target104) + ')</text>';
+
+        // Connector dashes & bars
+        bars.forEach(function (b, idx) {
+          var cx = padL + slotW * idx + slotW / 2;
+          var x = cx - barW / 2;
+          var topY = yPos(Math.max(b.start, b.end));
+          var botY = yPos(Math.min(b.start, b.end));
+          var h = Math.max(3, botY - topY);
+
+          svg += '<rect x="' + x.toFixed(1) + '" y="' + topY.toFixed(1) + '" width="' + barW.toFixed(1) + '" height="' + h.toFixed(1) + '" rx="4" fill="' + b.color + '" opacity="' + (b.total ? "0.95" : "0.86") + '"/>';
+          svg += '<text x="' + cx.toFixed(1) + '" y="' + (topY - 6).toFixed(1) + '" text-anchor="middle" font-size="10.5" font-weight="700" fill="' + pal.text + '">' + b.valText + '</text>';
+          svg += '<text x="' + cx.toFixed(1) + '" y="' + (H - 30) + '" text-anchor="middle" font-size="10.5" font-weight="700" fill="' + pal.text + '">' + b.label + '</text>';
+          svg += '<text x="' + cx.toFixed(1) + '" y="' + (H - 14) + '" text-anchor="middle" font-size="9.5" fill="' + pal.muted + '">' + b.sub + '</text>';
+        });
+
+        svg += "</svg>";
+        wrap.innerHTML = svg;
+      }
+
+      function renderNRR() {
+        var base = parseFloat(nrrInputs.base.value);
+        var churnPct = parseFloat(nrrInputs.churn.value);
+        var downPct = parseFloat(nrrInputs.downsell.value);
+        var upPct = parseFloat(nrrInputs.upsell.value);
+        var newbiz = parseFloat(nrrInputs.newbiz.value);
+        var ontime = parseInt(nrrInputs.ontime.value, 10);
+        var resolution = parseInt(nrrInputs.resolution.value, 10);
+
+        var churnVal = base * (churnPct / 100);
+        var downVal = base * (downPct / 100);
+        var upVal = base * (upPct / 100);
+        var grrPct = Math.max(0, Math.min(100, 100 - churnPct - downPct));
+        var nrrPct = Math.max(0, 100 - churnPct - downPct + upPct);
+        var netRev = base * (nrrPct / 100);
+        var y2Total = netRev + newbiz;
+        var netDelta = netRev - base;
+
+        document.getElementById("val-base").textContent = fmtGBP(base);
+        document.getElementById("val-churn").textContent = churnPct.toFixed(1) + "% (−" + fmtGBP(churnVal) + ")";
+        document.getElementById("val-downsell").textContent = downPct.toFixed(1) + "% (−" + fmtGBP(downVal) + ")";
+        document.getElementById("val-upsell").textContent = upPct.toFixed(1) + "% (+" + fmtGBP(upVal) + ")";
+        document.getElementById("val-newbiz").textContent = fmtGBP(newbiz);
+        document.getElementById("val-ontime").textContent = ontime + "%";
+        document.getElementById("val-resolution").textContent = resolution + "%";
+
+        document.getElementById("kpi-nrr").textContent = nrrPct.toFixed(1) + "%";
+        document.getElementById("kpi-grr").textContent = grrPct.toFixed(1) + "%";
+        document.getElementById("kpi-net-rev").textContent = fmtGBP(netRev);
+        document.getElementById("kpi-y2-rev").textContent = fmtGBP(y2Total);
+        document.getElementById("kpi-net-delta").textContent = (netDelta >= 0 ? "+" : "") + fmtGBP(netDelta) + " vs. Y1 Base";
+        document.getElementById("kpi-grr-sub").textContent = "Gross Retained: " + fmtGBP(base * (grrPct / 100));
+        document.getElementById("kpi-ontime-pill").textContent = "On-Time " + ontime + "%";
+        document.getElementById("kpi-res-pill").textContent = "Resolved " + resolution + "%";
+
+        var bandEl = document.getElementById("kpi-nrr-band");
+        if (nrrPct >= 110) {
+          bandEl.className = "pill pill-green";
+          bandEl.textContent = "Best-in-Class (≥110%)";
+        } else if (nrrPct >= 104) {
+          bandEl.className = "pill pill-green";
+          bandEl.textContent = "Target Achieved (≥104%)";
+        } else if (nrrPct >= 100) {
+          bandEl.className = "pill pill-amber";
+          bandEl.textContent = "Stabilising (100–103.9%)";
+        } else {
+          bandEl.className = "pill pill-red";
+          bandEl.textContent = "Leaky Bucket (<100%)";
+        }
+
+        var gapEl = document.getElementById("waterfall-target-gap");
+        var diff104 = nrrPct - 104;
+        if (diff104 >= 0) {
+          gapEl.className = "pill pill-green";
+          gapEl.textContent = "Above 104% Target: +" + diff104.toFixed(1) + " pp";
+        } else {
+          gapEl.className = "pill pill-amber";
+          gapEl.textContent = "Gap to 104%: " + Math.abs(diff104).toFixed(1) + " pp";
+        }
+
+        var lateRiskM = base * ((100 - ontime) / 100) * 0.15;
+        document.getElementById("nrr-operational-note").textContent =
+          "Operational renewal discipline: " + ontime + "% On-Time Renewal and " + resolution +
+          "% Contract Resolution leaves an estimated " + fmtGBP(lateRiskM) +
+          " of quarterly timing slippage at risk — remediated via the automated 120-day renewal runway.";
+
+        renderNRRWaterfallSVG({
+          base: base,
+          churnPct: churnPct,
+          downPct: downPct,
+          upPct: upPct,
+          churnVal: churnVal,
+          downVal: downVal,
+          upVal: upVal,
+          nrrPct: nrrPct,
+          netRev: netRev,
+          newbiz: newbiz,
+          y2Total: y2Total
+        });
+
+        renderBusinessCase(base);
+      }
+
+      Object.keys(nrrInputs).forEach(function (k) {
+        nrrInputs[k].addEventListener("input", function () {
+          Array.prototype.slice.call(document.querySelectorAll("[data-preset]")).forEach(function (b) {
+            b.classList.remove("active");
+          });
+          renderNRR();
+        });
+      });
+
+      Array.prototype.slice.call(document.querySelectorAll("[data-preset]")).forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          var key = btn.getAttribute("data-preset");
+          var p = NRR_PRESETS[key];
+          if (!p) return;
+          Array.prototype.slice.call(document.querySelectorAll("[data-preset]")).forEach(function (b) {
+            b.classList.toggle("active", b === btn);
+          });
+          nrrInputs.base.value = p.base;
+          nrrInputs.churn.value = p.churn;
+          nrrInputs.downsell.value = p.downsell;
+          nrrInputs.upsell.value = p.upsell;
+          nrrInputs.newbiz.value = p.newbiz;
+          nrrInputs.ontime.value = p.ontime;
+          nrrInputs.resolution.value = p.resolution;
+          renderNRR();
+        });
+      });
+
+      Array.prototype.slice.call(document.querySelectorAll("[data-bcmode]")).forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          bcMode = btn.getAttribute("data-bcmode");
+          Array.prototype.slice.call(document.querySelectorAll("[data-bcmode]")).forEach(function (b) {
+            b.classList.toggle("active", b === btn);
+          });
+          renderBusinessCase(parseFloat(nrrInputs.base.value));
+        });
+      });
+
+      /* =====================================================================
+         4. TAB 2 — 5-TIER ACCOUNT PYRAMID, 1:8 SPAN, CONVERSION & MDM
+         ===================================================================== */
+      var PYRAMID_TIERS = [
+        {
+          id: "t20",
+          name: "T20 Global Accounts",
+          accounts: 20,
+          acctShare: "4.7%",
+          pipeline: "£88.01M",
+          pipeShare: "41.8%",
+          motion: "Strategic Account Management",
+          csm: "Layer 2: Strategic CSM (1:3 Onsite) + Layer 3 Accelerators",
+          roles: "Strategic Account Manager · Field AE + Executive CSM · Renewal Manager",
+          cadence: "Dedicated global account plan, monthly executive cadence, continuous adoption telemetry.",
+          widthPct: 56
+        },
+        {
+          id: "t80",
+          name: "T80 Corporate Accounts",
+          accounts: 80,
+          acctShare: "18.7%",
+          pipeline: "£79.01M",
+          pipeShare: "37.6%",
+          motion: "Field AE + Dedicated CSM",
+          csm: "Layer 2: Assisted CSM (1:20 Proactive Remote)",
+          roles: "Named Field AE & CSM Pair · Renewal Manager",
+          cadence: "Structured multi-site expansion, quarterly business reviews, 180-day renewal lock.",
+          widthPct: 68
+        },
+        {
+          id: "territory",
+          name: "Territory Accounts",
+          accounts: 144,
+          acctShare: "33.7%",
+          pipeline: "£28.68M",
+          pipeShare: "13.6%",
+          motion: "Differentiated Account Management",
+          csm: "Layer 2: Assisted CSM (1:20 Remote)",
+          roles: "Field AE · Assisted CSM · Sales Development Rep (SDR)",
+          cadence: "Regional territory coverage supported by SDR outbound plays and routine health checks.",
+          widthPct: 80
+        },
+        {
+          id: "channel",
+          name: "Channel Accounts",
+          accounts: 53,
+          acctShare: "12.4%",
+          pipeline: "£10.71M",
+          pipeShare: "5.1%",
+          motion: "Partner / Channel Motion",
+          csm: "Layer 2: Advisory CSM (1:100 Digital)",
+          roles: "Partner Ecosystem · Inside Account Manager (IAM) · Renewal Manager",
+          cadence: "Partner-assisted co-selling with CS partner enablement and harmonised renewal synchronisation.",
+          widthPct: 90
+        },
+        {
+          id: "inside",
+          name: "Renewal / Inside Accounts (<£75K)",
+          accounts: 130,
+          acctShare: "30.4%",
+          pipeline: "£3.94M",
+          pipeShare: "1.9%",
+          motion: "IAM (+£1M/yr) + Renewal Manager",
+          csm: "Layer 2: Advisory CSM (1:100 Digital & Video)",
+          roles: "Inside Account Manager (IAM) · Renewal Manager · SDR",
+          cadence: "High-velocity digital selling, automated onboarding, frictionless inside renewals.",
+          widthPct: 100
+        }
+      ];
+
+      var selectedTierIdx = 0;
+
+      function renderPyramid() {
+        var vis = document.getElementById("pyramid-visual");
+        var detail = document.getElementById("pyramid-detail");
+        var tbody = document.getElementById("pyramid-tbody");
+        if (!vis || !detail || !tbody) return;
+
+        vis.innerHTML = PYRAMID_TIERS.map(function (t, i) {
+          var sel = i === selectedTierIdx ? " selected" : "";
+          return '<button type="button" class="pyramid-tier' + sel + '" style="width:' + t.widthPct + '%;" data-tieridx="' + i + '" role="option" aria-selected="' + (i === selectedTierIdx) + '">' +
+            '<strong>' + t.name + '</strong>' +
+            '<span style="font-family:var(--hv-font-mono);color:var(--hv-accent-bright);font-weight:700;">' + t.accounts + ' accts · ' + t.pipeline + ' (' + t.pipeShare + ')</span>' +
+            '</button>';
+        }).join("");
+
+        var active = PYRAMID_TIERS[selectedTierIdx];
+        detail.innerHTML =
+          '<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:6px;">' +
+            '<strong style="color:var(--hv-accent-bright);">' + active.name + ' — ' + active.motion + '</strong>' +
+            '<span class="pill pill-accent">' + active.csm + '</span>' +
+          '</div>' +
+          '<div><strong>Coverage Roles:</strong> ' + active.roles + '</div>' +
+          '<div style="margin-top:4px;color:var(--hv-text-secondary);"><strong>Operating Cadence:</strong> ' + active.cadence + '</div>';
+
+        tbody.innerHTML = PYRAMID_TIERS.map(function (t) {
+          return '<tr>' +
+            '<td><strong>' + t.name + '</strong></td>' +
+            '<td class="num">' + t.accounts + '</td>' +
+            '<td class="num">' + t.pipeline + '</td>' +
+            '<td class="num">' + t.pipeShare + '</td>' +
+            '<td>' + t.motion + '</td>' +
+            '</tr>';
+        }).join("");
+
+        Array.prototype.slice.call(vis.querySelectorAll("[data-tieridx]")).forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            selectedTierIdx = parseInt(btn.getAttribute("data-tieridx"), 10);
+            renderPyramid();
+          });
+        });
+      }
+
+      var SPAN_MANAGERS = [
+        { id: "LEAD-38E663A7", reps: 23, add: 2, ok: false },
+        { id: "LEAD-9B2B56DE", reps: 22, add: 2, ok: false },
+        { id: "LEAD-9E0EC162", reps: 22, add: 2, ok: false },
+        { id: "LEAD-2EE042F1", reps: 14, add: 1, ok: false },
+        { id: "LEAD-3E1A5992", reps: 14, add: 1, ok: false },
+        { id: "LEAD-B704CF34", reps: 13, add: 1, ok: false },
+        { id: "LEAD-57CAB315", reps: 8,  add: 0, ok: true },
+        { id: "LEAD-626FB2FF", reps: 8,  add: 0, ok: true }
+      ];
+
+      function renderSpanAudit() {
+        var box = document.getElementById("span-bars");
+        if (!box) return;
+        var maxSpan = 23;
+        box.innerHTML = SPAN_MANAGERS.map(function (m) {
+          var pct = (m.reps / maxSpan) * 100;
+          var colour = m.ok ? "var(--hv-green)" : (m.reps >= 20 ? "var(--hv-red)" : "var(--hv-amber)");
+          var statusText = m.ok ? "8 / 8 ✓" : m.reps + " (+" + m.add + " mgr)";
+          return '<div class="span-row">' +
+            '<code style="font-weight:700;color:var(--hv-text-secondary);">' + m.id + '</code>' +
+            '<div class="span-bar-wrap" title="' + m.id + ': ' + m.reps + ' direct sellers (max 8)">' +
+              '<div class="span-limit-line"></div>' +
+              '<div class="span-bar-fill" style="width:' + pct.toFixed(1) + '%;background:' + colour + ';"></div>' +
+            '</div>' +
+            '<span class="num" style="font-weight:700;color:' + colour + ';">' + statusText + '</span>' +
+            '</div>';
+        }).join("");
+      }
+
+      var CONVERSION_QUEUE = [
+        { acct: "ACCT-1AC8FA10", region: "Global Accounts", lines: 19, legacy: "£5.36M", arr: "£2.98M", prio: "Tier 1 · Bundle", cls: "pill-green" },
+        { acct: "ACCT-4F8847D6", region: "Global Accounts", lines: 1,  legacy: "£3.50M", arr: "£1.47M", prio: "Tier 2 · Single", cls: "pill-accent" },
+        { acct: "ACCT-9AACEDEE", region: "North America",   lines: 1,  legacy: "£3.05M", arr: "£1.28M", prio: "Tier 2 · Single", cls: "pill-accent" },
+        { acct: "ACCT-BD2C667C", region: "North America",   lines: 3,  legacy: "£2.88M", arr: "£1.21M", prio: "Tier 2 · Single", cls: "pill-accent" },
+        { acct: "ACCT-ADB35532", region: "Europe",          lines: 6,  legacy: "£2.64M", arr: "£2.40M", prio: "Tier 1 · Bundle", cls: "pill-green" }
+      ];
+
+      function renderConversionQueue() {
+        var tbody = document.getElementById("conversion-tbody");
+        if (!tbody) return;
+        tbody.innerHTML = CONVERSION_QUEUE.map(function (c) {
+          return '<tr>' +
+            '<td><code>' + c.acct + '</code></td>' +
+            '<td>' + c.region + '</td>' +
+            '<td class="num">' + c.lines + '</td>' +
+            '<td class="num">' + c.legacy + '</td>' +
+            '<td class="num" style="color:var(--hv-green);font-weight:700;">' + c.arr + '</td>' +
+            '<td><span class="pill ' + c.cls + '">' + c.prio + '</span></td>' +
+            '</tr>';
+        }).join("");
+      }
+
+      var MDM_PILLARS = [
+        { name: "1. Single Customer Master Hierarchy", score: 53.9, status: "At Risk", cls: "pill-red", bar: "var(--hv-red)", note: "2 CRM instances · 9 cross-CRM duplicates · 371 standalone/unmapped rows." },
+        { name: "2. Single Licence / Install-Base Repository", score: 53.9, status: "At Risk", cls: "pill-red", bar: "var(--hv-red)", note: "681 legacy Licence/Support rows (66.5%) requiring entitlement reconciliation." },
+        { name: "3. Single Product Master Catalogue", score: 92.0, status: "Ready", cls: "pill-green", bar: "var(--hv-green)", note: "0 missing product attributions · 0 conflicting SKU mappings." },
+        { name: "4. Single Contract System (TCV / AVC / Terms)", score: 62.9, status: "Partial", cls: "pill-amber", bar: "var(--hv-amber)", note: "0 explicit TCV/AVC fields · 46 derived FY quarters · 32 far-future dates." },
+        { name: "5. Single Opportunity Pipeline", score: 55.3, status: "At Risk", cls: "pill-red", bar: "var(--hv-red)", note: "5 phantom Closed-Lost rows · 93 zero-prob open · 83 stage-prob anomalies." }
+      ];
+
+      function renderMDM() {
+        var gaugeWrap = document.getElementById("mdm-gauge-wrap");
+        var pillarsBox = document.getElementById("mdm-pillars");
+        if (!gaugeWrap || !pillarsBox) return;
+
+        var score = 63.6;
+        var r = 52;
+        var circ = 2 * Math.PI * r;
+        var dash = (score / 100) * circ;
+
+        gaugeWrap.innerHTML =
+          '<svg viewBox="0 0 132 132" width="132" height="132" role="img" aria-label="Customer 360 MDM Readiness Score 63.6 out of 100">' +
+            '<circle cx="66" cy="66" r="' + r + '" fill="none" stroke="var(--hv-border)" stroke-width="11"/>' +
+            '<circle cx="66" cy="66" r="' + r + '" fill="none" stroke="var(--hv-amber)" stroke-width="11" stroke-linecap="round" stroke-dasharray="' + dash.toFixed(1) + ' ' + circ.toFixed(1) + '" transform="rotate(-90 66 66)"/>' +
+            '<text x="66" y="64" text-anchor="middle" font-size="22" font-weight="800" fill="var(--hv-text-primary)" font-family="var(--hv-font-mono)">63.6</text>' +
+            '<text x="66" y="82" text-anchor="middle" font-size="10" font-weight="700" fill="var(--hv-text-muted)">OUT OF 100</text>' +
+          '</svg>';
+
+        pillarsBox.innerHTML = MDM_PILLARS.map(function (p) {
+          return '<div style="padding:10px 12px;border-radius:var(--hv-radius-md);background:var(--hv-bg-elevated);border:1px solid var(--hv-border);">' +
+            '<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:5px;flex-wrap:wrap;">' +
+              '<strong style="font-size:0.82rem;">' + p.name + '</strong>' +
+              '<div style="display:flex;align-items:center;gap:8px;">' +
+                '<span style="font-family:var(--hv-font-mono);font-size:0.8rem;font-weight:800;">' + p.score.toFixed(1) + '/100</span>' +
+                '<span class="pill ' + p.cls + '">' + p.status + '</span>' +
+              '</div>' +
+            '</div>' +
+            '<div class="bar-track" style="height:8px;margin-bottom:5px;"><div class="bar-fill" style="width:' + p.score + '%;background:' + p.bar + ';"></div></div>' +
+            '<div style="font-size:0.76rem;color:var(--hv-text-muted);">' + p.note + '</div>' +
+            '</div>';
+        }).join("");
+      }
+
+      /* =====================================================================
+         5. TAB 3 — LAER 10-STEP RACI & 12-TERM REVENUE VOCABULARY
+         ===================================================================== */
+      var RACI_ROLES = ["Customer Success", "Digital Sales", "Field Sales", "Renewal Specialist", "Finance"];
+
+      var LAER_STEPS = [
+        { step: 1,  phase: "Land",   activity: "Demand Generation, Prospecting & Lead Qualification",                   raci: { "Customer Success": "I",   "Digital Sales": "R", "Field Sales": "A",   "Renewal Specialist": "I",   "Finance": "I" } },
+        { step: 2,  phase: "Land",   activity: "Enterprise Discovery, Value Architecture & Commercial Pricing",          raci: { "Customer Success": "C",   "Digital Sales": "C", "Field Sales": "A",   "Renewal Specialist": "I",   "Finance": "R" } },
+        { step: 3,  phase: "Land",   activity: "Contract Execution, Booking Recognition & Success Handover",             raci: { "Customer Success": "C",   "Digital Sales": "I", "Field Sales": "A",   "Renewal Specialist": "I",   "Finance": "R" } },
+        { step: 4,  phase: "Adopt",  activity: "Onboarding Activation, Licence Provisioning & First Value Milestone",    raci: { "Customer Success": "A/R", "Digital Sales": "I", "Field Sales": "C",   "Renewal Specialist": "I",   "Finance": "C" } },
+        { step: 5,  phase: "Adopt",  activity: "Adoption Telemetry Monitoring, Licence Utilisation & Risk Mitigation",   raci: { "Customer Success": "A/R", "Digital Sales": "C", "Field Sales": "I",   "Renewal Specialist": "C",   "Finance": "I" } },
+        { step: 6,  phase: "Adopt",  activity: "Executive Business Reviews (EBR) & Value Realisation Validation",        raci: { "Customer Success": "R",   "Digital Sales": "I", "Field Sales": "A",   "Renewal Specialist": "C",   "Finance": "I" } },
+        { step: 7,  phase: "Expand", activity: "White-Space Identification & Expansion Opportunity Qualification",       raci: { "Customer Success": "R",   "Digital Sales": "R", "Field Sales": "A",   "Renewal Specialist": "C",   "Finance": "I" } },
+        { step: 8,  phase: "Expand", activity: "Up-sell, Cross-sell & Helmsman Success Accelerator Monetisation",        raci: { "Customer Success": "C",   "Digital Sales": "R", "Field Sales": "A/R", "Renewal Specialist": "I",   "Finance": "C" } },
+        { step: 9,  phase: "Renew",  activity: "180-Day Renewal Readiness, Quote Generation & Contract Conversion",      raci: { "Customer Success": "C",   "Digital Sales": "C", "Field Sales": "C",   "Renewal Specialist": "A/R", "Finance": "R" } },
+        { step: 10, phase: "Renew",  activity: "On-Time Renewal Closure, Invoicing & Harmonised ARR Roll-Forward",       raci: { "Customer Success": "I",   "Digital Sales": "I", "Field Sales": "I",   "Renewal Specialist": "A",   "Finance": "R" } }
+      ];
+
+      var activePhase = "All";
+      var activeRole = "All";
+
+      function raciClass(code) {
+        if (code === "A/R") return "raci-AR";
+        return "raci-" + code;
+      }
+
+      function renderRACI() {
+        var tbody = document.getElementById("raci-tbody");
+        if (!tbody) return;
+
+        var filtered = LAER_STEPS.filter(function (row) {
+          return activePhase === "All" || row.phase === activePhase;
+        });
+
+        tbody.innerHTML = filtered.map(function (row) {
+          var phaseCls = row.phase === "Land" ? "pill-accent" : (row.phase === "Adopt" ? "pill-green" : (row.phase === "Expand" ? "pill-amber" : "pill-accent"));
+          var cells = RACI_ROLES.map(function (role) {
+            var code = row.raci[role];
+            var dim = (activeRole !== "All" && activeRole !== role) ? " raci-dim" : "";
+            return '<td style="text-align:center;" class="' + dim + '"><span class="raci-badge ' + raciClass(code) + '">' + code + '</span></td>';
+          }).join("");
+
+          return '<tr>' +
+            '<td class="num"><strong>' + (row.step < 10 ? "0" + row.step : row.step) + '</strong></td>' +
+            '<td><span class="pill ' + phaseCls + '">' + row.phase + '</span></td>' +
+            '<td><strong>' + row.activity + '</strong></td>' +
+            cells +
+            '</tr>';
+        }).join("");
+      }
+
+      Array.prototype.slice.call(document.querySelectorAll("#raci-phase-filters [data-phase]")).forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          activePhase = btn.getAttribute("data-phase");
+          Array.prototype.slice.call(document.querySelectorAll("#raci-phase-filters [data-phase]")).forEach(function (b) {
+            b.classList.toggle("active", b === btn);
+          });
+          renderRACI();
+        });
+      });
+
+      Array.prototype.slice.call(document.querySelectorAll("#raci-role-filters [data-role]")).forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          activeRole = btn.getAttribute("data-role");
+          Array.prototype.slice.call(document.querySelectorAll("#raci-role-filters [data-role]")).forEach(function (b) {
+            b.classList.toggle("active", b === btn);
+          });
+          renderRACI();
+        });
+      });
+
+      var VOCAB_TERMS = [
+        { term: "Term", full: "Time-Bound Term Licence", def: "Software licence granted for a fixed contractual duration (typically 1–5 years), recognised and renewed upon expiry without permanent ownership transfer.", tag: "Recurring / Fixed Term" },
+        { term: "Subscription", full: "Recurring Subscription Right", def: "Continuously renewable commercial right to access software, version updates, and bundled core support over an agreed billing cycle — core building block of ARR.", tag: "Core ARR Stream" },
+        { term: "Initial", full: "Upfront Initial Licence or Activation", def: "One-off upfront licence fees (including legacy perpetual software purchases) or onboarding activation fees billed at contract inception.", tag: "Non-Recurring" },
+        { term: "Annuals", full: "Annualised Commercial Agreements", def: "Recurring yearly commercial agreements — including annual licence renewals and multi-year contracts billed or recognised on an annualised cadence.", tag: "Annualised Recurring" },
+        { term: "Support & Maintenance", full: "Helmsman Core Support (Premium / Elite)", def: "Ongoing technical assistance, security patches, and version-entitlement assurance, commercially distinct from proactive Customer Success packages.", tag: "Layer 1 Foundation" },
+        { term: "SaaS", full: "Software as a Service", def: "Cloud-hosted, vendor-managed application software delivered over the internet on a recurring subscription or consumption model with continuous updates.", tag: "Cloud Recurring" },
+        { term: "IaaS / Cloud", full: "Infrastructure as a Service & Cloud Solutions", def: "Provisioned cloud compute, storage, and managed cloud operations bundled with SaaS applications and cloud-native Success Accelerators under recurring terms.", tag: "Cloud Capacity" },
+        { term: "TCV", full: "Total Contract Value", def: "Full cumulative commercial value of a contract across its entire committed duration, including multi-year recurring terms and contracted services.", tag: "Contract Vault Field" },
+        { term: "AVC", full: "Annual Value of Contract", def: "Normalised single-year recurring commercial value derived by dividing recurring TCV by contract duration in years — benchmark for quota and budgeting.", tag: "Annualised Benchmark" },
+        { term: "ARR", full: "Annual Recurring Revenue", def: "Harmonised annualised value of active, contracted recurring subscriptions, term licences, support, and cloud agreements excluding one-off services.", tag: "XaaS Valuation North Star" },
+        { term: "NRR", full: "Net Retention Rate", def: "Percentage of renewable recurring revenue retained and expanded from an existing cohort over 12 months: 100% − Churn% − Down-sell% + Up/Cross-sell%.", tag: "Target > 104%" },
+        { term: "GRR", full: "Gross Retention Rate", def: "Percentage of renewable recurring revenue retained from an existing cohort excluding expansion gains, capped at 100%: 100% − Churn% − Down-sell%.", tag: "Retention Floor" }
+      ];
+
+      function renderVocab(query) {
+        var grid = document.getElementById("vocab-grid");
+        if (!grid) return;
+        var q = (query || "").trim().toLowerCase();
+        var items = VOCAB_TERMS.filter(function (v) {
+          if (!q) return true;
+          return v.term.toLowerCase().indexOf(q) !== -1 ||
+            v.full.toLowerCase().indexOf(q) !== -1 ||
+            v.def.toLowerCase().indexOf(q) !== -1 ||
+            v.tag.toLowerCase().indexOf(q) !== -1;
+        });
+
+        if (!items.length) {
+          grid.innerHTML = '<div style="grid-column:1/-1;color:var(--hv-text-muted);font-size:0.85rem;">No matching revenue vocabulary terms found.</div>';
+          return;
+        }
+
+        grid.innerHTML = items.map(function (v) {
+          return '<div class="vocab-card">' +
+            '<div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px;">' +
+              '<div class="vocab-term">' + v.term + '</div>' +
+              '<span class="pill pill-accent">' + v.tag + '</span>' +
+            '</div>' +
+            '<div class="vocab-full">' + v.full + '</div>' +
+            '<p class="vocab-def">' + v.def + '</p>' +
+            '</div>';
+        }).join("");
+      }
+
+      var vocabSearch = document.getElementById("vocab-search");
+      if (vocabSearch) {
+        vocabSearch.addEventListener("input", function () {
+          renderVocab(vocabSearch.value);
+        });
+      }
+
+      /* =====================================================================
+         6. TAB 4 — ANNUAL BUDGET EXIT-RATE BRIDGE, CALENDAR & INTEL V2
+         ===================================================================== */
+      var brInputs = {
+        prior: document.getElementById("br-in-prior"),
+        churn: document.getElementById("br-in-churn"),
+        rrr: document.getElementById("br-in-rrr"),
+        erosion: document.getElementById("br-in-erosion"),
+        book: document.getElementById("br-in-book"),
+        newbiz: document.getElementById("br-in-new")
+      };
+
+      var BRIDGE_PRESETS = {
+        organic: { prior: 100, churn: 3.4, rrr: 2.5, erosion: 1.8, book: 6.2, newbiz: 8.2 },
+        stretch: { prior: 100, churn: 3.4, rrr: 2.5, erosion: 1.8, book: 6.2, newbiz: 11.5 },
+        super:   { prior: 100, churn: 3.4, rrr: 2.5, erosion: 1.8, book: 6.2, newbiz: 13.5 }
+      };
+
+      function renderBridgeSVG(b) {
+        var wrap = document.getElementById("bridge-svg-wrap");
+        if (!wrap) return;
+        var pal = chartPalette();
+
+        var W = 680;
+        var H = 300;
+        var padL = 52;
+        var padR = 14;
+        var padT = 30;
+        var padB = 54;
+        var plotW = W - padL - padR;
+        var plotH = H - padT - padB;
+
+        var afterChurn = b.prior - b.churn;
+        var afterRrr = afterChurn - b.rrr;
+        var exitRate = b.exitRate;
+        var afterBook = exitRate + b.book;
+        var nextFy = b.nextFy;
+
+        var maxVal = Math.max(b.prior, nextFy, 1) * 1.15;
+        function yPos(v) {
+          return padT + plotH - (Math.max(0, v) / maxVal) * plotH;
+        }
+
+        var bars = [
+          { label: "Prior FY", start: 0, end: b.prior, val: fmtGBP1(b.prior), color: pal.base, total: true },
+          { label: "Churn", start: afterChurn, end: b.prior, val: "−" + fmtGBP1(b.churn), color: pal.red },
+          { label: "Run-Rate", start: afterRrr, end: afterChurn, val: "−" + fmtGBP1(b.rrr), color: pal.amber },
+          { label: "Erosion", start: exitRate, end: afterRrr, val: "−" + fmtGBP1(b.erosion), color: pal.amber },
+          { label: "Exit Rate", start: 0, end: exitRate, val: fmtGBP1(exitRate), color: pal.cyan, total: true },
+          { label: "Order Book", start: exitRate, end: afterBook, val: "+" + fmtGBP1(b.book), color: pal.green },
+          { label: "Net New", start: afterBook, end: nextFy, val: "+" + fmtGBP1(b.newbiz), color: pal.green },
+          { label: "Next FY", start: 0, end: nextFy, val: fmtGBP1(nextFy), color: pal.total, total: true }
+        ];
+
+        var slotW = plotW / bars.length;
+        var barW = Math.min(48, slotW * 0.64);
+        var svg = '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="Annual Budget Exit-Rate Bridge Waterfall">';
+
+        for (var g = 0; g <= 4; g++) {
+          var gv = (maxVal / 4) * g;
+          var gy = yPos(gv);
+          svg += '<line x1="' + padL + '" y1="' + gy.toFixed(1) + '" x2="' + (W - padR) + '" y2="' + gy.toFixed(1) + '" stroke="' + pal.grid + '" stroke-width="1"/>';
+          svg += '<text x="' + (padL - 7) + '" y="' + (gy + 4).toFixed(1) + '" text-anchor="end" font-size="10" fill="' + pal.muted + '">£' + gv.toFixed(0) + 'M</text>';
+        }
+
+        bars.forEach(function (item, idx) {
+          var cx = padL + slotW * idx + slotW / 2;
+          var x = cx - barW / 2;
+          var topY = yPos(Math.max(item.start, item.end));
+          var botY = yPos(Math.min(item.start, item.end));
+          var h = Math.max(3, botY - topY);
+
+          svg += '<rect x="' + x.toFixed(1) + '" y="' + topY.toFixed(1) + '" width="' + barW.toFixed(1) + '" height="' + h.toFixed(1) + '" rx="4" fill="' + item.color + '" opacity="' + (item.total ? "0.95" : "0.86") + '"/>';
+          svg += '<text x="' + cx.toFixed(1) + '" y="' + (topY - 6).toFixed(1) + '" text-anchor="middle" font-size="10" font-weight="700" fill="' + pal.text + '">' + item.val + '</text>';
+          svg += '<text x="' + cx.toFixed(1) + '" y="' + (H - 22) + '" text-anchor="middle" font-size="10" font-weight="700" fill="' + pal.text + '">' + item.label + '</text>';
+        });
+
+        svg += "</svg>";
+        wrap.innerHTML = svg;
+      }
+
+      function renderBridge() {
+        var prior = parseFloat(brInputs.prior.value);
+        var churn = parseFloat(brInputs.churn.value);
+        var rrr = parseFloat(brInputs.rrr.value);
+        var erosion = parseFloat(brInputs.erosion.value);
+        var book = parseFloat(brInputs.book.value);
+        var newbiz = parseFloat(brInputs.newbiz.value);
+
+        var exitRate = Math.max(0, prior - churn - rrr - erosion);
+        var additions = book + newbiz;
+        var nextFy = exitRate + additions;
+        var yoy = prior > 0 ? ((nextFy - prior) / prior) * 100 : 0;
+
+        document.getElementById("br-val-prior").textContent = fmtGBP1(prior);
+        document.getElementById("br-val-churn").textContent = "−" + fmtGBP1(churn);
+        document.getElementById("br-val-rrr").textContent = "−" + fmtGBP1(rrr);
+        document.getElementById("br-val-erosion").textContent = "−" + fmtGBP1(erosion);
+        document.getElementById("br-val-book").textContent = "+" + fmtGBP1(book);
+        document.getElementById("br-val-new").textContent = "+" + fmtGBP1(newbiz);
+
+        document.getElementById("br-exit").textContent = fmtGBP(exitRate);
+        document.getElementById("br-add").textContent = "+" + fmtGBP(additions);
+        document.getElementById("br-target").textContent = fmtGBP(nextFy);
+        document.getElementById("br-yoy").textContent = (yoy >= 0 ? "+" : "") + yoy.toFixed(1) + "%";
+
+        var bandNote = "Below Organic Target (+6.7%) — additional retention or net-new velocity required.";
+        if (yoy >= 12.0) bandNote = "Exceeds Accelerated Super-Stretch (+12.0%) growth band.";
+        else if (yoy >= 10.0) bandNote = "Within Double-Digit Stretch (+10.0% to +11.9%) growth band.";
+        else if (yoy >= 6.7) bandNote = "Achieves Organic Target (+6.7% to +9.9%) growth band.";
+        document.getElementById("br-band-status").textContent = bandNote;
+
+        renderBridgeSVG({ prior: prior, churn: churn, rrr: rrr, erosion: erosion, exitRate: exitRate, book: book, newbiz: newbiz, nextFy: nextFy });
+      }
+
+      Object.keys(brInputs).forEach(function (k) {
+        brInputs[k].addEventListener("input", function () {
+          Array.prototype.slice.call(document.querySelectorAll("[data-bpreset]")).forEach(function (b) {
+            b.classList.remove("active");
+          });
+          renderBridge();
+        });
+      });
+
+      Array.prototype.slice.call(document.querySelectorAll("[data-bpreset]")).forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          var key = btn.getAttribute("data-bpreset");
+          var p = BRIDGE_PRESETS[key];
+          if (!p) return;
+          Array.prototype.slice.call(document.querySelectorAll("[data-bpreset]")).forEach(function (b) {
+            b.classList.toggle("active", b === btn);
+          });
+          brInputs.prior.value = p.prior;
+          brInputs.churn.value = p.churn;
+          brInputs.rrr.value = p.rrr;
+          brInputs.erosion.value = p.erosion;
+          brInputs.book.value = p.book;
+          brInputs.newbiz.value = p.newbiz;
+          renderBridge();
+        });
+      });
+
+      // Oct-Mar Interlock Calendar
+      var INTERLOCK_CALENDAR = [
+        { code: "OCT", title: "BU Business Plan Interlock", sub: "Top-down strategic ambition", detail: "Align top-down strategic growth ambitions, product roadmaps, and regional commercial priorities across Business Units and Sub-BUs." },
+        { code: "NOV", title: "Global Target Modeller", sub: "Region, Area & Seller envelopes", detail: "Global Sales & Finance Target Modeller disaggregates preliminary quota envelopes by Region, Area, Seller, and 4 Revenue Streams." },
+        { code: "DEC", title: "Cost Interlock & Plan V1.0", sub: "ELT / SLT / Board review", detail: "Reconcile headcount (1:8 span compliance) and strategic investment envelopes; publish Regional Operating Plan V1.0." },
+        { code: "JAN", title: "1st & 2nd Commercial Interlocks", sub: "CS Partner & Digital Sales", detail: "Validate go-to-market coverage, Customer Success Partner Strategy, and Digital Sales renewal / cloud commercial interlocks." },
+        { code: "FEB", title: "Regional Bottom-Up True-Up", sub: "Market & Budget Models", detail: "Execute regional workshops using the Helmsman Market Model and Sales Budget Model to complete the bottom-up true-up." },
+        { code: "MAR", title: "3-Year Realignment & Sign-Off", sub: "Contingency & Board lock", detail: "Lock contingency buffers, realign the 3-Year Balance Sheet, Cash Flow, and ARR trajectory, and secure final Board approval." }
+      ];
+
+      var activeMonthIdx = 0;
+
+      function renderCalendar() {
+        var grid = document.getElementById("calendar-grid");
+        var detail = document.getElementById("calendar-detail");
+        if (!grid || !detail) return;
+
+        grid.innerHTML = INTERLOCK_CALENDAR.map(function (m, idx) {
+          return '<button type="button" class="cal-month' + (idx === activeMonthIdx ? " active" : "") + '" data-midx="' + idx + '">' +
+            '<div class="cal-m-code">' + m.code + '</div>' +
+            '<div class="cal-m-title">' + m.title + '</div>' +
+            '<div class="cal-m-sub">' + m.sub + '</div>' +
+            '</button>';
+        }).join("");
+
+        var cur = INTERLOCK_CALENDAR[activeMonthIdx];
+        detail.innerHTML = '<strong style="color:var(--hv-accent-bright);">' + cur.code + ' · ' + cur.title + ':</strong> ' + cur.detail;
+
+        Array.prototype.slice.call(grid.querySelectorAll("[data-midx]")).forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            activeMonthIdx = parseInt(btn.getAttribute("data-midx"), 10);
+            renderCalendar();
+          });
+        });
+      }
+
+      // Intelligence v2 P10/P50/P90 Chart
+      function renderIntelV2Chart() {
+        var wrap = document.getElementById("intel-v2-svg");
+        if (!wrap) return;
+        var pal = chartPalette();
+
+        var W = 580;
+        var H = 195;
+        var padL = 24;
+        var padR = 24;
+        var maxV = 60;
+        function xPos(v) {
+          return padL + (v / maxV) * (W - padL - padR);
+        }
+
+        var xCommit = xPos(13.95);
+        var xP10 = xPos(36.56);
+        var xWeighted = xPos(42.07);
+        var xP50 = xPos(44.68);
+        var xP90 = xPos(52.47);
+
+        var svg = '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="Probabilistic P10 P50 P90 Forecast Band">';
+        // Axis line
+        svg += '<line x1="' + padL + '" y1="128" x2="' + (W - padR) + '" y2="128" stroke="' + pal.grid + '" stroke-width="2"/>';
+        [0, 10, 20, 30, 40, 50, 60].forEach(function (tick) {
+          var tx = xPos(tick);
+          svg += '<line x1="' + tx.toFixed(1) + '" y1="124" x2="' + tx.toFixed(1) + '" y2="132" stroke="' + pal.muted + '" stroke-width="1"/>';
+          svg += '<text x="' + tx.toFixed(1) + '" y="148" text-anchor="middle" font-size="10" fill="' + pal.muted + '">£' + tick + 'M</text>';
+        });
+
+        // Smooth probability bell curve centred near P50 (£44.68M)
+        svg += '<path d="M ' + xPos(29).toFixed(1) + ' 128 C ' + xPos(35).toFixed(1) + ' 126, ' + xPos(39).toFixed(1) + ' 38, ' + xP50.toFixed(1) + ' 36 C ' + xPos(50).toFixed(1) + ' 38, ' + xPos(54).toFixed(1) + ' 126, ' + xPos(58).toFixed(1) + ' 128 Z" fill="' + pal.cyan + '" opacity="0.22"/>';
+        // P10-P90 confidence band bar
+        svg += '<rect x="' + xP10.toFixed(1) + '" y="94" width="' + (xP90 - xP10).toFixed(1) + '" height="22" rx="6" fill="' + pal.base + '" opacity="0.45"/>';
+
+        // Markers
+        var markers = [
+          { x: xCommit, label: "Rep Commit", val: "£13.95M", color: pal.amber, y: 78 },
+          { x: xP10, label: "P10", val: "£36.56M", color: pal.cyan, y: 60 },
+          { x: xWeighted, label: "CRM Wtd", val: "£42.07M", color: pal.muted, y: 174, below: true },
+          { x: xP50, label: "P50 Median", val: "£44.68M", color: pal.green, y: 24 },
+          { x: xP90, label: "P90", val: "£52.47M", color: pal.cyan, y: 60 }
+        ];
+
+        markers.forEach(function (m) {
+          if (m.below) {
+            svg += '<line x1="' + m.x.toFixed(1) + '" y1="94" x2="' + m.x.toFixed(1) + '" y2="160" stroke="' + m.color + '" stroke-width="1.5" stroke-dasharray="3 2"/>';
+            svg += '<text x="' + m.x.toFixed(1) + '" y="' + m.y + '" text-anchor="middle" font-size="9.5" font-weight="700" fill="' + m.color + '">' + m.label + ' (' + m.val + ')</text>';
+          } else {
+            svg += '<line x1="' + m.x.toFixed(1) + '" y1="' + (m.y + 14) + '" x2="' + m.x.toFixed(1) + '" y2="128" stroke="' + m.color + '" stroke-width="2"/>';
+            svg += '<circle cx="' + m.x.toFixed(1) + '" cy="105" r="4.5" fill="' + m.color + '"/>';
+            svg += '<text x="' + m.x.toFixed(1) + '" y="' + m.y + '" text-anchor="middle" font-size="10" font-weight="800" fill="' + m.color + '">' + m.label + '</text>';
+            svg += '<text x="' + m.x.toFixed(1) + '" y="' + (m.y + 12) + '" text-anchor="middle" font-size="9.5" font-weight="700" fill="' + pal.text + '">' + m.val + '</text>';
+          }
+        });
+
+        svg += "</svg>";
+        wrap.innerHTML = svg;
+      }
+
+      // Interactive FAB Outcome-Selling Pitch Scorer
+      var FAB_SAMPLES = {
+        dump: "Our latest platform release includes a 64-bit cloud API connector, role-based dashboard widgets, multi-tab filtering, JSON schema exports, SSO integration, automated webhook triggers, and customisable colour palettes across 14 modules.",
+        balanced: "Our harmonised subscription hub automates renewal notifications and integrates directly with your ERP, which replaces manual spreadsheet tracking and helps your commercial team save administration hours every quarter.",
+        outcome: "By consolidating your fragmented legacy licences onto Helmsman's harmonised ARR platform and automated 120-day renewal engine, your commercial organisation eliminates silent down-sell and manual quote friction—lifting Net Retention Rate by +6 percentage points to protect £3.8M in recurring revenue within 12 months."
+      };
+
+      var FEATURE_REGEX = /\b(api|widget|module|dashboard|connector|webhook|schema|json|sso|tab|palette|release|version|feature|integration|architecture|database|platform|engine|portal|hub)\b/gi;
+      var ADVANTAGE_REGEX = /\b(eliminat\w*|reduc\w*|automat\w*|replac\w*|accelerat\w*|streamlin\w*|consolidat\w*|harmon\w*|prevent\w*|faster|without manual|instead of|compared to|saves?)\b/gi;
+      var BENEFIT_REGEX = /(£\s*\d[\d.,]*[mk]?|\d+(\.\d+)?\s*%|\+\d+|nrr|arr|grr|roi|margin|revenue|churn|down-sell|payback|cash flow|profit|cost saving|quota|retention|within \d+ (days|weeks|months)|percentage points)/gi;
+
+      function scoreFABPitch(text) {
+        var clean = (text || "").trim();
+        var fMatches = clean.match(FEATURE_REGEX) || [];
+        var aMatches = clean.match(ADVANTAGE_REGEX) || [];
+        var bMatches = clean.match(BENEFIT_REGEX) || [];
+
+        var fCount = fMatches.length;
+        var aCount = aMatches.length;
+        var bCount = bMatches.length;
+        var hasNumber = /(£\s*\d|\d+\s*%|\d+\s*(months|weeks|days|x|×))/i.test(clean);
+
+        var score = 15;
+        score += Math.min(20, fCount > 0 ? 14 : 0);
+        score += Math.min(25, aCount * 8);
+        score += Math.min(32, bCount * 8);
+        if (hasNumber) score += 12;
+
+        // Feature-dump penalty
+        var isFeatureDump = (fCount >= 3 && bCount === 0) || (fCount >= 4 && fCount > (aCount + bCount) * 1.5);
+        if (isFeatureDump) {
+          score = Math.min(score, 38);
+        }
+        if (clean.length < 25) {
+          score = Math.min(score, 20);
+        }
+        score = Math.max(0, Math.min(100, Math.round(score)));
+
+        return { score: score, fCount: fCount, aCount: aCount, bCount: bCount, hasNumber: hasNumber, isFeatureDump: isFeatureDump };
+      }
+
+      function renderFABScorer() {
+        var input = document.getElementById("fab-input");
+        if (!input) return;
+        var res = scoreFABPitch(input.value);
+
+        document.getElementById("fab-f-count").textContent = res.fCount + (res.fCount === 1 ? " cue" : " cues");
+        document.getElementById("fab-a-count").textContent = res.aCount + (res.aCount === 1 ? " cue" : " cues");
+        document.getElementById("fab-b-count").textContent = res.bCount + (res.bCount === 1 ? " cue" : " cues");
+
+        var pill = document.getElementById("fab-score-pill");
+        var bar = document.getElementById("fab-score-bar");
+        var verdict = document.getElementById("fab-verdict");
+        var coach = document.getElementById("fab-coaching");
+
+        pill.textContent = "Score: " + res.score + " / 100";
+        bar.style.width = res.score + "%";
+
+        if (res.isFeatureDump) {
+          pill.className = "pill pill-red";
+          bar.style.background = "var(--hv-red)";
+          verdict.style.background = "var(--hv-red-soft)";
+          verdict.style.color = "var(--hv-red)";
+          verdict.textContent = "Feature-Dump Detected: High technical feature density (" + res.fCount + " F cues) with insufficient commercial outcomes (" + res.bCount + " B cues).";
+          coach.textContent = "Coaching tip: Replace at least half of the technical module list with the exact customer risk removed (Advantage) and a quantified £ or % financial outcome (Benefit).";
+        } else if (res.score >= 75) {
+          pill.className = "pill pill-green";
+          bar.style.background = "var(--hv-green)";
+          verdict.style.background = "var(--hv-green-soft)";
+          verdict.style.color = "var(--hv-green)";
+          verdict.textContent = "Executive Outcome-Ready: Balanced Features-to-Advantages bridge anchored in quantified business value.";
+          coach.textContent = "Coaching tip: Ready for CFO/CRO executive review. Confirm the customer's baseline figure before quoting the projected uplift.";
+        } else {
+          pill.className = "pill pill-amber";
+          bar.style.background = "var(--hv-amber)";
+          verdict.style.background = "var(--hv-amber-soft)";
+          verdict.style.color = "var(--hv-amber)";
+          verdict.textContent = "Partially Outcome-Framed: Clear operational mechanism, but needs explicit quantified commercial impact.";
+          coach.textContent = res.hasNumber
+            ? "Coaching tip: Strengthen the causal bridge ('so that…') linking platform automation to NRR, ARR, or margin expansion."
+            : "Coaching tip: Add a concrete £, %, or timeframe benchmark (e.g., '+4 pp NRR' or '£1.2M churn avoided in 12 months').";
+        }
+      }
+
+      var fabInput = document.getElementById("fab-input");
+      if (fabInput) {
+        fabInput.addEventListener("input", renderFABScorer);
+      }
+
+      Array.prototype.slice.call(document.querySelectorAll("[data-fabsample]")).forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          var key = btn.getAttribute("data-fabsample");
+          if (!FAB_SAMPLES[key]) return;
+          Array.prototype.slice.call(document.querySelectorAll("[data-fabsample]")).forEach(function (b) {
+            b.classList.toggle("active", b === btn);
+          });
+          fabInput.value = FAB_SAMPLES[key];
+          renderFABScorer();
+        });
+      });
+
+      /* =====================================================================
+         7. TAB 5 — VISUAL ARCHITECTURE GALLERY (ALL 6 DIAGRAMS)
+         ===================================================================== */
+      var DIAGRAMS = [
+        {
+          num: "01",
+          short: "01 · NRR & TSIA XaaS",
+          title: "Net Retention Rate (NRR) Bridge & TSIA High-Margin XaaS Economics",
+          file: "diagrams/01-nrr-waterfall-and-tsia-xaas.svg",
+          takeaways: [
+            "Separates New Acquisition strictly below the NRR line so recurring cohort health (98.1% baseline vs. >104% target) stays transparent.",
+            "Quantifies TSIA XaaS unit economics: Retention (£0.12) is 8.9× and Expansion (£0.18) is 5.9× more capital-efficient than New Acquisition (£1.07).",
+            "Maps the 5-year compounding financial case (£260M base → £122M gross outcome, £48M investment, £74M net return) to concrete operational levers."
+          ]
+        },
+        {
+          num: "02",
+          short: "02 · LAER & 10-Step RACI",
+          title: "LAER End-to-End Lifecycle & Cross-Functional 10-Step RACI",
+          file: "diagrams/02-laer-lifecycle-and-raci.svg",
+          takeaways: [
+            "Establishes TSIA division of labour across Land (Field Sales), Adopt (CSM), Expand (Expand AE + CSM), and Renew (Renewal Specialist).",
+            "Eliminates post-sale handover leakage and frees Field Sales from administrative renewal chasing through explicit A/R/C/I boundaries.",
+            "Aligns Finance revenue recognition and ARR reconciliation directly into the 10-step operating cadence."
+          ]
+        },
+        {
+          num: "03",
+          short: "03 · 5-Tier Account Pyramid",
+          title: "Strategic Account Segmentation Pyramid, Digital Sales Roles & 1:8 Span",
+          file: "diagrams/03-strategic-account-segmentation-pyramid.svg",
+          takeaways: [
+            "Aligns coverage intensity from T20 Global (1:3 onsite CSM) and T80 Corporate (1:20 assisted) down to <£75K Inside/Renewal accounts (1:100 digital).",
+            "Defines dedicated SDR, Inside Account Manager (+£1M/yr net-new ARR target), and Renewal Manager profiles.",
+            "Enforces the 1:8 maximum management span guardrail to safeguard manager coaching effectiveness."
+          ]
+        },
+        {
+          num: "04",
+          short: "04 · Contract Conversion",
+          title: "Helmsman Contract Conversion Engine — Journey to Harmonised ARR",
+          file: "diagrams/04-contract-conversion-engine-arr.svg",
+          takeaways: [
+            "Consolidates five legacy streams (perpetual software, term, cloud, transition cohorts, ancillary agreements) into one harmonised ARR framework.",
+            "Runs a four-stage engine: Entitlement Normalisation → Value & Package Mapping → Frictionless Migration Plays → Automated 120-Day Renewals.",
+            "Synchronises Customer Success, Digital Sales, and Technology Stack deliverables across an 8-quarter execution roadmap."
+          ]
+        },
+        {
+          num: "05",
+          short: "05 · Customer 360 MDM",
+          title: "Customer 360 & Master Data Management (MDM) Transformation",
+          file: "diagrams/05-customer-360-mdm-transformation.svg",
+          takeaways: [
+            "Diagnoses the 'Impossible Implementation' caused by disconnected CRMs, shadow spreadsheets, fragmented ERPs, and homemade install-base silos.",
+            "Mandates five single-source master repositories: Customer Master, Licence/Install-Base, Product Catalogue, Contract System, and Opportunity Pipeline.",
+            "Highlights seven intercompany dependencies required to calculate accurate global NRR without manual reconciliation."
+          ]
+        },
+        {
+          num: "06",
+          short: "06 · Packages & Budget Bridge",
+          title: "Commercial Success Packages & Annual Budget Exit-Rate Bridge",
+          file: "diagrams/06-commercial-success-packages-and-budget-bridge.svg",
+          takeaways: [
+            "Packages Customer Success into a 3-tier monetisable stack: Core Support, Advisory/Assisted/Strategic CSM, and 26 Modular Success Accelerators.",
+            "Anchors next year's revenue target to the audited Exit-Rate Bridge (Prior Forecast − Churn − Run-Rate Reduction − Erosion = Exit Rate + Order Book + Net New).",
+            "Links Growth Scenario Bands (+6.7%, +10.0%, +12.0%) directly into the October–March hybrid top-down / bottom-up planning cycle."
+          ]
+        }
+      ];
+
+      var galMode = "focus";
+      var activeDiagIdx = 0;
+
+      function renderGallery() {
+        var selBox = document.getElementById("gallery-selector");
+        var container = document.getElementById("gallery-container");
+        if (!selBox || !container) return;
+
+        selBox.innerHTML = DIAGRAMS.map(function (d, idx) {
+          var activeCls = (galMode === "focus" && idx === activeDiagIdx) ? " active" : "";
+          return '<button type="button" class="btn' + activeCls + '" data-didx="' + idx + '">' + d.short + '</button>';
+        }).join("");
+
+        var list = galMode === "all" ? DIAGRAMS : [DIAGRAMS[activeDiagIdx]];
+        container.innerHTML = list.map(function (d) {
+          var bullets = d.takeaways.map(function (t) { return "<li>" + t + "</li>"; }).join("");
+          return '<article class="card diagram-card">' +
+            '<div class="card-header">' +
+              '<div>' +
+                '<span class="pill pill-accent" style="margin-bottom:6px;">Diagram ' + d.num + ' of 06</span>' +
+                '<h3 class="card-title">' + d.title + '</h3>' +
+              '</div>' +
+              '<a class="btn no-print" href="' + d.file + '" target="_blank" rel="noopener noreferrer">Open Full SVG &nearr;</a>' +
+            '</div>' +
+            '<div class="diagram-frame">' +
+              '<img src="' + d.file + '" alt="' + d.title + '" loading="lazy" />' +
+            '</div>' +
+            '<ul class="takeaway-list">' + bullets + '</ul>' +
+            '</article>';
+        }).join("");
+
+        Array.prototype.slice.call(selBox.querySelectorAll("[data-didx]")).forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            activeDiagIdx = parseInt(btn.getAttribute("data-didx"), 10);
+            galMode = "focus";
+            document.getElementById("gal-mode-focus").classList.add("active");
+            document.getElementById("gal-mode-all").classList.remove("active");
+            renderGallery();
+          });
+        });
+      }
+
+      Array.prototype.slice.call(document.querySelectorAll("[data-galmode]")).forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          galMode = btn.getAttribute("data-galmode");
+          document.getElementById("gal-mode-focus").classList.toggle("active", galMode === "focus");
+          document.getElementById("gal-mode-all").classList.toggle("active", galMode === "all");
+          renderGallery();
+        });
+      });
+
+      var printBtn = document.getElementById("btn-print-pdf");
+      if (printBtn) {
+        printBtn.addEventListener("click", function () {
+          galMode = "all";
+          document.getElementById("gal-mode-focus").classList.remove("active");
+          document.getElementById("gal-mode-all").classList.add("active");
+          renderGallery();
+          window.print();
+        });
+      }
+
+      /* =====================================================================
+         INITIAL RENDER
+         ===================================================================== */
+      renderNRR();
+      renderPyramid();
+      renderSpanAudit();
+      renderConversionQueue();
+      renderMDM();
+      renderRACI();
+      renderVocab("");
+      renderBridge();
+      renderCalendar();
+      renderIntelV2Chart();
+      renderFABScorer();
+      renderGallery();
+    })();
+  </script>
+</body>
+</html>

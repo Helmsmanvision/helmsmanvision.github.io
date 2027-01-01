@@ -1,0 +1,231 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 680" width="1200" height="680" role="img" aria-labelledby="title-02 desc-02">
+  <title id="title-02">Helmsman Vision — LAER End-to-End Customer Lifecycle and Cross-Functional RACI</title>
+  <desc id="desc-02">Depicts the TSIA Land, Adopt, Expand, and Renew (LAER) customer lifecycle division of labour and the 10-step cross-functional RACI matrix across Customer Success, Digital Sales, Field Sales, and Finance.</desc>
+
+  <defs>
+    <linearGradient id="bg-grad-02" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#001020"/>
+      <stop offset="100%" stop-color="#04182E"/>
+    </linearGradient>
+    <pattern id="dot-grid-02" width="28" height="28" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1" fill="#1E3A5F" opacity="0.35"/>
+    </pattern>
+    <marker id="arrow-cyan" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 0 1 L 9 5 L 0 9 z" fill="#00B8C8"/>
+    </marker>
+  </defs>
+
+  <rect width="1200" height="680" fill="url(#bg-grad-02)"/>
+  <rect width="1200" height="680" fill="url(#dot-grid-02)"/>
+
+  <!-- Header -->
+  <rect x="0" y="0" width="1200" height="78" fill="#07192D" opacity="0.92"/>
+  <line x1="0" y1="78" x2="1200" y2="78" stroke="#1E3A5F" stroke-width="1.5"/>
+  <rect x="36" y="20" width="5" height="38" rx="2.5" fill="#00B8C8"/>
+
+  <g transform="translate(54, 21)" stroke="#00B8C8" stroke-width="1.8" fill="none">
+    <circle cx="18" cy="18" r="12"/>
+    <circle cx="18" cy="18" r="4" fill="#38D9E8" stroke="none"/>
+    <line x1="18" y1="1" x2="18" y2="35"/>
+    <line x1="1" y1="18" x2="35" y2="18"/>
+    <line x1="6" y1="6" x2="30" y2="30"/>
+    <line x1="30" y1="6" x2="6" y2="30"/>
+  </g>
+
+  <text x="104" y="38" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="21" font-weight="700" fill="#F0F6FC">LAER End-to-End Lifecycle &amp; Cross-Functional RACI</text>
+  <text x="104" y="60" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="13" fill="#94A3B8">TSIA Division of Labour Across Land, Adopt, Expand &amp; Renew · 10-Step Governance Interlock</text>
+
+  <rect x="976" y="22" width="188" height="32" rx="16" fill="#0F2744" stroke="#00B8C8" stroke-width="1"/>
+  <text x="1070" y="42" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="11.5" font-weight="600" fill="#38D9E8" letter-spacing="0.6">HELMSMAN VISION · 02</text>
+
+  <!-- UPPER BAND: 4 LAER STAGE CARDS -->
+  <!-- Stage 1: LAND -->
+  <rect x="36" y="96" width="260" height="162" rx="12" fill="#091C32" stroke="#00B8C8" stroke-width="1.5"/>
+  <rect x="36" y="96" width="260" height="34" rx="12" fill="#00B8C8" fill-opacity="0.18"/>
+  <rect x="36" y="118" width="260" height="12" fill="#00B8C8" fill-opacity="0.18"/>
+  <text x="54" y="119" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="14" font-weight="800" fill="#38D9E8">L · LAND</text>
+  <text x="280" y="118" text-anchor="end" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="10.5" font-weight="600" fill="#CBD5E1">STAGE 1</text>
+  <text x="54" y="150" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="11.5" font-weight="700" fill="#F0F6FC">Land Account Sales Team</text>
+  <text x="54" y="170" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="11" fill="#CBD5E1">• Demand generation &amp; qualification</text>
+  <text x="54" y="188" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="11" fill="#CBD5E1">• Initial solution &amp; contract close</text>
+  <text x="54" y="206" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="11" fill="#CBD5E1">• Capture customer success criteria</text>
+  <text x="54" y="224" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="11" fill="#CBD5E1">• Formal handoff to Customer Success</text>
+  <rect x="54" y="234" width="224" height="16" rx="4" fill="#0F2744"/>
+  <text x="166" y="246" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="10" font-weight="600" fill="#38D9E8">KPI: New ARR &amp; Clean Handoff</text>
+
+  <line x1="296" y1="177" x2="322" y2="177" stroke="#00B8C8" stroke-width="2" marker-end="url(#arrow-cyan)"/>
+
+  <!-- Stage 2: ADOPT -->
+  <rect x="326" y="96" width="260" height="162" rx="12" fill="#091C32" stroke="#10B981" stroke-width="1.5"/>
+  <rect x="326" y="96" width="260" height="34" rx="12" fill="#10B981" fill-opacity="0.18"/>
+  <rect x="326" y="118" width="260" height="12" fill="#10B981" fill-opacity="0.18"/>
+  <text x="344" y="119" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="14" font-weight="800" fill="#10B981">A · ADOPT</text>
+  <text x="570" y="118" text-anchor="end" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="10.5" font-weight="600" fill="#CBD5E1">STAGE 2</text>
+  <text x="344" y="150" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="11.5" font-weight="700" fill="#F0F6FC">Customer Success Manager (CSM)</text>
+  <text x="344" y="170" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="11" fill="#CBD5E1">• Execute tailored success plan</text>
+  <text x="344" y="188" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="11" fill="#CBD5E1">• Drive adoption &amp; remove obstacles</text>
+  <text x="344" y="206" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="11" fill="#CBD5E1">• Deliver routine health checks</text>
+  <text x="344" y="224" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="11" fill="#CBD5E1">• Prove measurable business value</text>
+  <rect x="344" y="234" width="224" height="16" rx="4" fill="#0F2744"/>
+  <text x="456" y="246" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="10" font-weight="600" fill="#10B981">KPI: Utilisation, CSAT &amp; NPS</text>
+
+  <line x1="586" y1="177" x2="612" y2="177" stroke="#00B8C8" stroke-width="2" marker-end="url(#arrow-cyan)"/>
+
+  <!-- Stage 3: EXPAND -->
+  <rect x="616" y="96" width="260" height="162" rx="12" fill="#091C32" stroke="#38D9E8" stroke-width="1.5"/>
+  <rect x="616" y="96" width="260" height="34" rx="12" fill="#38D9E8" fill-opacity="0.16"/>
+  <rect x="616" y="118" width="260" height="12" fill="#38D9E8" fill-opacity="0.16"/>
+  <text x="634" y="119" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="14" font-weight="800" fill="#38D9E8">E · EXPAND</text>
+  <text x="860" y="118" text-anchor="end" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="10.5" font-weight="600" fill="#CBD5E1">STAGE 3</text>
+  <text x="634" y="150" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="11.5" font-weight="700" fill="#F0F6FC">Expand Account Manager + CSM</text>
+  <text x="634" y="170" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="11" fill="#CBD5E1">• Showcase consumption growth</text>
+  <text x="634" y="188" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="11" fill="#CBD5E1">• Prescribe Success Accelerators</text>
+  <text x="634" y="206" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="11" fill="#CBD5E1">• Introduce ancillary &amp; tier bundles</text>
+  <text x="634" y="224" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="11" fill="#CBD5E1">• Execute strategic up/cross-sell</text>
+  <rect x="634" y="234" width="224" height="16" rx="4" fill="#0F2744"/>
+  <text x="746" y="246" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="10" font-weight="600" fill="#38D9E8">KPI: Expansion ARR vs. Down-sell</text>
+
+  <line x1="876" y1="177" x2="902" y2="177" stroke="#00B8C8" stroke-width="2" marker-end="url(#arrow-cyan)"/>
+
+  <!-- Stage 4: RENEW -->
+  <rect x="906" y="96" width="258" height="162" rx="12" fill="#091C32" stroke="#F59E0B" stroke-width="1.5"/>
+  <rect x="906" y="96" width="258" height="34" rx="12" fill="#F59E0B" fill-opacity="0.18"/>
+  <rect x="906" y="118" width="258" height="12" fill="#F59E0B" fill-opacity="0.18"/>
+  <text x="924" y="119" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="14" font-weight="800" fill="#F59E0B">R · RENEW</text>
+  <text x="1148" y="118" text-anchor="end" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="10.5" font-weight="600" fill="#CBD5E1">STAGE 4</text>
+  <text x="924" y="150" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="11.5" font-weight="700" fill="#F0F6FC">Renewal Specialist (Digital Sales)</text>
+  <text x="924" y="170" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="11" fill="#CBD5E1">• Automated 120-day renewal runway</text>
+  <text x="924" y="188" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="11" fill="#CBD5E1">• Resolve contract friction early</text>
+  <text x="924" y="206" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="11" fill="#CBD5E1">• Convert legacy terms to ARR</text>
+  <text x="924" y="224" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="11" fill="#CBD5E1">• Deliver frictionless on-time close</text>
+  <rect x="924" y="234" width="222" height="16" rx="4" fill="#0F2744"/>
+  <text x="1035" y="246" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="10" font-weight="600" fill="#F59E0B">KPI: On-Time Renewal (Qty &amp; Value)</text>
+
+  <!-- LOWER BAND: 10-STEP CROSS-FUNCTIONAL RACI MATRIX -->
+  <rect x="36" y="274" width="1128" height="362" rx="12" fill="#091C32" stroke="#1E3A5F" stroke-width="1.5"/>
+
+  <!-- Matrix Header -->
+  <text x="58" y="302" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="15" font-weight="700" fill="#F0F6FC">10-Step Cross-Functional RACI Operating Matrix</text>
+
+  <!-- RACI Legend -->
+  <g transform="translate(724, 285)">
+    <rect x="0" y="0" width="96" height="22" rx="11" fill="#00B8C8" fill-opacity="0.18" stroke="#00B8C8" stroke-width="1"/>
+    <text x="48" y="15" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="10.5" font-weight="700" fill="#38D9E8">R · Responsible</text>
+    <rect x="106" y="0" width="96" height="22" rx="11" fill="#10B981" fill-opacity="0.18" stroke="#10B981" stroke-width="1"/>
+    <text x="154" y="15" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="10.5" font-weight="700" fill="#10B981">A · Accountable</text>
+    <rect x="212" y="0" width="94" height="22" rx="11" fill="#F59E0B" fill-opacity="0.18" stroke="#F59E0B" stroke-width="1"/>
+    <text x="259" y="15" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="10.5" font-weight="700" fill="#F59E0B">C · Consulted</text>
+    <rect x="316" y="0" width="84" height="22" rx="11" fill="#1E3A5F" stroke="#64748B" stroke-width="1"/>
+    <text x="358" y="15" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="10.5" font-weight="700" fill="#CBD5E1">I · Informed</text>
+  </g>
+
+  <!-- Table Column Headers -->
+  <rect x="54" y="318" width="1092" height="28" rx="6" fill="#0F2744"/>
+  <text x="68" y="336" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="11.5" font-weight="700" fill="#94A3B8">LIFECYCLE STEP</text>
+  <text x="530" y="336" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="11.5" font-weight="700" fill="#94A3B8">STAGE</text>
+  <text x="680" y="336" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="11.5" font-weight="700" fill="#10B981">CUSTOMER SUCCESS</text>
+  <text x="820" y="336" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="11.5" font-weight="700" fill="#38D9E8">DIGITAL SALES</text>
+  <text x="960" y="336" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="11.5" font-weight="700" fill="#F0F6FC">FIELD SALES</text>
+  <text x="1086" y="336" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="11.5" font-weight="700" fill="#F59E0B">FINANCE</text>
+
+  <!-- 10 RACI Rows (y starts at 352, row height 27px) -->
+  <!-- Row 1 -->
+  <line x1="54" y1="376" x2="1146" y2="376" stroke="#1E3A5F" stroke-width="0.8"/>
+  <text x="68" y="369" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="11.5" fill="#F0F6FC">01 · Demand Generation, Sales Plays &amp; Initial Qualification</text>
+  <text x="530" y="369" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="11" font-weight="600" fill="#38D9E8">LAND</text>
+  <text x="680" y="369" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="11.5" font-weight="700" fill="#94A3B8">I</text>
+  <text x="820" y="369" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="11.5" font-weight="700" fill="#38D9E8">R</text>
+  <text x="960" y="369" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="11.5" font-weight="700" fill="#10B981">A</text>
+  <text x="1086" y="369" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="11.5" font-weight="700" fill="#94A3B8">I</text>
+
+  <!-- Row 2 -->
+  <rect x="54" y="377" width="1092" height="27" fill="#0F2744" fill-opacity="0.35"/>
+  <line x1="54" y1="404" x2="1146" y2="404" stroke="#1E3A5F" stroke-width="0.8"/>
+  <text x="68" y="395" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="11.5" fill="#F0F6FC">02 · Commercial Proposal, Pricing Approval &amp; Initial Contract Close</text>
+  <text x="530" y="395" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="11" font-weight="600" fill="#38D9E8">LAND</text>
+  <text x="680" y="395" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="11.5" font-weight="700" fill="#F59E0B">C</text>
+  <text x="820" y="395" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="11.5" font-weight="700" fill="#F59E0B">C</text>
+  <text x="960" y="395" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="11.5" font-weight="700" fill="#10B981">R / A</text>
+  <text x="1086" y="395" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="11.5" font-weight="700" fill="#F59E0B">C</text>
+
+  <!-- Row 3 -->
+  <line x1="54" y1="431" x2="1146" y2="431" stroke="#1E3A5F" stroke-width="0.8"/>
+  <text x="68" y="422" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="11.5" fill="#F0F6FC">03 · Post-Sale Handoff &amp; Customer Success Plan Definition</text>
+  <text x="530" y="422" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="11" font-weight="600" fill="#10B981">ADOPT</text>
+  <text x="680" y="422" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="11.5" font-weight="700" fill="#10B981">R / A</text>
+  <text x="820" y="422" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="11.5" font-weight="700" fill="#94A3B8">I</text>
+  <text x="960" y="422" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="11.5" font-weight="700" fill="#F59E0B">C</text>
+  <text x="1086" y="422" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="11.5" font-weight="700" fill="#94A3B8">I</text>
+
+  <!-- Row 4 -->
+  <rect x="54" y="432" width="1092" height="27" fill="#0F2744" fill-opacity="0.35"/>
+  <line x1="54" y1="459" x2="1146" y2="459" stroke="#1E3A5F" stroke-width="0.8"/>
+  <text x="68" y="450" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="11.5" fill="#F0F6FC">04 · Onboarding, Technical Enablement &amp; Routine Health Checks</text>
+  <text x="530" y="450" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="11" font-weight="600" fill="#10B981">ADOPT</text>
+  <text x="680" y="450" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="11.5" font-weight="700" fill="#10B981">R / A</text>
+  <text x="820" y="450" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="11.5" font-weight="700" fill="#94A3B8">I</text>
+  <text x="960" y="450" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="11.5" font-weight="700" fill="#94A3B8">I</text>
+  <text x="1086" y="450" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="11.5" font-weight="700" fill="#94A3B8">I</text>
+
+  <!-- Row 5 -->
+  <line x1="54" y1="486" x2="1146" y2="486" stroke="#1E3A5F" stroke-width="0.8"/>
+  <text x="68" y="477" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="11.5" fill="#F0F6FC">05 · Licence Utilisation Monitoring &amp; Executive Value Reviews</text>
+  <text x="530" y="477" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="11" font-weight="600" fill="#10B981">ADOPT</text>
+  <text x="680" y="477" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="11.5" font-weight="700" fill="#10B981">R / A</text>
+  <text x="820" y="477" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="11.5" font-weight="700" fill="#F59E0B">C</text>
+  <text x="960" y="477" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="11.5" font-weight="700" fill="#F59E0B">C</text>
+  <text x="1086" y="477" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="11.5" font-weight="700" fill="#94A3B8">I</text>
+
+  <!-- Row 6 -->
+  <rect x="54" y="487" width="1092" height="27" fill="#0F2744" fill-opacity="0.35"/>
+  <line x1="54" y1="514" x2="1146" y2="514" stroke="#1E3A5F" stroke-width="0.8"/>
+  <text x="68" y="505" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="11.5" fill="#F0F6FC">06 · Success Accelerator, Upgrade &amp; Ancillary Bundle Prescription</text>
+  <text x="530" y="505" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="11" font-weight="600" fill="#38D9E8">EXPAND</text>
+  <text x="680" y="505" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="11.5" font-weight="700" fill="#38D9E8">R</text>
+  <text x="820" y="505" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="11.5" font-weight="700" fill="#F59E0B">C</text>
+  <text x="960" y="505" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="11.5" font-weight="700" fill="#10B981">A</text>
+  <text x="1086" y="505" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="11.5" font-weight="700" fill="#94A3B8">I</text>
+
+  <!-- Row 7 -->
+  <line x1="54" y1="541" x2="1146" y2="541" stroke="#1E3A5F" stroke-width="0.8"/>
+  <text x="68" y="532" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="11.5" fill="#F0F6FC">07 · Strategic Up-sell, Cross-sell &amp; Inside Sales Expansion (&lt;£75K)</text>
+  <text x="530" y="532" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="11" font-weight="600" fill="#38D9E8">EXPAND</text>
+  <text x="680" y="532" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="11.5" font-weight="700" fill="#F59E0B">C</text>
+  <text x="820" y="532" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="11.5" font-weight="700" fill="#38D9E8">R</text>
+  <text x="960" y="532" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="11.5" font-weight="700" fill="#10B981">A</text>
+  <text x="1086" y="532" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="11.5" font-weight="700" fill="#F59E0B">C</text>
+
+  <!-- Row 8 -->
+  <rect x="54" y="542" width="1092" height="27" fill="#0F2744" fill-opacity="0.35"/>
+  <line x1="54" y1="569" x2="1146" y2="569" stroke="#1E3A5F" stroke-width="0.8"/>
+  <text x="68" y="560" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="11.5" fill="#F0F6FC">08 · 120-Day Renewal Runway, Risk Escalation &amp; Quote Preparation</text>
+  <text x="530" y="560" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="11" font-weight="600" fill="#F59E0B">RENEW</text>
+  <text x="680" y="560" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="11.5" font-weight="700" fill="#F59E0B">C</text>
+  <text x="820" y="560" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="11.5" font-weight="700" fill="#10B981">R / A</text>
+  <text x="960" y="560" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="11.5" font-weight="700" fill="#94A3B8">I</text>
+  <text x="1086" y="560" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="11.5" font-weight="700" fill="#F59E0B">C</text>
+
+  <!-- Row 9 -->
+  <line x1="54" y1="596" x2="1146" y2="596" stroke="#1E3A5F" stroke-width="0.8"/>
+  <text x="68" y="587" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="11.5" fill="#F0F6FC">09 · Frictionless On-Time Renewal &amp; Legacy-to-ARR Contract Conversion</text>
+  <text x="530" y="587" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="11" font-weight="600" fill="#F59E0B">RENEW</text>
+  <text x="680" y="587" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="11.5" font-weight="700" fill="#F59E0B">C</text>
+  <text x="820" y="587" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="11.5" font-weight="700" fill="#10B981">R / A</text>
+  <text x="960" y="587" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="11.5" font-weight="700" fill="#F59E0B">C</text>
+  <text x="1086" y="587" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="11.5" font-weight="700" fill="#38D9E8">R</text>
+
+  <!-- Row 10 -->
+  <rect x="54" y="597" width="1092" height="27" fill="#0F2744" fill-opacity="0.35"/>
+  <text x="68" y="615" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="11.5" fill="#F0F6FC">10 · Revenue Recognition, ARR / NRR Reconciliation &amp; KPI Governance</text>
+  <text x="530" y="615" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="11" font-weight="600" fill="#F59E0B">RENEW</text>
+  <text x="680" y="615" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="11.5" font-weight="700" fill="#F59E0B">C</text>
+  <text x="820" y="615" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="11.5" font-weight="700" fill="#F59E0B">C</text>
+  <text x="960" y="615" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="11.5" font-weight="700" fill="#94A3B8">I</text>
+  <text x="1086" y="615" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="11.5" font-weight="700" fill="#10B981">R / A</text>
+
+  <!-- Footer -->
+  <line x1="36" y1="650" x2="1164" y2="650" stroke="#1E3A5F" stroke-width="1"/>
+  <text x="36" y="668" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="11" fill="#94A3B8">Helmsman Vision · Seamless End-to-End Customer Lifecycle Governance</text>
+  <text x="1164" y="668" text-anchor="end" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="11" fill="#38D9E8">Specialised Roles Reduce Renewal Friction &amp; Free Field Sales for Transformational Deals</text>
+</svg>
