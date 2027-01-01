@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en-GB" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Private Testing Portal — Helmsman Vision</title>
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg" />
+  <link rel="stylesheet" href="../tokens.css" />
+  <link rel="stylesheet" href="../styles.css" />
+  <style>
+    .portal-wrap { max-width: 760px; margin: 72px auto 96px; padding: 0 24px; }
+    .portal-card {
+      background: var(--hv-bg-surface);
+      border: 1px solid var(--hv-border-strong);
+      border-radius: 18px;
+      padding: 40px 36px;
+      box-shadow: 0 24px 64px rgba(0, 10, 24, 0.45);
+    }
+    .portal-badge {
+      display: inline-flex; align-items: center; gap: 8px;
+      font-size: 0.78rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase;
+      color: var(--hv-accent-bright); background: var(--hv-bg-subtle);
+      border: 1px solid var(--hv-border-strong); border-radius: 999px;
+      padding: 6px 14px; margin-bottom: 18px;
+    }
+    .portal-title { font-size: 1.95rem; margin: 0 0 12px; color: var(--hv-text-primary); }
+    .portal-lead { color: var(--hv-text-secondary); line-height: 1.6; margin: 0 0 26px; }
+    .portal-box {
+      background: var(--hv-bg-canvas); border: 1px solid var(--hv-border);
+      border-radius: 12px; padding: 20px 22px; margin-bottom: 22px;
+    }
+    .portal-box h3 { margin: 0 0 10px; font-size: 1rem; color: var(--hv-text-primary); }
+    .portal-box p, .portal-box li { font-size: 0.92rem; color: var(--hv-text-secondary); line-height: 1.55; }
+    .portal-box ul { margin: 8px 0 0 18px; padding: 0; }
+    .portal-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 24px; }
+    .portal-note { font-size: 0.82rem; color: var(--hv-text-muted); margin-top: 22px; border-top: 1px solid var(--hv-border); padding-top: 16px; }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a href="../index.html" class="brand" aria-label="Helmsman Vision Home">
+        <img src="../assets/helmsman-mark.svg" alt="" class="brand-icon" width="36" height="36" />
+        <span class="brand-wordmark">
+          <span class="brand-text">HELMSMAN <span>VISION</span></span>
+          <span class="brand-sub">PRIVATE TESTING PORTAL</span>
+        </span>
+      </a>
+      <nav class="nav-links" id="nav-links">
+        <a href="../index.html">Public Storefront</a>
+        <a href="../pilot.html">4–8 Wk Pilot</a>
+        <a href="../security.html">Security &amp; GDPR</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="portal-wrap">
+    <div class="portal-card">
+      <span class="portal-badge">&#128274; Server-Side Authenticated Environment</span>
+      <h1 class="portal-title">Helmsman Private Testing &amp; Staging Portal</h1>
+      <p class="portal-lead">
+        This placeholder separates our public prospect storefront from internal evaluation, testing, and
+        work-in-progress modules. No private code, test datasets, pricing models, or interactive prototypes are
+        hosted on this public static site.
+      </p>
+
+      <div class="portal-box">
+        <h3>Authorised Access Channels</h3>
+        <ul>
+          <li><strong>Local Authenticated Lab (Founder iMac / MacBook Pro):</strong> Launch the authenticated Helmsman server locally and sign in via server-side invite code at <code>http://127.0.0.1:8088/lab/</code>.</li>
+          <li><strong>Cloud Staging (EU Zero-Trust Gate):</strong> Hosted separately behind server-side authentication (<strong>Cloudflare Zero Trust Access</strong> or <strong>Microsoft Azure EU Entra ID</strong>) directly from the private repository — only invited email addresses can load any page or API.</li>
+        </ul>
+      </div>
+
+      <div class="portal-actions">
+        <a href="../pilot.html#request" class="btn btn-primary">Request a Guided 48-Hour Pilot Demo</a>
+        <a href="../index.html" class="btn btn-ghost">&larr; Back to Public Storefront</a>
+      </div>
+
+      <p class="portal-note">
+        <strong>EU GDPR &amp; Zero-Leak Architecture:</strong> Because public static websites should never contain
+        internal testing utilities or commercial scripts, all Helmsman interactive sandboxes live exclusively inside
+        our private repository and server-authenticated environments.
+      </p>
+    </div>
+  </main>
+</body>
+</html>
