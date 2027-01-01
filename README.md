@@ -1,11 +1,15 @@
-# Helmsman Vision Website
+# Helmsman Vision Website & Live Product Suite
 
-Official landing page for **Helmsman Vision** — *Guided by Data. Driven by AI.*
+Official landing page and interactive browser suite for **Helmsman Vision** (*K-Vision*) — *Guided by Data. Driven by AI.*
 
-Hosted for free on GitHub Pages at [https://helmsmanvision.github.io](https://helmsmanvision.github.io).
+Hosted on GitHub Pages at [https://helmsmanvision.github.io](https://helmsmanvision.github.io).
 
-## Files
-- `index.html` — Page structure and content
-- `styles.css` — Visual styling (maritime obsidian + cyan palette, responsive layout)
-- `script.js` — Mobile menu toggle and scroll reveal
-- `favicon.svg` — Helmsman ship's wheel icon
+## Live Modules
+- `/` (`index.html`) — Executive 9-section homepage with `Helmsman Dark` ↔ `K-Vision Light` toggle
+- `/app/` — Live Interactive **Helmsman App v0.2** (5-tier Need-to-Know RBAC, 7 platform modules, 1,024-row anonymized CRM dataset)
+- `/intel/` — **Active Intelligence Agents Command Center** (5-agent Cybernetic Fleet, Jazz Channel noise filter, HITL governance)
+- `/gym-vr/` — **WebXR VR & FIFA Skills Gym** + Manager Stress-Test Studio + CRM Deal Anonymizer
+- `/gym/` — **Adaptive AI Skills Gym** (Challenger Sale × EASI Profiling × Statistical Outlier Drills)
+- `/demo/` — **5-View Guided Executive Demo** (6-step presenter tour, 100% anonymized)
+- `/pilot.html` — 4–8 Week Nordic Pilot program & 48-hour pipeline audit brief
+- `/security.html` — EU Azure residency, GDPR, and EU AI Act governance overview
