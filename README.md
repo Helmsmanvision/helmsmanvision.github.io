@@ -11,5 +11,7 @@ Hosted on GitHub Pages at [https://helmsmanvision.github.io](https://helmsmanvis
 - `/gym-vr/` — **WebXR VR & FIFA Skills Gym** + Manager Stress-Test Studio + CRM Deal Anonymizer
 - `/gym/` — **Adaptive AI Skills Gym** (Challenger Sale × EASI Profiling × Statistical Outlier Drills)
 - `/demo/` — **5-View Guided Executive Demo** (6-step presenter tour, 100% anonymized)
-- `/pilot.html` — 4–8 Week Nordic Pilot program & 48-hour pipeline audit brief
+- `/pilot.html` — 4–8 Week Nordic Pilot program, 5-minute safe CSV anonymization guide & 48-hour audit request
 - `/security.html` — EU Azure residency, GDPR, and EU AI Act governance overview
+- `/privacy.html` — EU GDPR & EU AI Act Privacy Notice
+- `/terms.html` — B2B SaaS, Browser Preview & Commercial Pilot Terms of Use
