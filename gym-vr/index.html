@@ -128,6 +128,18 @@
             </div>
           </div>
 
+          <!-- Private Ear-Piece Whisper Banner (Seller Only — Buyer Avatar Cannot Hear) -->
+          <div class="earpiece-banner is-hidden" id="earpiece-whisper-banner" role="status" aria-live="assertive">
+            <div class="earpiece-banner-left">
+              <span class="earpiece-tag">🎧 PRIVATE EAR-PIECE WHISPER · BUYER CANNOT HEAR</span>
+              <strong class="earpiece-text" id="earpiece-whisper-text"></strong>
+            </div>
+            <div class="earpiece-banner-right">
+              <span class="earpiece-meta" id="earpiece-whisper-meta">Mentor</span>
+              <button type="button" id="btn-dismiss-whisper" class="btn btn-ghost btn-xs" aria-label="Dismiss private whisper">✕</button>
+            </div>
+          </div>
+
           <!-- Spatial Drag Hint -->
           <div class="hud-drag-hint" id="hud-drag-hint">Drag canvas to orbit 360° · Scroll to zoom · WebXR Ready</div>
         </div>
@@ -273,6 +285,79 @@
               </form>
             </div>
           </div>
+
+          <!-- ROW 2: MODE A (MENTOR SHADOW MONITOR & WHISPER) + MODE B (AUTONOMOUS SURPRISE AGENT) -->
+          <div class="mentor-agent-grid">
+            <!-- MODE A: HUMAN MENTOR LIVE MONITOR & PRIVATE WHISPER CONSOLE -->
+            <div class="director-col mentor-col">
+              <div class="director-col-head">
+                <div class="director-head-inline">
+                  <span class="eyebrow">04 · Mode A · Human Mentor Shadow Mode</span>
+                  <span class="sync-pill" id="mentor-sync-status">Standby · BroadcastChannel Ready</span>
+                </div>
+                <button type="button" id="btn-open-mentor-window" class="btn btn-primary btn-xs" title="Open live Mentor Companion Window on a second tab or screen (?mode=mentor)">🪟 Open Mentor Companion Window (?mode=mentor)</button>
+              </div>
+
+              <div class="mentor-section">
+                <span class="director-label">🎧 Private Ear-Piece Whisper Coach (Seller Only — Buyer Cannot Hear)</span>
+                <div class="whisper-chips" id="dir-whisper-presets">
+                  <!-- Populated by vr-app.js -->
+                </div>
+                <form class="custom-incident-row" id="dir-whisper-form" style="margin-top:6px;">
+                  <label for="dir-whisper-input" class="sr-only">Send custom private whisper to seller</label>
+                  <input type="text" id="dir-whisper-input" class="hv-input hv-input-sm" placeholder="Send private ear-piece coaching hint to seller..." maxlength="200" />
+                  <button type="submit" id="btn-dir-send-whisper" class="btn btn-gold btn-xs">🎧 Whisper</button>
+                </form>
+              </div>
+
+              <div class="mentor-section">
+                <div class="director-col-head">
+                  <span class="director-label" style="margin:0;">🏷️ Timestamped Coaching Bookmarks (Appears in Debrief)</span>
+                  <span class="director-sub-hint" id="dir-bookmark-count">0 Bookmarks</span>
+                </div>
+                <div class="bookmark-chips" id="dir-bookmark-presets">
+                  <!-- Populated by vr-app.js -->
+                </div>
+              </div>
+            </div>
+
+            <!-- MODE B: AUTONOMOUS SURPRISE / CHAOS DIRECTOR AGENT + INTERVENTION LOG -->
+            <div class="director-col agent-col">
+              <div class="director-col-head">
+                <div class="director-head-inline">
+                  <span class="eyebrow">05 · Mode B · Autonomous Surprise Agent</span>
+                  <span class="agent-state-pill" id="agent-status-pill">🤖 OFF</span>
+                </div>
+                <button type="button" id="btn-trigger-agent-check" class="btn btn-gold btn-xs" title="Ask the Autonomous Surprise Agent to inspect live telemetry and inject a targeted twist right now">🎲 Trigger Agent Check</button>
+              </div>
+
+              <div class="agent-controls-row">
+                <div class="seg-group seg-group-compact" id="dir-chaos-group" role="radiogroup" aria-label="Autonomous Surprise Agent Level">
+                  <button type="button" class="seg-btn seg-btn-xs is-active" data-val="off" role="radio" aria-checked="true">OFF</button>
+                  <button type="button" class="seg-btn seg-btn-xs" data-val="gentle" role="radio" aria-checked="false">Gentle</button>
+                  <button type="button" class="seg-btn seg-btn-xs" data-val="match_day" role="radio" aria-checked="false">Match-Day</button>
+                  <button type="button" class="seg-btn seg-btn-xs" data-val="championship" role="radio" aria-checked="false">Championship</button>
+                </div>
+
+                <div class="agent-telemetry-strip" id="agent-telemetry-strip" aria-label="Live Coaching Telemetry Inspected by Autonomous Agent">
+                  <span class="metric-chip">Emp <strong id="m-empathy">62</strong></span>
+                  <span class="metric-chip">Lst <strong id="m-listening">60</strong></span>
+                  <span class="metric-chip">Val <strong id="m-value">62</strong></span>
+                  <span class="metric-chip">Cnf <strong id="m-confidence">64</strong></span>
+                </div>
+              </div>
+
+              <div class="intervention-log-wrap">
+                <div class="director-col-head">
+                  <span class="director-label" style="margin:0;">📋 Mentor &amp; Autonomous Agent Intervention Log</span>
+                  <span class="director-sub-hint" id="dir-intervention-count">0 Interventions</span>
+                </div>
+                <div class="intervention-log" id="dir-intervention-log" aria-live="polite">
+                  <div class="intervention-empty">No live interventions yet. Enable <strong>🤖 Autonomous Surprise Agent</strong>, click <strong>Trigger Agent Check</strong>, or use the Mentor controls to inject adaptive twists.</div>
+                </div>
+              </div>
+            </div>
+          </div>
         </div>
       </div>
 
@@ -383,6 +468,14 @@
             <h3 class="side-title" id="debrief-verdict-title">Strong Executive Recovery</h3>
             <p class="debrief-summary" id="debrief-summary-text"></p>
             <div class="debrief-xp-row" id="debrief-xp-row"></div>
+            <div class="debrief-extra-section is-hidden" id="debrief-bookmarks-wrap">
+              <span class="director-label">🏷️ Mentor Coaching Bookmarks</span>
+              <div class="debrief-list" id="debrief-bookmarks-list"></div>
+            </div>
+            <div class="debrief-extra-section is-hidden" id="debrief-interventions-wrap">
+              <span class="director-label">📋 Mentor &amp; Surprise Agent Twists &amp; Recovery</span>
+              <div class="debrief-list" id="debrief-interventions-list"></div>
+            </div>
             <div class="debrief-actions">
               <button type="button" id="btn-debrief-fifa" class="btn btn-primary btn-sm">View Updated FIFA Card →</button>
               <button type="button" id="btn-debrief-replay" class="btn btn-ghost btn-sm">Replay Drill</button>
@@ -864,6 +957,119 @@
       </div>
     </div>
   </div>
+
+  <!-- ==================== DEDICATED MENTOR SHADOW COMPANION WINDOW (?mode=mentor) ==================== -->
+  <section class="mentor-companion-shell" id="mentor-companion-shell" hidden aria-label="Mentor Shadow Companion Window">
+    <div class="mc-header panel-card">
+      <div>
+        <span class="director-live-badge">MENTOR SHADOW COMPANION · SECOND-SCREEN LIVE MONITOR</span>
+        <h2 style="margin:4px 0 2px;font-size:18px;" id="mc-scenario-title">Waiting for Active Seller Session…</h2>
+        <div class="muted-small" style="margin:0;" id="mc-character-meta">Open the main VR Skills Gym tab to synchronise live transcript, telemetry, and remote controls.</div>
+      </div>
+      <div class="mc-header-right">
+        <span class="sync-pill" id="mc-conn-badge">⏳ Connecting via BroadcastChannel…</span>
+        <button type="button" id="mc-btn-ping" class="btn btn-ghost btn-xs">↻ Request Sync</button>
+      </div>
+    </div>
+
+    <div class="mc-grid">
+      <!-- Left: Live Telemetry + Read-Only Transcript Mirror -->
+      <div class="mc-col-main">
+        <div class="panel-card">
+          <div class="mc-telemetry-bar">
+            <div class="mc-stat"><span>Turn</span><strong id="mc-turn">—</strong></div>
+            <div class="mc-stat"><span>Trust</span><strong id="mc-trust">—</strong></div>
+            <div class="mc-stat"><span>Tension</span><strong id="mc-tension">—</strong></div>
+            <div class="mc-stat"><span>Stress</span><strong id="mc-stress">—</strong></div>
+            <div class="mc-stat"><span>Mood</span><strong id="mc-mood">—</strong></div>
+            <div class="mc-stat"><span>Empathy</span><strong id="mc-emp">—</strong></div>
+            <div class="mc-stat"><span>Listening</span><strong id="mc-lst">—</strong></div>
+            <div class="mc-stat"><span>Value</span><strong id="mc-val">—</strong></div>
+          </div>
+        </div>
+
+        <div class="panel-card">
+          <div class="card-header-row">
+            <div>
+              <span class="eyebrow">Live Seller Session Feed (Read-Only)</span>
+              <h3>Real-Time Boardroom Transcript</h3>
+            </div>
+            <span class="pill pill-accent" id="mc-agent-badge">Surprise Agent: OFF</span>
+          </div>
+          <div class="transcript-feed mc-transcript" id="mc-transcript-feed" aria-live="polite">
+            <div class="muted-small">Waiting for live seller session broadcast…</div>
+          </div>
+        </div>
+
+        <div class="panel-card">
+          <div class="card-header-row">
+            <div>
+              <span class="eyebrow">Synced Coaching Trail</span>
+              <h3>Interventions, Recovery Scores &amp; Bookmarks</h3>
+            </div>
+          </div>
+          <div class="intervention-log" id="mc-intervention-log"></div>
+          <div class="debrief-list" id="mc-bookmark-list" style="margin-top:8px;"></div>
+        </div>
+      </div>
+
+      <!-- Right: Remote Mentor Whisper, Puppeteer & Bookmarks -->
+      <div class="mc-col-controls">
+        <div class="panel-card">
+          <span class="eyebrow">Private Ear-Piece Coach</span>
+          <h3 style="margin-bottom:8px;">🎧 Send Private Whisper to Seller</h3>
+          <div class="whisper-chips" id="mc-whisper-presets"></div>
+          <form class="custom-incident-row" id="mc-whisper-form" style="margin-top:8px;">
+            <input type="text" id="mc-whisper-input" class="hv-input hv-input-sm" placeholder="Type private ear-piece hint (buyer cannot hear)..." maxlength="200" />
+            <button type="submit" class="btn btn-gold btn-xs">🎧 Send</button>
+          </form>
+        </div>
+
+        <div class="panel-card">
+          <span class="eyebrow">Live Remote Puppeteer</span>
+          <h3 style="margin-bottom:8px;">🎭 Shift Buyer Mood &amp; Intensity</h3>
+          <div class="mood-btn-grid" id="mc-mood-group">
+            <button type="button" class="mood-btn mood-opt-calm" data-mood="calm">Calm</button>
+            <button type="button" class="mood-btn mood-opt-sceptical" data-mood="sceptical">Sceptical</button>
+            <button type="button" class="mood-btn mood-opt-impatient" data-mood="impatient">Impatient</button>
+            <button type="button" class="mood-btn mood-opt-defensive" data-mood="defensive">Defensive</button>
+            <button type="button" class="mood-btn mood-opt-distracted" data-mood="distracted">Distracted</button>
+            <button type="button" class="mood-btn mood-opt-enthusiastic" data-mood="enthusiastic">Enthusiastic</button>
+          </div>
+          <div class="director-intensity-row" style="margin-top:10px;">
+            <span class="director-label" style="margin:0;">Reaction Intensity:</span>
+            <div class="seg-group seg-group-compact" id="mc-intensity-group">
+              <button type="button" class="seg-btn seg-btn-xs" data-val="mild">Mild</button>
+              <button type="button" class="seg-btn seg-btn-xs" data-val="sharp">Sharp</button>
+              <button type="button" class="seg-btn seg-btn-xs" data-val="walkout">Walk-Out Risk</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="panel-card">
+          <span class="eyebrow">Remote Meeting Disruptions</span>
+          <h3 style="margin-bottom:8px;">⚡ Trigger Outside Incident Live</h3>
+          <div class="incident-btn-grid" id="mc-incident-grid"></div>
+          <form class="custom-incident-form" id="mc-custom-incident-form" style="margin-top:8px;">
+            <div class="custom-incident-row">
+              <input type="text" id="mc-custom-incident-input" class="hv-input hv-input-sm" placeholder="Custom live disturbance..." maxlength="220" />
+              <button type="submit" class="btn btn-danger btn-xs">⚡ Disturb</button>
+            </div>
+          </form>
+        </div>
+
+        <div class="panel-card">
+          <span class="eyebrow">Debrief Annotations</span>
+          <h3 style="margin-bottom:8px;">🏷️ Stamp Coaching Bookmark</h3>
+          <div class="bookmark-chips" id="mc-bookmark-presets"></div>
+          <form class="custom-incident-row" id="mc-bookmark-form" style="margin-top:8px;">
+            <input type="text" id="mc-bookmark-note" class="hv-input hv-input-sm" placeholder="Optional coaching note for debrief..." maxlength="160" />
+            <button type="submit" class="btn btn-primary btn-xs">🏷️ Stamp</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
 
   <!-- Toast Notification -->
   <div class="hv-toast is-hidden" id="hv-toast" role="status" aria-live="polite"></div>

@@ -15,8 +15,11 @@
     fifa: "hv_vr_fifa_profile_v1",
     feedback: "hv_vr_feedback_log_v1",
     savedDrills: "hv_vr_saved_drills_v1",
-    customCases: "hv_vr_custom_crm_cases_v1"
+    customCases: "hv_vr_custom_crm_cases_v1",
+    mentorBus: "hv_vr_mentor_bus_v1"
   };
+
+  var MENTOR_CHANNEL_NAME = "helmsman_vr_mentor_v1";
 
   function $(id) {
     return typeof document !== "undefined" ? document.getElementById(id) : null;
@@ -59,10 +62,20 @@
     var SceneClass = global.HelmsmanVRScene;
     if (!Engine || !SceneClass) return;
 
+    var isMentorCompanion = false;
+    try {
+      var qStr = global.location ? String(global.location.search || "") : "";
+      isMentorCompanion = /[?&]mode=mentor(?:&|$)/i.test(qStr);
+    } catch (_) {}
+
     var state = {
       activeTab: "arena",
       theme: "dark",
       directorOpen: true,
+      isMentorCompanion: isMentorCompanion,
+      mentorConnected: false,
+      chaosMode: "off",
+      selectedCompanionBookmark: "strong_recovery",
       fifaProfile: loadJson(STORAGE_KEYS.fifa, Engine.createDefaultFifaProfile()),
       feedbackLogs: loadJson(STORAGE_KEYS.feedback, []),
       savedDrills: loadJson(STORAGE_KEYS.savedDrills, []),
@@ -99,10 +112,75 @@
       }
     };
 
-    // Initialise 3D Boardroom + WebXR Scene
+    // Initialise 3D Boardroom + WebXR Scene (skip RAF loop when in Mentor Companion mode)
     var canvas = $("vrBoardroomCanvas");
     var scene = new SceneClass(canvas);
-    scene.start();
+    if (!state.isMentorCompanion) {
+      scene.start();
+    }
+
+    /* ------------------------------------------------------------------------
+     * LIVE MENTOR SYNC BUS (BroadcastChannel + localStorage fallback)
+     * Synchronises Seller Session <-> Second-Screen Mentor Companion (?mode=mentor)
+     * ------------------------------------------------------------------------ */
+    var mentorChannel = null;
+    if (typeof global.BroadcastChannel === "function") {
+      try { mentorChannel = new global.BroadcastChannel(MENTOR_CHANNEL_NAME); } catch (_) {}
+    }
+
+    function sendMentorBusMessage(type, payload) {
+      var msg = {
+        type: type,
+        payload: payload || {},
+        senderRole: state.isMentorCompanion ? "mentor" : "seller",
+        ts: Date.now(),
+        nonce: Math.random().toString(36).slice(2, 8)
+      };
+      if (mentorChannel) {
+        try { mentorChannel.postMessage(msg); } catch (_) {}
+      }
+      try {
+        global.localStorage.setItem(STORAGE_KEYS.mentorBus, JSON.stringify(msg));
+      } catch (_) {}
+    }
+
+    function buildSessionSnapshot() {
+      var s = state.session;
+      if (!s) return null;
+      var sub = Engine.CHALLENGER_SUB_ARCHETYPES[s.config.subArchetype] || Engine.CHALLENGER_SUB_ARCHETYPES.sceptic;
+      var moodObj = Engine.CHARACTER_MOODS[s.currentMood] || Engine.CHARACTER_MOODS.calm;
+      return {
+        title: s.config.title,
+        stage: s.config.stage,
+        dealBand: s.config.dealBand,
+        characterName: s.config.characterName,
+        characterRole: s.config.characterRole,
+        subArchetypeName: sub.name,
+        buyerEasi: s.config.buyerEasi,
+        currentMood: s.currentMood,
+        moodLabel: moodObj.label,
+        reactionIntensity: s.config.reactionProfile ? s.config.reactionProfile.intensity : "sharp",
+        lastReactionCue: s.lastReactionCue,
+        turn: s.turn,
+        maxTurns: s.maxTurns,
+        completed: s.completed,
+        trust: s.trust,
+        tension: s.tension,
+        stressIndex: s.stressIndex,
+        chaosMode: s.chaosMode || state.chaosMode,
+        metrics: s.metrics || { empathy: 62, confidence: 64, listening: 60, valueFraming: 62 },
+        transcript: (s.transcript || []).slice(-14),
+        interventions: (s.interventions || []).slice(-12),
+        bookmarks: (s.bookmarks || []).slice(-12),
+        whispers: (s.whispers || []).slice(-6)
+      };
+    }
+
+    function broadcastSellerState() {
+      if (state.isMentorCompanion || !state.session) return;
+      var snap = buildSessionSnapshot();
+      if (snap) sendMentorBusMessage("STATE_SNAPSHOT", snap);
+    }
 
     // Toast Helper
     var toastTimer = null;
@@ -513,10 +591,108 @@
         incWrap.querySelectorAll(".incident-btn").forEach(function (btn) {
           btn.addEventListener("click", function (e) {
             var incId = e.currentTarget.getAttribute("data-inc");
-            triggerOutsideIncident(incId, "");
+            triggerOutsideIncident(incId, "", "Human Mentor");
           });
         });
       }
+
+      // 4. Mode A: Private Ear-Piece Whisper Presets (In-Page + Companion)
+      function renderWhisperPresets(containerId, onPick) {
+        var wrap = $(containerId);
+        if (!wrap) return;
+        wrap.innerHTML = Engine.MENTOR_WHISPER_PRESETS.map(function (w) {
+          return '<button type="button" class="whisper-chip" data-whisper="' + escapeHtml(w.text) + '">🎧 ' + escapeHtml(w.text) + '</button>';
+        }).join("");
+        wrap.querySelectorAll(".whisper-chip").forEach(function (btn) {
+          btn.addEventListener("click", function (e) {
+            onPick(e.currentTarget.getAttribute("data-whisper"));
+          });
+        });
+      }
+
+      renderWhisperPresets("dir-whisper-presets", function (txt) {
+        deliverPrivateWhisper(txt, "Human Mentor");
+      });
+
+      // 5. Mode A: Timestamped Coaching Bookmark Presets (In-Page)
+      var bmWrap = $("dir-bookmark-presets");
+      if (bmWrap) {
+        bmWrap.innerHTML = Engine.MENTOR_BOOKMARK_PRESETS.map(function (b) {
+          return '<button type="button" class="bookmark-chip tone-' + b.tone + '" data-bm="' + escapeHtml(b.id) + '">🏷️ ' + escapeHtml(b.label) + '</button>';
+        }).join("");
+        bmWrap.querySelectorAll(".bookmark-chip").forEach(function (btn) {
+          btn.addEventListener("click", function (e) {
+            stampCoachingBookmark(e.currentTarget.getAttribute("data-bm"), "", "Human Mentor");
+          });
+        });
+      }
+    }
+
+    function renderInterventionListHtml(interventions) {
+      if (!interventions || !interventions.length) {
+        return '<div class="intervention-empty">No live interventions yet. Enable <strong>🤖 Autonomous Surprise Agent</strong>, click <strong>Trigger Agent Check</strong>, or use the Mentor controls to inject adaptive twists.</div>';
+      }
+      return interventions.slice().reverse().map(function (item) {
+        var isAgent = item.source === "Surprise Agent";
+        var badgeCls = isAgent ? "int-badge-agent" : "int-badge-mentor";
+        var recHtml = item.recoveryScore !== null
+          ? '<span class="int-recovery-pill">Recovery ' + item.recoveryScore + '/100</span>'
+          : '<span class="int-recovery-pill int-recovery-pending">Awaiting Seller Recovery</span>';
+        return (
+          '<div class="intervention-item">' +
+            '<div class="intervention-item-head">' +
+              '<span><span class="int-badge ' + badgeCls + '">' + escapeHtml(item.source) + '</span> <strong>' + escapeHtml(item.label) + '</strong></span>' +
+              '<span>' + recHtml + ' <span style="color:var(--hv-text-muted);font-family:var(--hv-font-mono);">T' + item.turn + ' · ' + escapeHtml(item.timestamp) + '</span></span>' +
+            '</div>' +
+            '<div class="int-reason">' + escapeHtml(item.reason) + '</div>' +
+          '</div>'
+        );
+      }).join("");
+    }
+
+    function deliverPrivateWhisper(text, sender) {
+      if (!state.session || !text || !String(text).trim()) return;
+      var entry = Engine.addSessionWhisper(state.session, text, sender || "Human Mentor");
+      if (!entry) return;
+      var banner = $("earpiece-whisper-banner");
+      if (banner) {
+        banner.classList.remove("is-hidden");
+        if ($("earpiece-whisper-text")) $("earpiece-whisper-text").textContent = entry.text;
+        if ($("earpiece-whisper-meta")) $("earpiece-whisper-meta").textContent = entry.sender + " · " + entry.timestamp;
+      }
+      syncDirectorConsoleUI();
+      broadcastSellerState();
+      showToast("🎧 Private ear-piece whisper delivered (buyer cannot hear).");
+    }
+
+    function stampCoachingBookmark(tagId, note, source) {
+      if (!state.session) return;
+      var bm = Engine.addSessionBookmark(state.session, tagId, note, source || "Human Mentor");
+      if (!bm) return;
+      syncDirectorConsoleUI();
+      if (state.session.completed) renderDebriefExtras();
+      broadcastSellerState();
+      showToast("🏷️ Coaching Bookmark stamped: " + bm.tag + " (Turn " + bm.turn + ")");
+    }
+
+    function runAutonomousAgentEvaluation(lastTurnResult, forceCheck) {
+      if (!state.session || state.session.completed) return null;
+      var outcome = Engine.AutonomousDirectorAgent.evaluate(state.session, lastTurnResult, !!forceCheck);
+      if (!outcome || !outcome.triggered) {
+        if (forceCheck) showToast("🤖 Surprise Agent: " + (outcome ? outcome.reason : "Telemetry balanced."));
+        return outcome;
+      }
+
+      if (outcome.incident) {
+        scene.triggerCurveballShock(outcome.incident.banner || outcome.incident.label);
+        speakBuyerLine(outcome.incident.prompt);
+      } else if (outcome.actionType === "escalation") {
+        scene.triggerCurveballShock("SURPRISE AGENT · WALK-OUT ESCALATION");
+      }
+
+      syncArenaUI();
+      showToast("🤖 Surprise Agent: " + outcome.label);
+      return outcome;
     }
 
     function syncDirectorConsoleUI() {
@@ -585,15 +761,62 @@
         var id = incBtns[k].getAttribute("data-inc");
         incBtns[k].classList.toggle("is-fired", !!(s.activeIncident && s.activeIncident.id === id));
       }
+
+      // Mode A Sync Badge & Bookmark Counter
+      var syncEl = $("mentor-sync-status");
+      if (syncEl) {
+        syncEl.classList.toggle("is-connected", !!state.mentorConnected);
+        syncEl.textContent = state.mentorConnected ? "● Mentor Companion Connected" : "Standby · BroadcastChannel Ready";
+      }
+      if ($("dir-bookmark-count")) {
+        var bCount = (s.bookmarks || []).length;
+        $("dir-bookmark-count").textContent = bCount + (bCount === 1 ? " Bookmark" : " Bookmarks");
+      }
+
+      // Mode B Autonomous Surprise Agent Controls, Telemetry & Intervention Log
+      var cMode = s.chaosMode || state.chaosMode || "off";
+      var chaosBtns = document.querySelectorAll("#dir-chaos-group .seg-btn");
+      for (var cm = 0; cm < chaosBtns.length; cm++) {
+        var matchC = chaosBtns[cm].getAttribute("data-val") === cMode;
+        chaosBtns[cm].classList.toggle("is-active", matchC);
+        chaosBtns[cm].setAttribute("aria-checked", matchC ? "true" : "false");
+      }
+      var agentPill = $("agent-status-pill");
+      if (agentPill) {
+        var lvlObj = Engine.CHAOS_AGENT_LEVELS[cMode] || Engine.CHAOS_AGENT_LEVELS.off;
+        agentPill.textContent = "🤖 " + lvlObj.label;
+        agentPill.classList.toggle("is-live", cMode === "gentle" || cMode === "match_day");
+        agentPill.classList.toggle("is-champ", cMode === "championship");
+      }
+
+      var mObj = s.metrics || { empathy: 62, confidence: 64, listening: 60, valueFraming: 62 };
+      if ($("m-empathy")) $("m-empathy").textContent = mObj.empathy;
+      if ($("m-listening")) $("m-listening").textContent = mObj.listening;
+      if ($("m-value")) $("m-value").textContent = mObj.valueFraming;
+      if ($("m-confidence")) $("m-confidence").textContent = mObj.confidence;
+
+      var intCount = (s.interventions || []).length;
+      if ($("dir-intervention-count")) {
+        $("dir-intervention-count").textContent = intCount + (intCount === 1 ? " Intervention" : " Interventions");
+      }
+      if ($("dir-intervention-log")) {
+        $("dir-intervention-log").innerHTML = renderInterventionListHtml(s.interventions);
+      }
     }
 
-    function triggerOutsideIncident(incidentId, customText) {
+    function triggerOutsideIncident(incidentId, customText, sourceLabel) {
       if (!state.session) return;
       if (state.session.completed) {
         showToast("Drill already completed — click Restart Drill to test another mid-meeting incident.");
         return;
       }
       var inc = Engine.injectOutsideIncident(state.session, incidentId, customText);
+      Engine.addSessionIntervention(state.session, {
+        source: sourceLabel || "Human Mentor",
+        type: "incident",
+        label: "Incident: " + inc.label,
+        reason: "Live outside disruption injected (" + inc.category + ") to stress-test composure & adaptability."
+      });
       scene.updateState({
         characterMood: state.session.currentMood,
         reactionCue: state.session.lastReactionCue,
@@ -663,6 +886,12 @@
         var moodId = e.currentTarget.getAttribute("data-mood");
         var mood = Engine.setSessionMood(state.session, moodId);
         if (!mood) return;
+        Engine.addSessionIntervention(state.session, {
+          source: "Human Mentor",
+          type: "mood",
+          label: "Mood Shift → " + mood.label,
+          reason: "Mentor shifted live buyer emotional posture (" + mood.cue + ")."
+        });
         syncArenaUI();
         showToast("Live Mood → " + mood.label + " (" + mood.cue + ")");
       });
@@ -674,8 +903,14 @@
         var val = e.currentTarget.getAttribute("data-val");
         var rp = Object.assign({}, state.session.config.reactionProfile, { intensity: val });
         Engine.updateSessionCharacter(state.session, { reactionProfile: rp });
-        syncArenaUI();
         var intObj = Engine.REACTION_INTENSITIES[val];
+        Engine.addSessionIntervention(state.session, {
+          source: "Human Mentor",
+          type: "intensity",
+          label: "Reaction Intensity → " + (intObj ? intObj.label : val),
+          reason: "Mentor calibrated avatar reaction sensitivity for live coaching challenge."
+        });
+        syncArenaUI();
         showToast("Reaction Intensity → " + (intObj ? intObj.label : val));
       });
     });
@@ -690,7 +925,57 @@
         }
         var txt = inp.value.trim();
         inp.value = "";
-        triggerOutsideIncident("custom", txt);
+        triggerOutsideIncident("custom", txt, "Human Mentor");
+      });
+    }
+
+    // Wire Mode A (Mentor Shadow Controls) & Mode B (Autonomous Surprise Agent)
+    if ($("btn-dismiss-whisper")) {
+      $("btn-dismiss-whisper").addEventListener("click", function () {
+        if ($("earpiece-whisper-banner")) $("earpiece-whisper-banner").classList.add("is-hidden");
+      });
+    }
+
+    if ($("dir-whisper-form")) {
+      $("dir-whisper-form").addEventListener("submit", function (e) {
+        e.preventDefault();
+        var inp = $("dir-whisper-input");
+        if (!inp || !inp.value.trim()) return;
+        var txt = inp.value.trim();
+        inp.value = "";
+        deliverPrivateWhisper(txt, "Human Mentor");
+      });
+    }
+
+    if ($("btn-open-mentor-window")) {
+      $("btn-open-mentor-window").addEventListener("click", function () {
+        var baseUrl = global.location ? (global.location.origin + global.location.pathname) : "index.html";
+        var targetUrl = baseUrl + "?mode=mentor";
+        var win = global.open ? global.open(targetUrl, "helmsman_vr_mentor_companion", "width=1180,height=840") : null;
+        if (win) {
+          showToast("🪟 Opened Mentor Shadow Companion Window (?mode=mentor) — syncing live!");
+          setTimeout(broadcastSellerState, 500);
+        } else {
+          showToast("Pop-up blocked — open " + targetUrl + " in a second browser tab to connect.");
+        }
+      });
+    }
+
+    document.querySelectorAll("#dir-chaos-group .seg-btn").forEach(function (btn) {
+      btn.addEventListener("click", function (e) {
+        var val = e.currentTarget.getAttribute("data-val");
+        state.chaosMode = val;
+        if (state.session) state.session.chaosMode = val;
+        syncDirectorConsoleUI();
+        broadcastSellerState();
+        var lvl = Engine.CHAOS_AGENT_LEVELS[val] || Engine.CHAOS_AGENT_LEVELS.off;
+        showToast("🤖 Autonomous Surprise Agent → " + lvl.label + " (" + lvl.description + ")");
+      });
+    });
+
+    if ($("btn-trigger-agent-check")) {
+      $("btn-trigger-agent-check").addEventListener("click", function () {
+        runAutonomousAgentEvaluation(null, true);
       });
     }
 
@@ -715,9 +1000,12 @@
      * ------------------------------------------------------------------------ */
     function startScenario(config, switchToArena) {
       stopTimer();
-      state.session = Engine.createSession(config, state.fifaProfile.repEasi || "yellow");
+      var mergedCfg = Object.assign({ chaosMode: state.chaosMode }, config || {});
+      state.session = Engine.createSession(mergedCfg, state.fifaProfile.repEasi || "yellow");
+      state.session.chaosMode = state.chaosMode;
       if ($("wwad-panel")) $("wwad-panel").classList.add("is-hidden");
       if ($("debrief-card")) $("debrief-card").classList.add("is-hidden");
+      if ($("earpiece-whisper-banner")) $("earpiece-whisper-banner").classList.add("is-hidden");
 
       if (state.session.activeIncident) {
         scene.triggerCurveballShock(state.session.activeIncident.banner || state.session.activeIncident.label);
@@ -917,6 +1205,8 @@
         var elGain = $("live-gain-" + code);
         if (elGain) elGain.textContent = (gainVal >= 0 ? "+" : "") + gainVal;
       }
+
+      broadcastSellerState();
     }
 
     function handleTurnSubmission(choiceOrText) {
@@ -937,7 +1227,36 @@
       if (res.completed) {
         completeDrillAndUpdateFifa();
       } else {
+        // Mode B: Autonomous Surprise Agent inspects live telemetry after each turn
+        if (state.chaosMode && state.chaosMode !== "off") {
+          runAutonomousAgentEvaluation(res, false);
+        }
         startTurnTimer();
+      }
+    }
+
+    function renderDebriefExtras() {
+      var s = state.session;
+      if (!s) return;
+      var bmWrap = $("debrief-bookmarks-wrap");
+      var bmList = $("debrief-bookmarks-list");
+      if (bmWrap && bmList) {
+        var bms = s.bookmarks || [];
+        bmWrap.classList.toggle("is-hidden", !bms.length);
+        bmList.innerHTML = bms.map(function (b) {
+          return '<div class="debrief-row"><strong>🏷️ ' + escapeHtml(b.tag) + '</strong> <span style="color:var(--hv-text-muted);font-family:var(--hv-font-mono);">(Turn ' + b.turn + ' · ' + escapeHtml(b.timestamp) + ')</span>' + (b.note ? ' — ' + escapeHtml(b.note) : '') + '</div>';
+        }).join("");
+      }
+
+      var intWrap = $("debrief-interventions-wrap");
+      var intList = $("debrief-interventions-list");
+      if (intWrap && intList) {
+        var ints = s.interventions || [];
+        intWrap.classList.toggle("is-hidden", !ints.length);
+        intList.innerHTML = ints.map(function (it) {
+          var rec = it.recoveryScore !== null ? ("Recovery " + it.recoveryScore + "/100") : "Triggered late";
+          return '<div class="debrief-row"><strong>' + escapeHtml(it.source) + ':</strong> ' + escapeHtml(it.label) + ' · <span style="color:var(--hv-accent);font-family:var(--hv-font-mono);">' + escapeHtml(rec) + '</span></div>';
+        }).join("");
       }
     }
 
@@ -969,6 +1288,7 @@
         }).join("");
       }
 
+      renderDebriefExtras();
       syncArenaUI();
       showToast("Drill Complete! FIFA Seller Card updated → OVR " + result.ovr + " (+" + result.xpEarned + " XP)");
     }
@@ -1767,8 +2087,261 @@
     }
 
     /* ------------------------------------------------------------------------
-     * INITIAL BOOT: Render Static Director Controls + Load #stress= or Case 1
+     * MENTOR SHADOW COMPANION WINDOW (?mode=mentor) & TWO-WAY SYNC HANDLER
      * ------------------------------------------------------------------------ */
+    function renderCompanionSnapshot(snap) {
+      if (!snap) return;
+      if ($("mc-conn-badge")) {
+        $("mc-conn-badge").classList.add("is-connected");
+        $("mc-conn-badge").textContent = "● Live Connected to Seller Session";
+      }
+      if ($("mc-scenario-title")) $("mc-scenario-title").textContent = snap.title || "Active Simulation";
+      if ($("mc-character-meta")) {
+        $("mc-character-meta").textContent = (snap.characterName || "Buyer") + " · " + (snap.characterRole || "") + " (" + (snap.subArchetypeName || "") + " · EASI " + cap(snap.buyerEasi) + ") · " + (snap.stage || "");
+      }
+      if ($("mc-turn")) $("mc-turn").textContent = snap.completed ? "Done (4/4)" : (snap.turn + " / " + snap.maxTurns);
+      if ($("mc-trust")) $("mc-trust").textContent = snap.trust + "%";
+      if ($("mc-tension")) $("mc-tension").textContent = snap.tension + "%";
+      if ($("mc-stress")) $("mc-stress").textContent = snap.stressIndex + "/100";
+      if ($("mc-mood")) $("mc-mood").textContent = snap.moodLabel || cap(snap.currentMood);
+
+      var m = snap.metrics || {};
+      if ($("mc-emp")) $("mc-emp").textContent = (m.empathy || 62) + "";
+      if ($("mc-lst")) $("mc-lst").textContent = (m.listening || 60) + "";
+      if ($("mc-val")) $("mc-val").textContent = (m.valueFraming || 62) + "";
+
+      var lvl = Engine.CHAOS_AGENT_LEVELS[snap.chaosMode] || Engine.CHAOS_AGENT_LEVELS.off;
+      if ($("mc-agent-badge")) $("mc-agent-badge").textContent = "Surprise Agent: " + lvl.label;
+
+      document.querySelectorAll("#mc-mood-group .mood-btn").forEach(function (btn) {
+        btn.classList.toggle("is-active", btn.getAttribute("data-mood") === snap.currentMood);
+      });
+      document.querySelectorAll("#mc-intensity-group .seg-btn").forEach(function (btn) {
+        btn.classList.toggle("is-active", btn.getAttribute("data-val") === snap.reactionIntensity);
+      });
+
+      var feed = $("mc-transcript-feed");
+      if (feed && snap.transcript) {
+        feed.innerHTML = snap.transcript.map(function (msg) {
+          var cls = msg.role === "rep" ? "msg-rep" : (msg.role === "shock" ? "msg-shock" : "msg-buyer");
+          return (
+            '<div class="msg-bubble ' + cls + '">' +
+              '<div class="msg-meta"><span class="msg-speaker">' + escapeHtml(msg.speaker) + '</span><span>Turn ' + msg.turn + '</span></div>' +
+              '<p class="msg-text">' + escapeHtml(msg.text) + '</p>' +
+            '</div>'
+          );
+        }).join("");
+        feed.scrollTop = feed.scrollHeight;
+      }
+
+      if ($("mc-intervention-log")) {
+        $("mc-intervention-log").innerHTML = renderInterventionListHtml(snap.interventions);
+      }
+
+      var bmEl = $("mc-bookmark-list");
+      if (bmEl) {
+        var bms = snap.bookmarks || [];
+        bmEl.innerHTML = bms.length
+          ? bms.slice().reverse().map(function (b) {
+            return '<div class="debrief-row"><strong>🏷️ ' + escapeHtml(b.tag) + '</strong> <span style="color:var(--hv-text-muted);font-family:var(--hv-font-mono);">(T' + b.turn + ' · ' + escapeHtml(b.timestamp) + ')</span>' + (b.note ? ' — ' + escapeHtml(b.note) : '') + '</div>';
+          }).join("")
+          : '<div class="muted-small" style="margin:0;">No coaching bookmarks stamped yet.</div>';
+      }
+    }
+
+    function handleIncomingBusMessage(msg) {
+      if (!msg || !msg.type) return;
+      if (state.isMentorCompanion) {
+        if (msg.senderRole === "mentor") return;
+        if (msg.type === "STATE_SNAPSHOT") {
+          renderCompanionSnapshot(msg.payload);
+        }
+        return;
+      }
+
+      // Seller Tab receiving commands from Mentor Companion Window
+      if (msg.senderRole !== "mentor") return;
+      if (!state.mentorConnected) {
+        state.mentorConnected = true;
+        syncDirectorConsoleUI();
+      }
+      var p = msg.payload || {};
+      if (msg.type === "MENTOR_HELLO" || msg.type === "REQUEST_SYNC") {
+        broadcastSellerState();
+        showToast("🪟 Mentor Shadow Companion connected live.");
+      } else if (msg.type === "MENTOR_WHISPER" && p.text) {
+        deliverPrivateWhisper(p.text, "Mentor Companion");
+      } else if (msg.type === "MENTOR_MOOD" && p.moodId && state.session) {
+        var mood = Engine.setSessionMood(state.session, p.moodId);
+        if (mood) {
+          Engine.addSessionIntervention(state.session, {
+            source: "Human Mentor",
+            type: "mood",
+            label: "Mood Shift → " + mood.label,
+            reason: "Remote Mentor Companion shifted buyer mood (" + mood.cue + ")."
+          });
+          syncArenaUI();
+          showToast("🎭 Mentor shifted buyer mood → " + mood.label);
+        }
+      } else if (msg.type === "MENTOR_INTENSITY" && p.intensity && state.session) {
+        var rp = Object.assign({}, state.session.config.reactionProfile, { intensity: p.intensity });
+        Engine.updateSessionCharacter(state.session, { reactionProfile: rp });
+        var intObj = Engine.REACTION_INTENSITIES[p.intensity];
+        Engine.addSessionIntervention(state.session, {
+          source: "Human Mentor",
+          type: "intensity",
+          label: "Reaction Intensity → " + (intObj ? intObj.label : p.intensity),
+          reason: "Remote Mentor Companion updated avatar reaction intensity."
+        });
+        syncArenaUI();
+        showToast("🎚️ Mentor set Reaction Intensity → " + (intObj ? intObj.label : p.intensity));
+      } else if (msg.type === "MENTOR_INCIDENT" && p.incidentId) {
+        triggerOutsideIncident(p.incidentId, p.customText || "", "Human Mentor");
+      } else if (msg.type === "MENTOR_BOOKMARK" && p.tag) {
+        stampCoachingBookmark(p.tag, p.note || "", "Human Mentor");
+      }
+    }
+
+    if (mentorChannel) {
+      mentorChannel.onmessage = function (ev) {
+        handleIncomingBusMessage(ev.data);
+      };
+    }
+    if (typeof global.addEventListener === "function") {
+      global.addEventListener("storage", function (ev) {
+        if (ev.key !== STORAGE_KEYS.mentorBus || !ev.newValue) return;
+        try { handleIncomingBusMessage(JSON.parse(ev.newValue)); } catch (_) {}
+      });
+    }
+
+    function initMentorCompanionUI() {
+      document.body.classList.add("is-mentor-companion");
+      var shell = $("mentor-companion-shell");
+      if (shell) shell.hidden = false;
+
+      // Whisper Presets
+      var wWrap = $("mc-whisper-presets");
+      if (wWrap) {
+        wWrap.innerHTML = Engine.MENTOR_WHISPER_PRESETS.map(function (w) {
+          return '<button type="button" class="whisper-chip" data-whisper="' + escapeHtml(w.text) + '">🎧 ' + escapeHtml(w.text) + '</button>';
+        }).join("");
+        wWrap.querySelectorAll(".whisper-chip").forEach(function (btn) {
+          btn.addEventListener("click", function (e) {
+            var txt = e.currentTarget.getAttribute("data-whisper");
+            sendMentorBusMessage("MENTOR_WHISPER", { text: txt });
+            showToast("Sent private whisper → \"" + txt + "\"");
+          });
+        });
+      }
+
+      if ($("mc-whisper-form")) {
+        $("mc-whisper-form").addEventListener("submit", function (e) {
+          e.preventDefault();
+          var inp = $("mc-whisper-input");
+          if (!inp || !inp.value.trim()) return;
+          var txt = inp.value.trim();
+          inp.value = "";
+          sendMentorBusMessage("MENTOR_WHISPER", { text: txt });
+          showToast("Sent private ear-piece whisper to seller!");
+        });
+      }
+
+      // Mood & Intensity Remote Controls
+      document.querySelectorAll("#mc-mood-group .mood-btn").forEach(function (btn) {
+        btn.addEventListener("click", function (e) {
+          var mid = e.currentTarget.getAttribute("data-mood");
+          sendMentorBusMessage("MENTOR_MOOD", { moodId: mid });
+          showToast("Sent remote mood shift → " + cap(mid));
+        });
+      });
+
+      document.querySelectorAll("#mc-intensity-group .seg-btn").forEach(function (btn) {
+        btn.addEventListener("click", function (e) {
+          var val = e.currentTarget.getAttribute("data-val");
+          sendMentorBusMessage("MENTOR_INTENSITY", { intensity: val });
+          showToast("Sent remote Reaction Intensity → " + val);
+        });
+      });
+
+      // Outside Incident Remote Controls
+      var mcIncWrap = $("mc-incident-grid");
+      if (mcIncWrap) {
+        var keys = ["son_sick", "cfo_budget_cut", "black_swan_freight", "urgent_ceo_call", "p1_outage_alert", "competitor_20_email"];
+        mcIncWrap.innerHTML = keys.map(function (ik) {
+          var inc = Engine.OUTSIDE_INCIDENTS[ik];
+          return '<button type="button" class="incident-btn" data-inc="' + inc.id + '"><span class="incident-btn-title">⚡ ' + escapeHtml(inc.shortLabel) + '</span><span class="incident-btn-cat">' + escapeHtml(inc.category) + '</span></button>';
+        }).join("");
+        mcIncWrap.querySelectorAll(".incident-btn").forEach(function (btn) {
+          btn.addEventListener("click", function (e) {
+            var id = e.currentTarget.getAttribute("data-inc");
+            sendMentorBusMessage("MENTOR_INCIDENT", { incidentId: id, customText: "" });
+            showToast("Fired remote Outside Incident → " + Engine.OUTSIDE_INCIDENTS[id].label);
+          });
+        });
+      }
+
+      if ($("mc-custom-incident-form")) {
+        $("mc-custom-incident-form").addEventListener("submit", function (e) {
+          e.preventDefault();
+          var inp = $("mc-custom-incident-input");
+          if (!inp || !inp.value.trim()) return;
+          var txt = inp.value.trim();
+          inp.value = "";
+          sendMentorBusMessage("MENTOR_INCIDENT", { incidentId: "custom", customText: txt });
+          showToast("Fired custom remote disturbance!");
+        });
+      }
+
+      // Coaching Bookmarks
+      var bmWrap = $("mc-bookmark-presets");
+      if (bmWrap) {
+        bmWrap.innerHTML = Engine.MENTOR_BOOKMARK_PRESETS.map(function (b) {
+          return '<button type="button" class="bookmark-chip tone-' + b.tone + '" data-bm="' + escapeHtml(b.id) + '">🏷️ ' + escapeHtml(b.label) + '</button>';
+        }).join("");
+        bmWrap.querySelectorAll(".bookmark-chip").forEach(function (btn) {
+          btn.addEventListener("click", function (e) {
+            var tagId = e.currentTarget.getAttribute("data-bm");
+            state.selectedCompanionBookmark = tagId;
+            var noteEl = $("mc-bookmark-note");
+            var note = noteEl ? noteEl.value.trim() : "";
+            if (noteEl) noteEl.value = "";
+            sendMentorBusMessage("MENTOR_BOOKMARK", { tag: tagId, note: note });
+            showToast("Stamped remote Coaching Bookmark!");
+          });
+        });
+      }
+
+      if ($("mc-bookmark-form")) {
+        $("mc-bookmark-form").addEventListener("submit", function (e) {
+          e.preventDefault();
+          var noteEl = $("mc-bookmark-note");
+          var note = noteEl ? noteEl.value.trim() : "";
+          if (!note) return;
+          noteEl.value = "";
+          sendMentorBusMessage("MENTOR_BOOKMARK", { tag: state.selectedCompanionBookmark || "strong_recovery", note: note });
+          showToast("Stamped Coaching Bookmark with note!");
+        });
+      }
+
+      if ($("mc-btn-ping")) {
+        $("mc-btn-ping").addEventListener("click", function () {
+          sendMentorBusMessage("REQUEST_SYNC", {});
+          showToast("Requested live sync from Seller tab…");
+        });
+      }
+
+      sendMentorBusMessage("MENTOR_HELLO", {});
+      sendMentorBusMessage("REQUEST_SYNC", {});
+    }
+
+    /* ------------------------------------------------------------------------
+     * INITIAL BOOT: Mentor Companion (?mode=mentor) OR Full Seller Arena
+     * ------------------------------------------------------------------------ */
+    if (state.isMentorCompanion) {
+      initMentorCompanionUI();
+      return;
+    }
+
     renderDirectorControlsStatic();
     renderFifaTab();
     applyStressDraftToForm(state.stressDraft);

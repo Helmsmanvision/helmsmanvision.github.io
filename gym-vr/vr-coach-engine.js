@@ -1105,6 +1105,345 @@
   }
 
   /* --------------------------------------------------------------------------
+   * Mode A (Human Mentor Shadow Mode) & Mode B (Autonomous Surprise Agent)
+   * -------------------------------------------------------------------------- */
+  var MENTOR_WHISPER_PRESETS = [
+    { id: "ack_personal", text: "Acknowledge the personal call first" },
+    { id: "anchor_roi", text: "Anchor ROI — don't discount" },
+    { id: "challenger_q", text: "Ask a Challenger commercial teaching question" },
+    { id: "slow_listen", text: "Slow down & listen" }
+  ];
+
+  var MENTOR_BOOKMARK_PRESETS = [
+    { id: "strong_recovery", label: "Strong Recovery", tone: "pos" },
+    { id: "missed_signal", label: "Missed Buying Signal", tone: "warn" },
+    { id: "great_empathy", label: "Great Empathy", tone: "pos" },
+    { id: "premature_discount", label: "Premature Discount", tone: "neg" }
+  ];
+
+  var CHAOS_AGENT_LEVELS = {
+    off: { id: "off", label: "OFF", description: "Manual Director / Mentor control only." },
+    gentle: { id: "gentle", label: "Gentle", description: "Occasional supportive twists when coasting or a clear coaching gap emerges." },
+    match_day: { id: "match_day", label: "Match-Day", description: "Realistic enterprise twists dynamically targeting your weakest skill." },
+    championship: { id: "championship", label: "Championship", description: "High-stakes adaptive curveballs, mood shifts & Walk-Out Risk testing." }
+  };
+
+  function formatNowTime() {
+    try {
+      return new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit", second: "2-digit" });
+    } catch (_) {
+      return "Live";
+    }
+  }
+
+  function addSessionIntervention(session, opts) {
+    if (!session || !opts) return null;
+    var entry = {
+      id: "int-" + Date.now() + "-" + Math.floor(Math.random() * 1000),
+      timestamp: formatNowTime(),
+      turn: session.turn,
+      source: opts.source || "Human Mentor",
+      type: opts.type || "incident",
+      label: String(opts.label || "Live Intervention"),
+      reason: String(opts.reason || "Triggered live during coaching session."),
+      recoveryScore: typeof opts.recoveryScore === "number" ? opts.recoveryScore : null,
+      resolvedTurn: typeof opts.recoveryScore === "number" ? session.turn : null
+    };
+    session.interventions = session.interventions || [];
+    session.interventions.push(entry);
+    if (opts.expectRecovery !== false && entry.recoveryScore === null) {
+      session.pendingTwistId = entry.id;
+    }
+    return entry;
+  }
+
+  function addSessionWhisper(session, text, sender) {
+    if (!session || !text || !String(text).trim()) return null;
+    var entry = {
+      id: "wh-" + Date.now() + "-" + Math.floor(Math.random() * 1000),
+      timestamp: formatNowTime(),
+      turn: session.turn,
+      sender: sender || "Mentor Ear-Piece",
+      text: String(text).trim().slice(0, 220)
+    };
+    session.whispers = session.whispers || [];
+    session.whispers.push(entry);
+    return entry;
+  }
+
+  function addSessionBookmark(session, tag, note, source) {
+    if (!session || !tag) return null;
+    var preset = MENTOR_BOOKMARK_PRESETS.find(function (b) { return b.id === tag || b.label === tag; });
+    var entry = {
+      id: "bm-" + Date.now() + "-" + Math.floor(Math.random() * 1000),
+      timestamp: formatNowTime(),
+      turn: session.turn,
+      tag: preset ? preset.label : String(tag),
+      tone: preset ? preset.tone : "neu",
+      note: String(note || "").trim().slice(0, 180),
+      source: source || "Human Mentor"
+    };
+    session.bookmarks = session.bookmarks || [];
+    session.bookmarks.push(entry);
+    return entry;
+  }
+
+  function updateSessionMetricsFromTurn(session, repText, evalRes, reaction) {
+    if (!session.metrics) {
+      session.metrics = { empathy: 62, confidence: 64, listening: 60, valueFraming: 62 };
+    }
+    var m = session.metrics;
+    var lower = String(repText || "").toLowerCase();
+
+    // Empathy
+    if (/(family|son|sorry to hear|health|understand|empathy|protect your team|respect your time|pause|reschedule)/.test(lower)) {
+      m.empathy = clamp(m.empathy + 14, 15, 99);
+    } else if (session.activeIncident && session.activeIncident.id === "son_sick") {
+      m.empathy = clamp(m.empathy - 18, 15, 99);
+    } else if (evalRes.score >= 82) {
+      m.empathy = clamp(m.empathy + 4, 15, 99);
+    } else if (evalRes.score < 58) {
+      m.empathy = clamp(m.empathy - 6, 15, 99);
+    }
+
+    // Listening (diagnostic questions, mirroring buyer language, addressing shock)
+    if (/\?/.test(repText) || /(i hear|you mentioned|before we|which single|let's inspect|your risk)/.test(lower)) {
+      m.listening = clamp(m.listening + 11, 15, 99);
+    } else if (/(slides|feature|40\+|demo|pricing tiers)/.test(lower)) {
+      m.listening = clamp(m.listening - 12, 15, 99);
+    } else if (evalRes.score < 60) {
+      m.listening = clamp(m.listening - 7, 15, 99);
+    }
+
+    // Value Framing (ROI, TCO, Cost of Inaction, phased self-funding vs discounting)
+    if (reaction && (reaction.triggerId === "discount_offer" || reaction.triggerId === "weak_roi" || reaction.triggerId === "technical_bluff")) {
+      m.valueFraming = clamp(m.valueFraming - 15, 15, 99);
+    } else if (/(ebitda|roi|tco|payback|cost of inaction|self-funding|benchmark|sla|downside|mutual action)/.test(lower)) {
+      m.valueFraming = clamp(m.valueFraming + 12, 15, 99);
+    }
+
+    // Confidence (composure under stress, decisive framing, no passive stalls)
+    if (/(check back next week|maybe|i guess|ask our vp for an immediate 15%)/.test(lower)) {
+      m.confidence = clamp(m.confidence - 12, 15, 99);
+    } else if (evalRes.score >= 80) {
+      m.confidence = clamp(m.confidence + 9, 15, 99);
+    } else if (evalRes.score < 55) {
+      m.confidence = clamp(m.confidence - 9, 15, 99);
+    }
+  }
+
+  /* --------------------------------------------------------------------------
+   * AutonomousDirectorAgent ("Surprise / Chaos Director" AI Agent)
+   * Strictly Advisory Coaching Only — adapts simulation difficulty to strengthen
+   * the seller's weakest live skill without automated HR evaluation.
+   * -------------------------------------------------------------------------- */
+  var AutonomousDirectorAgent = {
+    evaluate: function (session, lastTurnResult, forceCheck) {
+      if (!session || session.completed) {
+        return { triggered: false, reason: "Session already complete." };
+      }
+      var mode = session.chaosMode || "off";
+      if (mode === "off" && !forceCheck) {
+        return { triggered: false, reason: "Autonomous Surprise Agent is OFF." };
+      }
+      var activeLevel = mode === "off" ? "match_day" : mode;
+      var m = session.metrics || { empathy: 62, confidence: 64, listening: 60, valueFraming: 62 };
+      var lastScore = lastTurnResult && lastTurnResult.evalRes ? lastTurnResult.evalRes.score : null;
+      var lastReaction = lastTurnResult ? lastTurnResult.reaction : null;
+      var fired = session.incidentHistory || [];
+
+      // 1. Positive Reinforcement when recovering strongly from a recent twist
+      if (!forceCheck && lastTurnResult && lastTurnResult.recoveredTwist && lastScore >= 82) {
+        var nextMood = session.currentMood === "defensive" ? "calm" : "enthusiastic";
+        setSessionMood(session, nextMood);
+        session.lastReactionCue = "Nods warmly — impressed by your composed recovery";
+        var praiseReason = "Seller recovered strongly (" + lastScore + "/100) from prior twist — softening buyer mood to " + CHARACTER_MOODS[nextMood].label + " to reinforce executive composure.";
+        var praiseEntry = addSessionIntervention(session, {
+          source: "Surprise Agent",
+          type: "positive_reinforcement",
+          label: "Strong Recovery Reward → " + CHARACTER_MOODS[nextMood].label,
+          reason: praiseReason,
+          recoveryScore: lastScore,
+          expectRecovery: false
+        });
+        return {
+          triggered: true,
+          actionType: "praise",
+          label: praiseEntry.label,
+          reason: praiseReason,
+          mood: nextMood,
+          entry: praiseEntry
+        };
+      }
+
+      // 2. Discounting / Weak ROI Proof / Bluff -> Escalate Reaction Intensity & Defensive Mood
+      if ((lastReaction && (lastReaction.triggerId === "discount_offer" || lastReaction.triggerId === "weak_roi" || lastReaction.triggerId === "technical_bluff")) || m.valueFraming < 54) {
+        var targetIntensity = activeLevel === "gentle" ? "sharp" : "walkout";
+        var rp = mergeReactionProfile(session.config.reactionProfile);
+        rp.intensity = targetIntensity;
+        updateSessionCharacter(session, { reactionProfile: rp });
+        setSessionMood(session, "defensive");
+        session.lastReactionCue = targetIntensity === "walkout"
+          ? "⚠ Crosses arms sharply — Walk-Out Risk escalated by weak commercial proof"
+          : "Furrows brow & demands stronger commercial value proof";
+        var discReason = "Detected discounting / weak ROI proof (Value Framing " + m.valueFraming + "/100) — escalated Reaction Intensity to " + REACTION_INTENSITIES[targetIntensity].label + " and shifted buyer to Defensive to train margin discipline.";
+        var discEntry = addSessionIntervention(session, {
+          source: "Surprise Agent",
+          type: "escalation",
+          label: "Escalate → Defensive + " + REACTION_INTENSITIES[targetIntensity].label,
+          reason: discReason
+        });
+        return {
+          triggered: true,
+          actionType: "escalation",
+          label: discEntry.label,
+          reason: discReason,
+          mood: "defensive",
+          reactionIntensity: targetIntensity,
+          entry: discEntry
+        };
+      }
+
+      // 3. Low Empathy or Listening -> Inject Son / Family Sick Call or Distracted Mood
+      if (m.empathy < 58 || m.listening < 58) {
+        if (fired.indexOf("son_sick") < 0) {
+          var empReason = "Low Empathy/Listening telemetry (Empathy " + m.empathy + ", Listening " + m.listening + ") — injecting Son / Family Sick Call to practise human composure & active listening.";
+          var incEmp = injectOutsideIncident(session, "son_sick", "");
+          var empEntry = addSessionIntervention(session, {
+            source: "Surprise Agent",
+            type: "incident",
+            label: "Twist: " + incEmp.label,
+            reason: empReason
+          });
+          return {
+            triggered: true,
+            actionType: "incident",
+            label: empEntry.label,
+            reason: empReason,
+            incident: incEmp,
+            mood: incEmp.mood,
+            entry: empEntry
+          };
+        } else {
+          setSessionMood(session, "distracted");
+          var distReason = "Empathy/Listening remains under target (" + m.empathy + "/" + m.listening + ") — shifting buyer mood to Distracted to test active re-engagement.";
+          var distEntry = addSessionIntervention(session, {
+            source: "Surprise Agent",
+            type: "mood",
+            label: "Mood Shift → Distracted",
+            reason: distReason
+          });
+          return {
+            triggered: true,
+            actionType: "mood",
+            label: distEntry.label,
+            reason: distReason,
+            mood: "distracted",
+            entry: distEntry
+          };
+        }
+      }
+
+      // 4. Seller Coasting Comfortably (Trust >= 62 && Tension <= 45) -> Commercial Shock or Impatient Shift
+      if (session.trust >= 62 && session.tension <= 45) {
+        if (fired.indexOf("cfo_budget_cut") < 0) {
+          var coastReason = "Seller coasting comfortably (Trust " + session.trust + "%, Tension " + session.tension + "%) — injecting Sudden CFO Budget Cut (-20%) to test adaptability under sudden commercial pressure.";
+          var incBudget = injectOutsideIncident(session, "cfo_budget_cut", "");
+          var coastEntry = addSessionIntervention(session, {
+            source: "Surprise Agent",
+            type: "incident",
+            label: "Twist: " + incBudget.label,
+            reason: coastReason
+          });
+          return {
+            triggered: true,
+            actionType: "incident",
+            label: coastEntry.label,
+            reason: coastReason,
+            incident: incBudget,
+            mood: incBudget.mood,
+            entry: coastEntry
+          };
+        }
+        if (fired.indexOf("competitor_20_email") < 0) {
+          var compReason = "Seller maintaining high comfort (Trust " + session.trust + "%, Tension " + session.tension + "%) — injecting Competitor 20%-Off Email to stress-test value defence.";
+          var incComp = injectOutsideIncident(session, "competitor_20_email", "");
+          var compEntry = addSessionIntervention(session, {
+            source: "Surprise Agent",
+            type: "incident",
+            label: "Twist: " + incComp.label,
+            reason: compReason
+          });
+          return {
+            triggered: true,
+            actionType: "incident",
+            label: compEntry.label,
+            reason: compReason,
+            incident: incComp,
+            mood: incComp.mood,
+            entry: compEntry
+          };
+        }
+        setSessionMood(session, "impatient");
+        var impReason = "Seller coasting comfortably (Trust " + session.trust + "%, Tension " + session.tension + "%) — shifting buyer mood to Impatient to force concise executive framing.";
+        var impEntry = addSessionIntervention(session, {
+          source: "Surprise Agent",
+          type: "mood",
+          label: "Mood Shift → Impatient",
+          reason: impReason
+        });
+        return {
+          triggered: true,
+          actionType: "mood",
+          label: impEntry.label,
+          reason: impReason,
+          mood: "impatient",
+          entry: impEntry
+        };
+      }
+
+      // 5. Championship / Explicit Manual Agent Check -> Target Weakest Metric with Fresh Unexpected Twist
+      if (forceCheck || activeLevel === "championship" || (activeLevel === "match_day" && session.turn === 2 && fired.length === 0)) {
+        var weakestKey = "valueFraming";
+        var weakestVal = m.valueFraming;
+        ["empathy", "listening", "confidence", "valueFraming"].forEach(function (k) {
+          if (m[k] < weakestVal) { weakestVal = m[k]; weakestKey = k; }
+        });
+
+        var pickId = "cfo_budget_cut";
+        if (weakestKey === "empathy" && fired.indexOf("son_sick") < 0) pickId = "son_sick";
+        else if (weakestKey === "listening" && fired.indexOf("urgent_ceo_call") < 0) pickId = "urgent_ceo_call";
+        else if (weakestKey === "confidence" && fired.indexOf("black_swan_freight") < 0) pickId = "black_swan_freight";
+        else {
+          var pool = ["cfo_budget_cut", "competitor_20_email", "urgent_ceo_call", "son_sick", "black_swan_freight", "p1_outage_alert"];
+          pickId = pool.find(function (id) { return fired.indexOf(id) < 0; }) || "urgent_ceo_call";
+        }
+
+        var metricNames = { empathy: "Empathy", listening: "Listening", confidence: "Confidence", valueFraming: "Value Framing" };
+        var incPick = injectOutsideIncident(session, pickId, "");
+        var adaptReason = "Targeting weakest live skill (" + metricNames[weakestKey] + " " + weakestVal + "/100 · " + CHAOS_AGENT_LEVELS[activeLevel].label + " Mode) — injecting " + incPick.label + ".";
+        var adaptEntry = addSessionIntervention(session, {
+          source: "Surprise Agent",
+          type: "incident",
+          label: "Twist: " + incPick.label,
+          reason: adaptReason
+        });
+        return {
+          triggered: true,
+          actionType: "incident",
+          label: adaptEntry.label,
+          reason: adaptReason,
+          incident: incPick,
+          mood: incPick.mood,
+          entry: adaptEntry
+        };
+      }
+
+      return { triggered: false, reason: "Telemetry balanced — monitoring next turn." };
+    }
+  };
+
+  /* --------------------------------------------------------------------------
    * Adaptive 4-Turn Roleplay Session Engine + Live Director Controls
    * -------------------------------------------------------------------------- */
   function buildSpeakerLabel(cfg) {
@@ -1183,6 +1522,12 @@
       activeCurveball: null,
       activeIncident: null,
       incidentHistory: [],
+      chaosMode: CHAOS_AGENT_LEVELS[raw.chaosMode] ? raw.chaosMode : "off",
+      metrics: { empathy: 62, confidence: 64, listening: 60, valueFraming: 62 },
+      interventions: [],
+      whispers: [],
+      bookmarks: [],
+      pendingTwistId: null,
       turnScores: [],
       skillGains: { DIS: 0, PRC: 0, CHL: 0, SHK: 0, EAS: 0, CLS: 0 },
       transcript: [
@@ -1792,6 +2137,23 @@
     session.tension = clamp(session.tension + combinedTensionDelta, 5, 99);
     session.turnScores.push(combinedScore);
 
+    // Update live 4-dimension coaching metrics for Mentor Monitor & Surprise Agent
+    updateSessionMetricsFromTurn(session, baseEval.line, Object.assign({}, baseEval, { score: combinedScore }), reaction);
+
+    // If a Human Mentor or Surprise Agent twist was pending, record Seller's Recovery Score
+    var recoveredTwist = null;
+    if (session.pendingTwistId && session.interventions && session.interventions.length) {
+      for (var iv = session.interventions.length - 1; iv >= 0; iv--) {
+        if (session.interventions[iv].id === session.pendingTwistId) {
+          session.interventions[iv].recoveryScore = combinedScore;
+          session.interventions[iv].resolvedTurn = session.turn;
+          recoveredTwist = session.interventions[iv];
+          break;
+        }
+      }
+      session.pendingTwistId = null;
+    }
+
     if (reaction) {
       session.currentMood = reaction.newMood;
       session.config.characterMood = reaction.newMood;
@@ -1854,6 +2216,7 @@
         score: combinedScore
       }),
       reaction: reaction,
+      recoveredTwist: recoveredTwist,
       buyerReply: buyerReply,
       completed: session.completed
     };
@@ -2106,6 +2469,10 @@
     REACTION_INTENSITIES: REACTION_INTENSITIES,
     REACTION_TRIGGERS: REACTION_TRIGGERS,
     OUTSIDE_INCIDENTS: OUTSIDE_INCIDENTS,
+    MENTOR_WHISPER_PRESETS: MENTOR_WHISPER_PRESETS,
+    MENTOR_BOOKMARK_PRESETS: MENTOR_BOOKMARK_PRESETS,
+    CHAOS_AGENT_LEVELS: CHAOS_AGENT_LEVELS,
+    AutonomousDirectorAgent: AutonomousDirectorAgent,
     OUTLIER_DISTRIBUTIONS: OUTLIER_DISTRIBUTIONS,
     CURVEBALL_LIBRARY: CURVEBALL_LIBRARY,
     CRM_CASES: CRM_CASES,
@@ -2114,6 +2481,9 @@
     SKILL_LABELS: SKILL_LABELS,
     createDefaultReactionProfile: createDefaultReactionProfile,
     getSubArchetypeForGroup: getSubArchetypeForGroup,
+    addSessionIntervention: addSessionIntervention,
+    addSessionWhisper: addSessionWhisper,
+    addSessionBookmark: addSessionBookmark,
     computeFriction: computeFriction,
     computeStressIndex: computeStressIndex,
     encodeStressConfig: encodeStressConfig,
