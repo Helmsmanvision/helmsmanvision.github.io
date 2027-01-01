@@ -19,7 +19,7 @@
    * ========================================================================== */
   const state = {
     theme: 'dark',
-    activeView: 'live', // 'live' | 'replay' | 'history'
+    activeView: 'live', // 'live' | 'replay' | 'history' | 'outlier3d'
     config: {
       dealId: 'acc_12269',
       repColor: 'yellow',
@@ -35,7 +35,35 @@
     ttsEnabled: false,
     recognition: null,
     isListening: false,
-    usedVoiceForDraft: false
+    usedVoiceForDraft: false,
+    lab3d: {
+      numPoints: 280,
+      numOutliers: 18,
+      outlierDist: 3.6,
+      cloudAlpha: 0.45,
+      yaw: 0.64,
+      pitch: 0.36,
+      zoom: 1.0,
+      autoOrbit: true,
+      dragging: false,
+      dragMoved: false,
+      lastX: 0,
+      lastY: 0,
+      hoveredIdx: -1,
+      selectedIdx: 0,
+      dataset: null,
+      projectedOutliers: [],
+      rafId: null,
+      lastFrameTs: 0,
+      pulsePhase: 0
+    },
+    estimator: {
+      presetKey: 'prob_anomaly',
+      sampleSize: '10k_100k',
+      taskType: 'classification',
+      isLabeled: true,
+      fewFeatures: true
+    }
   };
 
   /* ==========================================================================
@@ -98,10 +126,13 @@
     } catch (e) {
       // Ignore storage restrictions
     }
-    // Re-render SVG visualizations so theme colors stay crisp
+    // Re-render SVG & 3D canvas visualizations so theme colors stay crisp
     if (state.outlier) renderOutlierCurve();
     if (state.replaySession && state.replaySession.turnLog.length > 0) {
       renderReplayChart();
+    }
+    if (state.activeView === 'outlier3d' && state.lab3d.dataset) {
+      renderGaussian3DFrame();
     }
   }
 
@@ -906,11 +937,550 @@
   }
 
   /* ==========================================================================
+   * 3D GAUSSIAN OUTLIER LAB & SCIKIT-LEARN ESTIMATOR MAP (VIEW 4)
+   * ========================================================================== */
+  function formatSigned(num) {
+    const n = Number(num) || 0;
+    return (n >= 0 ? '+' : '') + n.toFixed(2);
+  }
+
+  function initGaussian3DDataset() {
+    const lab = state.lab3d;
+    lab.dataset = Engine.generateGaussian3DDataset({
+      numPoints: lab.numPoints,
+      numOutliers: lab.numOutliers,
+      outlierDist: lab.outlierDist
+    });
+    lab.selectedIdx = lab.dataset.defaultSelectedIdx || 0;
+    lab.hoveredIdx = -1;
+    const badge = $('badge-outlier3d-count');
+    if (badge) badge.textContent = lab.dataset.outliers.length + '×';
+    renderOutlier3DInspector();
+    if (state.activeView === 'outlier3d') {
+      renderGaussian3DFrame();
+    }
+  }
+
+  function syncGaussian3DCanvasSize() {
+    const canvas = $('gaussian3dCanvas');
+    if (!canvas) return null;
+    const rect = canvas.getBoundingClientRect();
+    const cssW = Math.max(280, Math.round(rect.width || 720));
+    const cssH = Math.max(260, Math.round(rect.height || 410));
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const targetW = Math.round(cssW * dpr);
+    const targetH = Math.round(cssH * dpr);
+    if (canvas.width !== targetW || canvas.height !== targetH) {
+      canvas.width = targetW;
+      canvas.height = targetH;
+    }
+    return { canvas: canvas, cssW: cssW, cssH: cssH, dpr: dpr };
+  }
+
+  function project3DPoint(x, y, z, yaw, pitch, cx, cy, focal, camDist) {
+    const cosY = Math.cos(yaw);
+    const sinY = Math.sin(yaw);
+    const cosP = Math.cos(pitch);
+    const sinP = Math.sin(pitch);
+
+    const x1 = x * cosY - z * sinY;
+    const z1 = x * sinY + z * cosY;
+    const y2 = y * cosP - z1 * sinP;
+    const z2 = y * sinP + z1 * cosP;
+
+    const denom = Math.max(2.2, camDist - z2);
+    const scale = focal / denom;
+    return {
+      sx: cx + x1 * scale,
+      sy: cy - y2 * scale,
+      z: z2,
+      scale: scale
+    };
+  }
+
+  function draw3DWireframeEllipsoid(ctx, radius, yaw, pitch, cx, cy, focal, camDist, strokeRgb, baseAlpha) {
+    const latDegs = [-60, -30, 0, 30, 60];
+    const lonCount = 6;
+    const segs = 40;
+
+    // Latitude rings
+    for (let i = 0; i < latDegs.length; i++) {
+      const phi = (latDegs[i] * Math.PI) / 180;
+      const cosPhi = Math.cos(phi);
+      const sinPhi = Math.sin(phi);
+      const isEquator = latDegs[i] === 0;
+      let prev = null;
+      for (let s = 0; s <= segs; s++) {
+        const theta = (s / segs) * Math.PI * 2;
+        const px = radius * cosPhi * Math.cos(theta);
+        const py = radius * sinPhi;
+        const pz = radius * cosPhi * Math.sin(theta);
+        const p = project3DPoint(px, py, pz, yaw, pitch, cx, cy, focal, camDist);
+        if (prev) {
+          const midZ = (prev.z + p.z) * 0.5;
+          const depthFactor = Math.max(0.24, Math.min(1.0, (midZ + radius) / (2 * radius)));
+          ctx.beginPath();
+          ctx.moveTo(prev.sx, prev.sy);
+          ctx.lineTo(p.sx, p.sy);
+          ctx.strokeStyle = 'rgba(' + strokeRgb + ',' + (baseAlpha * (isEquator ? 1.15 : 0.78) * depthFactor).toFixed(3) + ')';
+          ctx.lineWidth = isEquator ? 1.35 : 0.9;
+          ctx.stroke();
+        }
+        prev = p;
+      }
+    }
+
+    // Longitude meridians
+    for (let m = 0; m < lonCount; m++) {
+      const theta = (m / lonCount) * Math.PI;
+      const cosT = Math.cos(theta);
+      const sinT = Math.sin(theta);
+      let prev = null;
+      for (let s = 0; s <= segs; s++) {
+        const phi = (s / segs) * Math.PI * 2;
+        const px = radius * Math.cos(phi) * cosT;
+        const py = radius * Math.sin(phi);
+        const pz = radius * Math.cos(phi) * sinT;
+        const p = project3DPoint(px, py, pz, yaw, pitch, cx, cy, focal, camDist);
+        if (prev) {
+          const midZ = (prev.z + p.z) * 0.5;
+          const depthFactor = Math.max(0.22, Math.min(1.0, (midZ + radius) / (2 * radius)));
+          ctx.beginPath();
+          ctx.moveTo(prev.sx, prev.sy);
+          ctx.lineTo(p.sx, p.sy);
+          ctx.strokeStyle = 'rgba(' + strokeRgb + ',' + (baseAlpha * 0.72 * depthFactor).toFixed(3) + ')';
+          ctx.lineWidth = 0.85;
+          ctx.stroke();
+        }
+        prev = p;
+      }
+    }
+  }
+
+  function draw3DAxes(ctx, yaw, pitch, cx, cy, focal, camDist, isLight) {
+    const axisLen = 4.9;
+    const defs = [
+      { key: 'x', label: 'Deal Velocity', neg: [-axisLen, 0, 0], pos: [axisLen, 0, 0], color: isLight ? 'rgba(30,80,150,0.65)' : 'rgba(64,200,224,0.62)' },
+      { key: 'y', label: 'Stage-Prob Alignment', neg: [0, -axisLen, 0], pos: [0, axisLen, 0], color: isLight ? 'rgba(5,150,105,0.65)' : 'rgba(52,211,153,0.62)' },
+      { key: 'z', label: 'Value Exposure', neg: [0, 0, -axisLen], pos: [0, 0, axisLen], color: isLight ? 'rgba(180,83,9,0.68)' : 'rgba(251,191,36,0.68)' }
+    ];
+
+    const textColor = isLight ? '#0f172a' : '#e2e8f0';
+    const pillBg = isLight ? 'rgba(255,255,255,0.86)' : 'rgba(0,16,32,0.78)';
+    const pillBorder = isLight ? 'rgba(15,23,42,0.16)' : 'rgba(148,163,184,0.28)';
+
+    for (let i = 0; i < defs.length; i++) {
+      const a = defs[i];
+      const pNeg = project3DPoint(a.neg[0], a.neg[1], a.neg[2], yaw, pitch, cx, cy, focal, camDist);
+      const pPos = project3DPoint(a.pos[0], a.pos[1], a.pos[2], yaw, pitch, cx, cy, focal, camDist);
+
+      // Axis line
+      ctx.beginPath();
+      ctx.moveTo(pNeg.sx, pNeg.sy);
+      ctx.lineTo(pPos.sx, pPos.sy);
+      ctx.strokeStyle = a.color;
+      ctx.lineWidth = 1.25;
+      ctx.stroke();
+
+      // Arrowhead at positive tip
+      const angle = Math.atan2(pPos.sy - pNeg.sy, pPos.sx - pNeg.sx);
+      const headLen = 7;
+      ctx.beginPath();
+      ctx.moveTo(pPos.sx, pPos.sy);
+      ctx.lineTo(pPos.sx - headLen * Math.cos(angle - 0.42), pPos.sy - headLen * Math.sin(angle - 0.42));
+      ctx.lineTo(pPos.sx - headLen * Math.cos(angle + 0.42), pPos.sy - headLen * Math.sin(angle + 0.42));
+      ctx.closePath();
+      ctx.fillStyle = a.color;
+      ctx.fill();
+
+      // Axis floating label pill
+      const lx = pPos.sx + Math.cos(angle) * 14;
+      const ly = pPos.sy + Math.sin(angle) * 14;
+      ctx.font = '700 10.5px Inter, -apple-system, sans-serif';
+      const tw = ctx.measureText(a.label).width;
+      const bw = tw + 12;
+      const bh = 18;
+      const clampedX = Math.max(bw * 0.5 + 8, Math.min(cx * 2 - bw * 0.5 - 8, lx));
+      const clampedY = Math.max(36, Math.min(cy * 2 - 34, ly));
+
+      ctx.fillStyle = pillBg;
+      ctx.strokeStyle = pillBorder;
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      if (ctx.roundRect) {
+        ctx.roundRect(clampedX - bw * 0.5, clampedY - bh * 0.5, bw, bh, 5);
+      } else {
+        ctx.rect(clampedX - bw * 0.5, clampedY - bh * 0.5, bw, bh);
+      }
+      ctx.fill();
+      ctx.stroke();
+
+      ctx.fillStyle = textColor;
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText(a.label, clampedX, clampedY + 0.5);
+    }
+  }
+
+  function renderGaussian3DFrame() {
+    const lab = state.lab3d;
+    if (!lab.dataset) return;
+    const dims = syncGaussian3DCanvasSize();
+    if (!dims) return;
+
+    const canvas = dims.canvas;
+    const ctx = canvas.getContext('2d');
+    if (!ctx) return;
+
+    const W = dims.cssW;
+    const H = dims.cssH;
+    const dpr = dims.dpr;
+    const isLight = state.theme === 'light';
+
+    ctx.save();
+    ctx.scale(dpr, dpr);
+    ctx.clearRect(0, 0, W, H);
+
+    const cx = W * 0.5;
+    const cy = H * 0.52;
+    const focal = Math.min(W, H) * 0.94 * lab.zoom;
+    const camDist = 12.8;
+
+    // 1. Soft translucent volumetric Gaussian core glow
+    const originP = project3DPoint(0, 0, 0, lab.yaw, lab.pitch, cx, cy, focal, camDist);
+    const shellRadiusPx = Math.max(32, 2.05 * originP.scale);
+    const coreGrad = ctx.createRadialGradient(originP.sx, originP.sy, 4, originP.sx, originP.sy, shellRadiusPx * 1.15);
+    if (isLight) {
+      coreGrad.addColorStop(0, 'rgba(30, 80, 150,' + (lab.cloudAlpha * 0.34).toFixed(3) + ')');
+      coreGrad.addColorStop(0.55, 'rgba(0, 137, 155,' + (lab.cloudAlpha * 0.16).toFixed(3) + ')');
+      coreGrad.addColorStop(1, 'rgba(0, 137, 155, 0)');
+    } else {
+      coreGrad.addColorStop(0, 'rgba(0, 184, 200,' + (lab.cloudAlpha * 0.38).toFixed(3) + ')');
+      coreGrad.addColorStop(0.58, 'rgba(56, 189, 248,' + (lab.cloudAlpha * 0.16).toFixed(3) + ')');
+      coreGrad.addColorStop(1, 'rgba(0, 184, 200, 0)');
+    }
+    ctx.fillStyle = coreGrad;
+    ctx.beginPath();
+    ctx.arc(originP.sx, originP.sy, shellRadiusPx * 1.15, 0, Math.PI * 2);
+    ctx.fill();
+
+    // 2. 3D Axes (Deal Velocity, Stage-Prob Alignment, Value Exposure)
+    draw3DAxes(ctx, lab.yaw, lab.pitch, cx, cy, focal, camDist, isLight);
+
+    // 3. Semitransparent wireframe 2σ ellipsoid
+    const shellRgb = isLight ? '30, 80, 150' : '64, 200, 224';
+    const shellAlpha = Math.max(0.16, Math.min(0.68, lab.cloudAlpha * 0.85));
+    draw3DWireframeEllipsoid(ctx, 2.0, lab.yaw, lab.pitch, cx, cy, focal, camDist, shellRgb, shellAlpha);
+
+    // 4. Project & depth-sort Gaussian cloud points + Red X Outliers together
+    const items = [];
+    const gPts = lab.dataset.gaussianPoints;
+    for (let i = 0; i < gPts.length; i++) {
+      const gp = gPts[i];
+      const pr = project3DPoint(gp.x, gp.y, gp.z, lab.yaw, lab.pitch, cx, cy, focal, camDist);
+      items.push({ kind: 'gauss', p: pr, rNorm: gp.r });
+    }
+
+    const projectedOutliers = [];
+    const outs = lab.dataset.outliers;
+    for (let j = 0; j < outs.length; j++) {
+      const op = outs[j];
+      const pr = project3DPoint(op.x, op.y, op.z, lab.yaw, lab.pitch, cx, cy, focal, camDist);
+      projectedOutliers.push({ idx: j, sx: pr.sx, sy: pr.sy, z: pr.z });
+      items.push({ kind: 'outlier', p: pr, idx: j, data: op });
+    }
+    lab.projectedOutliers = projectedOutliers;
+
+    // Sort back-to-front (smaller z2 = farther from viewer)
+    items.sort(function (a, b) { return a.p.z - b.p.z; });
+
+    // Draw dashed vector tether to currently hovered or selected outlier
+    const focusIdx = lab.hoveredIdx >= 0 ? lab.hoveredIdx : lab.selectedIdx;
+    if (focusIdx >= 0 && outs[focusIdx]) {
+      const fo = outs[focusIdx];
+      const fp = project3DPoint(fo.x, fo.y, fo.z, lab.yaw, lab.pitch, cx, cy, focal, camDist);
+      ctx.save();
+      ctx.setLineDash([4, 4]);
+      ctx.beginPath();
+      ctx.moveTo(originP.sx, originP.sy);
+      ctx.lineTo(fp.sx, fp.sy);
+      ctx.strokeStyle = isLight ? 'rgba(220, 38, 38, 0.55)' : 'rgba(248, 113, 113, 0.65)';
+      ctx.lineWidth = 1.4;
+      ctx.stroke();
+      ctx.restore();
+    }
+
+    // Draw all sorted 3D points & red X outliers
+    for (let k = 0; k < items.length; k++) {
+      const it = items[k];
+      const p = it.p;
+      if (it.kind === 'gauss') {
+        const depthNorm = Math.max(0.28, Math.min(1.0, (p.z + 3.2) / 6.4));
+        const radialFade = Math.max(0.32, 1 - (it.rNorm / 2.75) * 0.6);
+        const alpha = Math.min(0.92, lab.cloudAlpha * depthNorm * radialFade * 1.12);
+        const rad = Math.max(1.7, Math.min(4.8, (p.scale / 34) * (0.75 + depthNorm * 0.45)));
+
+        ctx.beginPath();
+        ctx.arc(p.sx, p.sy, rad, 0, Math.PI * 2);
+        ctx.fillStyle = isLight
+          ? 'rgba(30, 80, 150,' + alpha.toFixed(3) + ')'
+          : 'rgba(56, 189, 248,' + alpha.toFixed(3) + ')';
+        ctx.fill();
+      } else {
+        const isSelected = it.idx === lab.selectedIdx;
+        const isHovered = it.idx === lab.hoveredIdx;
+        const depthNorm = Math.max(0.55, Math.min(1.15, (p.z + 5.0) / 9.2));
+        const arm = (isSelected || isHovered ? 7.2 : 5.2) * Math.max(0.78, Math.min(1.22, depthNorm));
+
+        // Pulsing selection / hover halo
+        if (isSelected || isHovered) {
+          const pulse = 1 + Math.sin(lab.pulsePhase) * 0.16;
+          ctx.beginPath();
+          ctx.arc(p.sx, p.sy, (arm + 5.5) * pulse, 0, Math.PI * 2);
+          ctx.fillStyle = isLight ? 'rgba(220, 38, 38, 0.18)' : 'rgba(239, 68, 68, 0.25)';
+          ctx.fill();
+          ctx.lineWidth = 1.6;
+          ctx.strokeStyle = isLight ? '#dc2626' : '#f87171';
+          ctx.stroke();
+        }
+
+        // Crisp high-contrast outline behind red X
+        ctx.lineCap = 'round';
+        ctx.beginPath();
+        ctx.moveTo(p.sx - arm, p.sy - arm);
+        ctx.lineTo(p.sx + arm, p.sy + arm);
+        ctx.moveTo(p.sx + arm, p.sy - arm);
+        ctx.lineTo(p.sx - arm, p.sy + arm);
+        ctx.strokeStyle = isLight ? 'rgba(255,255,255,0.88)' : 'rgba(0,16,32,0.85)';
+        ctx.lineWidth = isSelected || isHovered ? 5.2 : 4.0;
+        ctx.stroke();
+
+        // Bold Red X Outlier stroke
+        ctx.beginPath();
+        ctx.moveTo(p.sx - arm, p.sy - arm);
+        ctx.lineTo(p.sx + arm, p.sy + arm);
+        ctx.moveTo(p.sx + arm, p.sy - arm);
+        ctx.lineTo(p.sx - arm, p.sy + arm);
+        ctx.strokeStyle = isLight ? '#dc2626' : '#ef4444';
+        ctx.lineWidth = isSelected || isHovered ? 3.0 : 2.3;
+        ctx.stroke();
+
+        // Compact sigma tag on focused outlier
+        if (isSelected || isHovered) {
+          const tagText = it.data.sigma.toFixed(1) + 'σ';
+          ctx.font = '800 10.5px ui-monospace, SFMono-Regular, Menlo, monospace';
+          const tw = ctx.measureText(tagText).width + 10;
+          const tx = Math.min(W - tw - 8, p.sx + arm + 7);
+          const ty = Math.max(24, p.sy - 10);
+          ctx.fillStyle = isLight ? '#dc2626' : '#ef4444';
+          ctx.beginPath();
+          if (ctx.roundRect) {
+            ctx.roundRect(tx, ty - 9, tw, 17, 4);
+          } else {
+            ctx.rect(tx, ty - 9, tw, 17);
+          }
+          ctx.fill();
+          ctx.fillStyle = '#ffffff';
+          ctx.textAlign = 'left';
+          ctx.textBaseline = 'middle';
+          ctx.fillText(tagText, tx + 5, ty);
+        }
+      }
+    }
+
+    ctx.restore();
+  }
+
+  function startGaussian3DLoop() {
+    const lab = state.lab3d;
+    if (lab.rafId) return;
+    lab.lastFrameTs = performance.now();
+
+    function tick(now) {
+      if (state.activeView !== 'outlier3d') {
+        lab.rafId = null;
+        return;
+      }
+      const dt = Math.min(0.05, Math.max(0.001, (now - lab.lastFrameTs) / 1000));
+      lab.lastFrameTs = now;
+      lab.pulsePhase += dt * 4.2;
+      if (lab.autoOrbit && !lab.dragging) {
+        lab.yaw += dt * 0.34;
+      }
+      renderGaussian3DFrame();
+      lab.rafId = window.requestAnimationFrame(tick);
+    }
+
+    lab.rafId = window.requestAnimationFrame(tick);
+  }
+
+  function stopGaussian3DLoop() {
+    const lab = state.lab3d;
+    if (lab.rafId) {
+      window.cancelAnimationFrame(lab.rafId);
+      lab.rafId = null;
+    }
+  }
+
+  function hitTest3DOutlier(clientX, clientY) {
+    const canvas = $('gaussian3dCanvas');
+    const lab = state.lab3d;
+    if (!canvas || !lab.projectedOutliers.length) return -1;
+    const rect = canvas.getBoundingClientRect();
+    const mx = clientX - rect.left;
+    const my = clientY - rect.top;
+
+    let bestIdx = -1;
+    let bestScore = Infinity;
+    for (let i = 0; i < lab.projectedOutliers.length; i++) {
+      const po = lab.projectedOutliers[i];
+      const dx = po.sx - mx;
+      const dy = po.sy - my;
+      const dist = Math.sqrt(dx * dx + dy * dy);
+      if (dist <= 18) {
+        // Prefer closest pointer distance with slight tie-break toward front-most depth
+        const score = dist - po.z * 0.4;
+        if (score < bestScore) {
+          bestScore = score;
+          bestIdx = po.idx;
+        }
+      }
+    }
+    return bestIdx;
+  }
+
+  function renderOutlier3DInspector() {
+    const lab = state.lab3d;
+    if (!lab.dataset || !lab.dataset.outliers.length) return;
+    const activeIdx = lab.hoveredIdx >= 0 ? lab.hoveredIdx : lab.selectedIdx;
+    const o = lab.dataset.outliers[activeIdx] || lab.dataset.outliers[0];
+
+    const hud = $('gaussian3d-hud-hint');
+    if (hud) {
+      hud.textContent =
+        o.label + ' · ' + o.sigma.toFixed(2) + 'σ (' + o.tierLabel + ') · ' +
+        '(' + formatSigned(o.x) + ', ' + formatSigned(o.y) + ', ' + formatSigned(o.z) + ') · ' +
+        o.shock.shortTag;
+    }
+
+    $('outlier3d-sel-title').textContent = o.label + ' · ' + o.shock.title;
+    const badge = $('outlier3d-sel-badge');
+    badge.textContent = o.sigma.toFixed(2) + 'σ Outlier · ' + o.tierLabel;
+    badge.className = 'tier-pill tier-' + o.tier;
+
+    $('outlier3d-sel-coords').textContent =
+      '(x: ' + formatSigned(o.x) + ', y: ' + formatSigned(o.y) + ', z: ' + formatSigned(o.z) + ')';
+
+    $('outlier3d-sel-axes').innerHTML = [
+      '<div class="axis-metric-pill' + (o.dominantAxis === 'Deal Velocity' ? ' dominant' : '') + '">',
+      '  <span class="axis-metric-label">X · Deal Velocity</span>',
+      '  <span class="axis-metric-val">' + formatSigned(o.x) + 'σ</span>',
+      '</div>',
+      '<div class="axis-metric-pill' + (o.dominantAxis === 'Stage-Prob Alignment' ? ' dominant' : '') + '">',
+      '  <span class="axis-metric-label">Y · Stage-Prob Alignment</span>',
+      '  <span class="axis-metric-val">' + formatSigned(o.y) + 'σ</span>',
+      '</div>',
+      '<div class="axis-metric-pill' + (o.dominantAxis === 'Value Exposure' ? ' dominant' : '') + '">',
+      '  <span class="axis-metric-label">Z · Value Exposure</span>',
+      '  <span class="axis-metric-val">' + formatSigned(o.z) + 'σ</span>',
+      '</div>'
+    ].join('');
+
+    const arch = Engine.getArchetype(o.archetypeId);
+    const buyer = Engine.EASI_PROFILES[o.buyerColor] || Engine.EASI_PROFILES.blue;
+    $('outlier3d-sel-shock').innerHTML =
+      '<strong>Mapped Helmsman Shock (' + escapeHtml(o.dealAccount) + ' · ' + escapeHtml(o.dealValue) + ' · ' +
+      escapeHtml(buyer.name) + ' ' + escapeHtml(arch.shortName) + ' · Kappa p' + o.percentile + '):</strong> ' +
+      escapeHtml(o.narrative);
+  }
+
+  function trainSelected3DOutlierInRoleplay() {
+    const lab = state.lab3d;
+    if (!lab.dataset || !lab.dataset.outliers.length) return;
+    const o = lab.dataset.outliers[lab.selectedIdx] || lab.dataset.outliers[0];
+
+    state.config.dealId = o.dealId;
+    state.config.archetypeId = o.archetypeId;
+    state.config.buyerColor = o.buyerColor;
+    state.config.distKey = 'kappa';
+
+    populateComposerSelects();
+    state.outlier = Engine.sampleOutlier('kappa', o.dealId, o.mappedU, o.shockId);
+    renderOutlierCurve();
+    startOrResetSimulation();
+  }
+
+  /* ==========================================================================
+   * SCIKIT-LEARN "CHOOSING THE RIGHT ESTIMATOR" CONTROLLER
+   * ========================================================================== */
+  function renderEstimatorSelector() {
+    const est = state.estimator;
+    const result = Engine.resolveSklearnEstimator({
+      sampleSize: est.sampleSize,
+      taskType: est.taskType,
+      isLabeled: est.isLabeled,
+      fewFeatures: est.fewFeatures,
+      presetKey: est.presetKey
+    });
+
+    // Sync select values
+    $('est-samples').value = est.sampleSize;
+    $('est-task').value = est.taskType;
+    $('est-labeled').value = est.isLabeled ? 'yes' : 'no';
+    $('est-few-features').value = est.fewFeatures ? 'yes' : 'no';
+
+    // Sync preset chips
+    const chips = $('estimator-presets').querySelectorAll('.preset-chip');
+    for (let i = 0; i < chips.length; i++) {
+      const isMatch = chips[i].getAttribute('data-preset') === est.presetKey;
+      chips[i].classList.toggle('active', isMatch);
+    }
+
+    $('estimator-quadrant-badge').textContent = result.quadrantLabel;
+    $('estimator-complexity-badge').textContent = result.complexityBadge;
+
+    // Render live decision path breadcrumb
+    $('estimator-path').innerHTML = result.pathSteps.map(function (step, idx) {
+      let cls = 'path-node';
+      if (idx === 0) cls += ' node-start';
+      else if (result.quadrant === 'data_gate' && idx === result.pathSteps.length - 1) cls += ' node-gate';
+      else if (idx === result.pathSteps.length - 1) cls += ' node-terminal';
+      const arrow = idx < result.pathSteps.length - 1 ? '<span class="path-arrow" aria-hidden="true">→</span>' : '';
+      return '<span class="' + cls + '">' + escapeHtml(step) + '</span>' + arrow;
+    }).join('');
+
+    // Highlight active quadrant pill
+    const quads = $('estimator-quadrant-map').querySelectorAll('.quad-pill');
+    for (let q = 0; q < quads.length; q++) {
+      quads[q].classList.toggle('active', quads[q].getAttribute('data-quad') === result.quadrant);
+    }
+
+    $('estimator-primary').textContent = result.primary;
+    $('estimator-module').textContent = result.sklearnModule;
+    $('estimator-fallback').textContent = result.fallback;
+    $('estimator-helmsman-use').textContent = result.helmsmanUse;
+  }
+
+  function applyEstimatorPreset(presetKey) {
+    const preset = Engine.ML_ESTIMATOR_PRESETS[presetKey];
+    if (!preset) return;
+    state.estimator.presetKey = presetKey;
+    state.estimator.sampleSize = preset.sampleSize;
+    state.estimator.taskType = preset.taskType;
+    state.estimator.isLabeled = preset.isLabeled;
+    state.estimator.fewFeatures = preset.fewFeatures;
+    renderEstimatorSelector();
+  }
+
+  /* ==========================================================================
    * SIMULATION ACTIONS & VIEW SWITCHING
    * ========================================================================== */
   function switchView(viewName) {
     state.activeView = viewName;
     stopReplayAuto();
+    if (viewName !== 'outlier3d') {
+      stopGaussian3DLoop();
+    }
 
     const tabs = document.querySelectorAll('.arena-tab');
     for (let i = 0; i < tabs.length; i++) {
@@ -919,7 +1489,7 @@
       tabs[i].setAttribute('aria-selected', isMatch ? 'true' : 'false');
     }
 
-    ['live', 'replay', 'history'].forEach(function (v) {
+    ['live', 'replay', 'history', 'outlier3d'].forEach(function (v) {
       const panel = $('view-' + v);
       if (panel) panel.classList.toggle('active', v === viewName);
     });
@@ -929,6 +1499,12 @@
       renderReplayView();
     } else if (viewName === 'history') {
       renderHistoryView();
+    } else if (viewName === 'outlier3d') {
+      if (!state.lab3d.dataset) initGaussian3DDataset();
+      renderOutlier3DInspector();
+      renderEstimatorSelector();
+      renderGaussian3DFrame();
+      startGaussian3DLoop();
     }
   }
 
@@ -1235,6 +1811,165 @@
       Engine.clearSavedSessions();
       renderHistoryView();
     });
+
+    // ==================== VIEW 4: 3D GAUSSIAN OUTLIERS & ML MAP EVENTS ====================
+    const canvas3d = $('gaussian3dCanvas');
+    if (canvas3d) {
+      // Mouse & Touch 360° Drag Rotation + Hover/Click Outlier Hit-Testing
+      canvas3d.addEventListener('pointerdown', function (e) {
+        state.lab3d.dragging = true;
+        state.lab3d.dragMoved = false;
+        state.lab3d.lastX = e.clientX;
+        state.lab3d.lastY = e.clientY;
+        if (canvas3d.setPointerCapture) {
+          try { canvas3d.setPointerCapture(e.pointerId); } catch (err) {}
+        }
+      });
+
+      canvas3d.addEventListener('pointermove', function (e) {
+        const lab = state.lab3d;
+        if (lab.dragging) {
+          const dx = e.clientX - lab.lastX;
+          const dy = e.clientY - lab.lastY;
+          if (Math.abs(dx) > 2 || Math.abs(dy) > 2) lab.dragMoved = true;
+          lab.yaw += dx * 0.0085;
+          lab.pitch = Math.max(-1.35, Math.min(1.35, lab.pitch + dy * 0.0085));
+          lab.lastX = e.clientX;
+          lab.lastY = e.clientY;
+          renderGaussian3DFrame();
+          return;
+        }
+        const hit = hitTest3DOutlier(e.clientX, e.clientY);
+        if (hit !== lab.hoveredIdx) {
+          lab.hoveredIdx = hit;
+          canvas3d.style.cursor = hit >= 0 ? 'pointer' : 'grab';
+          renderOutlier3DInspector();
+          renderGaussian3DFrame();
+        }
+      });
+
+      canvas3d.addEventListener('pointerup', function (e) {
+        const lab = state.lab3d;
+        const wasClick = !lab.dragMoved;
+        lab.dragging = false;
+        if (wasClick) {
+          const hit = hitTest3DOutlier(e.clientX, e.clientY);
+          if (hit >= 0) {
+            lab.selectedIdx = hit;
+            renderOutlier3DInspector();
+            renderGaussian3DFrame();
+          }
+        }
+      });
+
+      canvas3d.addEventListener('pointerleave', function () {
+        const lab = state.lab3d;
+        if (!lab.dragging && lab.hoveredIdx !== -1) {
+          lab.hoveredIdx = -1;
+          canvas3d.style.cursor = 'grab';
+          renderOutlier3DInspector();
+          renderGaussian3DFrame();
+        }
+      });
+
+      canvas3d.addEventListener('wheel', function (e) {
+        e.preventDefault();
+        const factor = e.deltaY > 0 ? 0.92 : 1.09;
+        state.lab3d.zoom = Math.max(0.55, Math.min(2.15, state.lab3d.zoom * factor));
+        renderGaussian3DFrame();
+      }, { passive: false });
+    }
+
+    // 3D Viewport Camera Controls
+    $('btn-3d-orbit').addEventListener('click', function () {
+      state.lab3d.autoOrbit = !state.lab3d.autoOrbit;
+      const btn = $('btn-3d-orbit');
+      btn.setAttribute('aria-pressed', state.lab3d.autoOrbit ? 'true' : 'false');
+      btn.classList.toggle('active-toggle', state.lab3d.autoOrbit);
+      btn.innerHTML = '<span>⟳ Auto-Orbit: ' + (state.lab3d.autoOrbit ? 'On' : 'Off') + '</span>';
+    });
+
+    $('btn-3d-zoom-in').addEventListener('click', function () {
+      state.lab3d.zoom = Math.min(2.15, state.lab3d.zoom * 1.16);
+      renderGaussian3DFrame();
+    });
+
+    $('btn-3d-zoom-out').addEventListener('click', function () {
+      state.lab3d.zoom = Math.max(0.55, state.lab3d.zoom * 0.86);
+      renderGaussian3DFrame();
+    });
+
+    $('btn-3d-reset').addEventListener('click', function () {
+      state.lab3d.yaw = 0.64;
+      state.lab3d.pitch = 0.36;
+      state.lab3d.zoom = 1.0;
+      renderGaussian3DFrame();
+    });
+
+    // 3D Live Sliders
+    $('slider-gauss-points').addEventListener('input', function (e) {
+      const val = parseInt(e.target.value, 10) || 280;
+      state.lab3d.numPoints = val;
+      $('val-gauss-points').textContent = String(val);
+      initGaussian3DDataset();
+    });
+
+    $('slider-outlier-count').addEventListener('input', function (e) {
+      const val = parseInt(e.target.value, 10) || 18;
+      state.lab3d.numOutliers = val;
+      $('val-outlier-count').textContent = String(val);
+      initGaussian3DDataset();
+    });
+
+    $('slider-outlier-dist').addEventListener('input', function (e) {
+      const val = parseFloat(e.target.value) || 3.6;
+      state.lab3d.outlierDist = val;
+      $('val-outlier-dist').textContent = val.toFixed(1) + 'σ';
+      initGaussian3DDataset();
+    });
+
+    $('slider-cloud-alpha').addEventListener('input', function (e) {
+      const val = parseFloat(e.target.value) || 0.45;
+      state.lab3d.cloudAlpha = val;
+      $('val-cloud-alpha').textContent = Math.round(val * 100) + '%';
+      renderGaussian3DFrame();
+    });
+
+    $('btn-roll-3d-outliers').addEventListener('click', function () {
+      initGaussian3DDataset();
+    });
+
+    $('btn-train-3d-outlier').addEventListener('click', function () {
+      trainSelected3DOutlierInRoleplay();
+    });
+
+    // Responsive 3D canvas resize
+    window.addEventListener('resize', function () {
+      if (state.activeView === 'outlier3d') {
+        renderGaussian3DFrame();
+      }
+    });
+
+    // Choosing the Right Estimator (scikit-learn) Presets & Controls
+    $('estimator-presets').addEventListener('click', function (e) {
+      const chip = e.target.closest('.preset-chip');
+      if (!chip) return;
+      applyEstimatorPreset(chip.getAttribute('data-preset'));
+    });
+
+    function onEstimatorControlChange() {
+      state.estimator.presetKey = null;
+      state.estimator.sampleSize = $('est-samples').value;
+      state.estimator.taskType = $('est-task').value;
+      state.estimator.isLabeled = $('est-labeled').value === 'yes';
+      state.estimator.fewFeatures = $('est-few-features').value === 'yes';
+      renderEstimatorSelector();
+    }
+
+    $('est-samples').addEventListener('change', onEstimatorControlChange);
+    $('est-task').addEventListener('change', onEstimatorControlChange);
+    $('est-labeled').addEventListener('change', onEstimatorControlChange);
+    $('est-few-features').addEventListener('change', onEstimatorControlChange);
   }
 
   /* ==========================================================================
@@ -1245,6 +1980,10 @@
     populateComposerSelects();
     initSpeechRecognition();
     bindEvents();
+
+    // Pre-seed 3D Gaussian Outlier Lab & scikit-learn Estimator Map
+    initGaussian3DDataset();
+    renderEstimatorSelector();
 
     // Start with an illustrative Stress Tail sample on Kappa so the heavy-tail curve shines immediately
     state.outlier = Engine.sampleOutlier(state.config.distKey, state.config.dealId, 0.87);

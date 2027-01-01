@@ -190,6 +190,10 @@
           <span>Saved Sessions</span>
           <span class="tab-badge tab-badge-muted" id="badge-history-count">0</span>
         </button>
+        <button type="button" class="arena-tab" data-view="outlier3d" role="tab" aria-selected="false" id="tab-outlier3d">
+          <span>3D Gaussian Outliers &amp; ML Map</span>
+          <span class="tab-badge tab-badge-muted" id="badge-outlier3d-count">18×</span>
+        </button>
       </div>
 
       <!-- ==================== VIEW 1: LIVE ROLEPLAY ==================== -->
@@ -379,6 +383,220 @@
           <button type="button" id="btn-clear-history" class="btn btn-secondary btn-xs">Clear Local History</button>
         </div>
         <div id="history-list" class="history-list"></div>
+      </div>
+
+      <!-- ==================== VIEW 4: 3D GAUSSIAN OUTLIERS & ML MAP ==================== -->
+      <div id="view-outlier3d" class="arena-view" role="tabpanel" aria-labelledby="tab-outlier3d">
+        <!-- 3D Gaussian Distribution with Significant Outliers Canvas Card -->
+        <section class="lab3d-card" aria-label="Interactive 3D Gaussian Distribution with Significant Outliers">
+          <div class="lab3d-header">
+            <div>
+              <span class="eyebrow">Outlier Geometry · 3D Normal Cloud &amp; Black Swan Vectors</span>
+              <h2>3D Gaussian Distribution with Significant Outliers</h2>
+            </div>
+            <div class="lab3d-cam-controls" role="group" aria-label="3D Viewport Controls">
+              <button type="button" id="btn-3d-orbit" class="btn btn-secondary btn-xs active-toggle" aria-pressed="true" title="Toggle smooth 360-degree auto-orbit">
+                <span>⟳ Auto-Orbit: On</span>
+              </button>
+              <button type="button" id="btn-3d-zoom-out" class="btn btn-secondary btn-xs" aria-label="Zoom out 3D view" title="Zoom out">−</button>
+              <button type="button" id="btn-3d-zoom-in" class="btn btn-secondary btn-xs" aria-label="Zoom in 3D view" title="Zoom in">+</button>
+              <button type="button" id="btn-3d-reset" class="btn btn-secondary btn-xs" title="Reset 3D camera angle and zoom">Reset</button>
+            </div>
+          </div>
+
+          <div class="gaussian3d-stage" id="gaussian3d-stage">
+            <canvas id="gaussian3dCanvas" width="760" height="430" role="img" aria-label="Interactive 3D Gaussian distribution with translucent 2-sigma ellipsoid and bold red X outliers"></canvas>
+
+            <!-- Exact Slide Legend Overlay -->
+            <div class="gaussian3d-legend" aria-label="3D Plot Legend">
+              <span class="legend-item"><span class="legend-dot-gauss" aria-hidden="true">●</span> Gaussian Points</span>
+              <span class="legend-item"><span class="legend-cross-outlier" aria-hidden="true">✕</span> Outliers</span>
+              <span class="legend-item"><span class="legend-ring-ellipsoid" aria-hidden="true">○</span> 2σ Ellipsoid</span>
+            </div>
+
+            <div class="gaussian3d-hint" aria-hidden="true">Drag 360° · Wheel Zoom · Hover/Click ✕ Outlier</div>
+            <div id="gaussian3d-hud-hint" class="gaussian3d-hud" aria-live="polite"></div>
+          </div>
+
+          <!-- Selected Outlier Telemetry & Roleplay Handoff Inspector -->
+          <div class="outlier3d-inspector" id="outlier3d-inspector">
+            <div class="inspector-top">
+              <div class="inspector-title-group">
+                <span class="field-label">Selected 3D Outlier Vector</span>
+                <div class="inspector-heading-row">
+                  <strong id="outlier3d-sel-title">Outlier #1 · Board Capex Freeze &amp; 90-Day Break Clause</strong>
+                  <span id="outlier3d-sel-badge" class="tier-pill tier-blackswan">3.8σ Outlier</span>
+                </div>
+              </div>
+              <div id="outlier3d-sel-coords" class="inspector-coords-chip">(x: +1.42, y: -1.10, z: +3.35)</div>
+            </div>
+
+            <div class="inspector-axes-strip" id="outlier3d-sel-axes"></div>
+            <p class="inspector-shock-note" id="outlier3d-sel-shock"></p>
+
+            <div class="inspector-actions">
+              <button type="button" id="btn-roll-3d-outliers" class="btn btn-secondary">
+                <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <polyline points="23 4 23 10 17 10"/>
+                  <polyline points="1 20 1 14 7 14"/>
+                  <path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/>
+                </svg>
+                <span>Roll Random 3D Outliers</span>
+              </button>
+              <button type="button" id="btn-train-3d-outlier" class="btn btn-primary">
+                <span>Train This Outlier in Roleplay →</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Live 3D Distribution Sliders -->
+          <div class="outlier3d-controls-grid" aria-label="3D Gaussian Distribution Controls">
+            <div class="slider-control">
+              <div class="slider-head">
+                <label for="slider-gauss-points">Gaussian Points</label>
+                <span id="val-gauss-points" class="mono-stat">280</span>
+              </div>
+              <input type="range" id="slider-gauss-points" class="hv-range" min="100" max="500" step="10" value="280" />
+              <div class="slider-bounds"><span>100</span><span>500</span></div>
+            </div>
+
+            <div class="slider-control">
+              <div class="slider-head">
+                <label for="slider-outlier-count">Outliers (✕)</label>
+                <span id="val-outlier-count" class="mono-stat">18</span>
+              </div>
+              <input type="range" id="slider-outlier-count" class="hv-range" min="6" max="36" step="1" value="18" />
+              <div class="slider-bounds"><span>6</span><span>36</span></div>
+            </div>
+
+            <div class="slider-control">
+              <div class="slider-head">
+                <label for="slider-outlier-dist">Outlier Distance</label>
+                <span id="val-outlier-dist" class="mono-stat">3.6σ</span>
+              </div>
+              <input type="range" id="slider-outlier-dist" class="hv-range" min="2.6" max="5.0" step="0.1" value="3.6" />
+              <div class="slider-bounds"><span>2.6σ</span><span>5.0σ</span></div>
+            </div>
+
+            <div class="slider-control">
+              <div class="slider-head">
+                <label for="slider-cloud-alpha">Cloud Transparency</label>
+                <span id="val-cloud-alpha" class="mono-stat">45%</span>
+              </div>
+              <input type="range" id="slider-cloud-alpha" class="hv-range" min="0.15" max="0.90" step="0.05" value="0.45" />
+              <div class="slider-bounds"><span>15%</span><span>90%</span></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Interactive "Choosing the Right Estimator" (scikit-learn Algorithm Selector) -->
+        <section class="estimator-card" aria-label="Choosing the Right Estimator scikit-learn Selector">
+          <div class="estimator-header">
+            <div>
+              <span class="eyebrow">scikit-learn Algorithm Cheat Sheet · Interactive Selector</span>
+              <h2>Choosing the Right Estimator</h2>
+            </div>
+            <span id="estimator-quadrant-badge" class="pill pill-accent">Classification</span>
+          </div>
+
+          <!-- 4 One-Click Helmsman ML Presets -->
+          <div class="field-label-row" style="margin-bottom:6px;">
+            <span class="field-label">Helmsman ML Presets</span>
+            <span class="field-hint">1-click pipeline mapping · advisory coaching only</span>
+          </div>
+          <div id="estimator-presets" class="estimator-presets-grid" role="group" aria-label="Helmsman ML Presets">
+            <button type="button" class="preset-chip active" data-preset="prob_anomaly">
+              <span class="preset-title">Deal Win/Loss &amp; ProbAnomaly</span>
+              <span class="preset-sub">Classification · Labeled · &lt;100K</span>
+            </button>
+            <button type="button" class="preset-chip" data-preset="pipeline_forecast">
+              <span class="preset-title">Pipeline Forecast Regression</span>
+              <span class="preset-sub">Regression · Sparse Drivers</span>
+            </button>
+            <button type="button" class="preset-chip" data-preset="easi_clustering">
+              <span class="preset-title">EASI × Rep Persona Clustering</span>
+              <span class="preset-sub">Clustering · Unlabeled · &lt;10K</span>
+            </button>
+            <button type="button" class="preset-chip" data-preset="outlier_projection">
+              <span class="preset-title">3D Outlier Projection</span>
+              <span class="preset-sub">Dim. Reduction · PCA → 3D</span>
+            </button>
+          </div>
+
+          <!-- Interactive Flowchart Parameter Controls -->
+          <div class="estimator-controls-grid">
+            <div class="est-field">
+              <label for="est-samples" class="field-label">Sample Size</label>
+              <select id="est-samples" class="hv-select">
+                <option value="lt50">&lt; 50 samples (Data Gate)</option>
+                <option value="50_10k">50 – 10K samples</option>
+                <option value="10k_100k" selected>10K – 100K samples</option>
+                <option value="gt100k">&gt; 100K samples</option>
+              </select>
+            </div>
+
+            <div class="est-field">
+              <label for="est-task" class="field-label">Task Type</label>
+              <select id="est-task" class="hv-select">
+                <option value="classification" selected>Classification (Category)</option>
+                <option value="regression">Regression (Quantity)</option>
+                <option value="clustering">Clustering (Structure)</option>
+                <option value="dimred">Dimensionality Reduction</option>
+              </select>
+            </div>
+
+            <div class="est-field">
+              <label for="est-labeled" class="field-label">Labeled Data?</label>
+              <select id="est-labeled" class="hv-select">
+                <option value="yes" selected>Yes · Labeled Outcomes</option>
+                <option value="no">No · Unlabeled Signals</option>
+              </select>
+            </div>
+
+            <div class="est-field">
+              <label for="est-few-features" class="field-label">Few Features Important?</label>
+              <select id="est-few-features" class="hv-select">
+                <option value="yes" selected>Yes · Sparse / Known K</option>
+                <option value="no">No · Dense / Many Signals</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Live scikit-learn Decision Path -->
+          <div class="estimator-path-box">
+            <div class="field-label-row" style="margin-bottom:6px;">
+              <span class="field-label">Live scikit-learn Decision Path</span>
+              <span id="estimator-complexity-badge" class="mono-stat-muted">Supervised · &lt;100K</span>
+            </div>
+            <div id="estimator-path" class="estimator-path-steps" aria-live="polite"></div>
+          </div>
+
+          <!-- 4-Quadrant Mini Visual Map -->
+          <div id="estimator-quadrant-map" class="estimator-quadrant-map" aria-label="scikit-learn Estimator Quadrants">
+            <div class="quad-pill" data-quad="classification"><strong>Classification</strong><span>Linear SVC · SGD · Ensemble</span></div>
+            <div class="quad-pill" data-quad="regression"><strong>Regression</strong><span>Lasso · ElasticNet · Ridge · SVR</span></div>
+            <div class="quad-pill" data-quad="clustering"><strong>Clustering</strong><span>KMeans · MiniBatch · MeanShift</span></div>
+            <div class="quad-pill" data-quad="dimred"><strong>Dim. Reduction</strong><span>Randomized PCA · Isomap · LLE</span></div>
+          </div>
+
+          <!-- Recommended Primary, Fallback & Helmsman Usage -->
+          <div class="estimator-result-grid">
+            <div class="est-result-box est-primary-box">
+              <div class="est-result-kicker">Recommended Primary Estimator</div>
+              <div id="estimator-primary" class="est-result-title">Linear SVC</div>
+              <div id="estimator-module" class="est-module-code">sklearn.svm.LinearSVC</div>
+            </div>
+            <div class="est-result-box">
+              <div class="est-result-kicker">Fallback / Escalation Path</div>
+              <div id="estimator-fallback" class="est-result-body">—</div>
+            </div>
+          </div>
+
+          <div class="est-helmsman-box">
+            <div class="est-result-kicker">How Helmsman Vision Uses This Estimator</div>
+            <p id="estimator-helmsman-use" class="est-helmsman-text">—</p>
+          </div>
+        </section>
       </div>
     </main>
 

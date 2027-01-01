@@ -243,7 +243,7 @@
     return { id: 'baseline', label: 'Baseline', multiplier: 1.0 };
   }
 
-  function sampleOutlier(distKey, dealId, forcedU) {
+  function sampleOutlier(distKey, dealId, forcedU, forcedShockId) {
     const dist = DISTRIBUTIONS[distKey] || DISTRIBUTIONS.kappa;
     // Slight realistic weighting so users experience heavy-tail shocks often enough during drills,
     // while strictly computing exact quantile x = Q(u) on the chosen distribution!
@@ -274,16 +274,22 @@
     const tierInfo = classifyTier(u);
     const curve = generateDensityCurve(dist.id, 120);
 
-    // Pick contextually resonant shock with variety
-    let shockPool = OUTLIER_SHOCKS.slice();
-    if (dealId === 'acc_12269' && Math.random() < 0.55) {
-      shockPool = [OUTLIER_SHOCKS[2], OUTLIER_SHOCKS[0], OUTLIER_SHOCKS[3]];
-    } else if (dealId === 'acc_2899' && Math.random() < 0.55) {
-      shockPool = [OUTLIER_SHOCKS[1], OUTLIER_SHOCKS[3], OUTLIER_SHOCKS[4]];
-    } else if (dealId === 'acc_12007' && Math.random() < 0.55) {
-      shockPool = [OUTLIER_SHOCKS[4], OUTLIER_SHOCKS[0], OUTLIER_SHOCKS[1]];
+    // Pick contextually resonant shock with variety (or honor forcedShockId from 3D Outlier Lab)
+    let shock = forcedShockId
+      ? OUTLIER_SHOCKS.find(function (s) { return s.id === forcedShockId; })
+      : null;
+
+    if (!shock) {
+      let shockPool = OUTLIER_SHOCKS.slice();
+      if (dealId === 'acc_12269' && Math.random() < 0.55) {
+        shockPool = [OUTLIER_SHOCKS[2], OUTLIER_SHOCKS[0], OUTLIER_SHOCKS[3]];
+      } else if (dealId === 'acc_2899' && Math.random() < 0.55) {
+        shockPool = [OUTLIER_SHOCKS[1], OUTLIER_SHOCKS[3], OUTLIER_SHOCKS[4]];
+      } else if (dealId === 'acc_12007' && Math.random() < 0.55) {
+        shockPool = [OUTLIER_SHOCKS[4], OUTLIER_SHOCKS[0], OUTLIER_SHOCKS[1]];
+      }
+      shock = shockPool[Math.floor(Math.random() * shockPool.length)];
     }
-    const shock = shockPool[Math.floor(Math.random() * shockPool.length)];
     const shockNarrative = tierInfo.id === 'blackswan'
       ? shock.blackSwanNote
       : (tierInfo.id === 'stress' ? shock.stressNote : shock.baselineNote);
@@ -1436,6 +1442,442 @@
   }
 
   /* ==========================================================================
+   * 10. 3D GAUSSIAN OUTLIER LAB & SCIKIT-LEARN ESTIMATOR ENGINE
+   *     (Implements Page 2 of Outliers Methodology: 3D Gaussian Cloud +
+   *      Significant Outliers & scikit-learn Choosing the Right Estimator)
+   * ========================================================================== */
+
+  const GAUSSIAN_3D_AXES = {
+    x: { key: 'x', label: 'Deal Velocity', shortLabel: 'Velocity' },
+    y: { key: 'y', label: 'Stage-Prob Alignment', shortLabel: 'Stage-Prob' },
+    z: { key: 'z', label: 'Value Exposure', shortLabel: 'Value' }
+  };
+
+  function randStandardNormal() {
+    let u = 0;
+    let v = 0;
+    while (u === 0) u = Math.random();
+    while (v === 0) v = Math.random();
+    return Math.sqrt(-2.0 * Math.log(u)) * Math.cos(2.0 * Math.PI * v);
+  }
+
+  function mapOutlierToSalesShock(x, y, z, sigmaDist, idx) {
+    const ax = Math.abs(x);
+    const ay = Math.abs(y);
+    const az = Math.abs(z);
+
+    let shock;
+    let dealId;
+    let archetypeId;
+    let buyerColor;
+    let dominantAxis;
+
+    if (az >= ax && az >= ay) {
+      dominantAxis = 'Value Exposure';
+      if (z >= 0) {
+        shock = OUTLIER_SHOCKS[0]; // Board Capex Freeze & 90-Day Break Clause
+        dealId = 'acc_12269';
+        archetypeId = 'blocker';
+        buyerColor = 'blue';
+      } else {
+        shock = OUTLIER_SHOCKS[1]; // Competitor 25% Kamikaze Migration Bid
+        dealId = 'acc_2899';
+        archetypeId = 'blocker';
+        buyerColor = 'red';
+      }
+    } else if (ay >= ax && ay >= az) {
+      dominantAxis = 'Stage-Prob Alignment';
+      if (y < 0) {
+        shock = OUTLIER_SHOCKS[4]; // Executive Re-Org & Silent Consensus Collapse
+        dealId = 'acc_12007';
+        archetypeId = 'talker';
+        buyerColor = 'yellow';
+      } else {
+        shock = OUTLIER_SHOCKS[3]; // Procurement EU Sovereignty & Security Veto
+        dealId = 'acc_2899';
+        archetypeId = 'blocker';
+        buyerColor = 'blue';
+      }
+    } else {
+      dominantAxis = 'Deal Velocity';
+      if (x < 0) {
+        shock = OUTLIER_SHOCKS[2]; // P1 Operational Incident & SLA Escalation
+        dealId = 'acc_12269';
+        archetypeId = 'mobilizer';
+        buyerColor = 'green';
+      } else {
+        shock = OUTLIER_SHOCKS[idx % OUTLIER_SHOCKS.length];
+        dealId = DEALS[idx % DEALS.length].id;
+        archetypeId = 'blocker';
+        buyerColor = 'blue';
+      }
+    }
+
+    // Map 3D radial sigma distance (2.4σ..5.4σ) onto Kappa heavy-tail quantile u
+    const mappedU = sigmaDist >= 3.25
+      ? Math.min(0.992, 0.952 + ((sigmaDist - 3.25) / 2.2) * 0.038)
+      : Math.min(0.946, 0.80 + ((sigmaDist - 2.3) / 1.0) * 0.14);
+
+    const tierInfo = classifyTier(mappedU);
+    const narrative = tierInfo.id === 'blackswan'
+      ? shock.blackSwanNote
+      : (tierInfo.id === 'stress' ? shock.stressNote : shock.baselineNote);
+
+    return {
+      shock: shock,
+      shockId: shock.id,
+      dealId: dealId,
+      deal: getDeal(dealId),
+      archetypeId: archetypeId,
+      buyerColor: buyerColor,
+      dominantAxis: dominantAxis,
+      mappedU: +mappedU.toFixed(4),
+      percentile: +(mappedU * 100).toFixed(1),
+      tier: tierInfo.id,
+      tierLabel: tierInfo.label,
+      narrative: narrative
+    };
+  }
+
+  function generateGaussian3DDataset(options) {
+    const opts = options || {};
+    const numPoints = Math.max(100, Math.min(500, Math.round(opts.numPoints || 280)));
+    const numOutliers = Math.max(6, Math.min(36, Math.round(opts.numOutliers || 18)));
+    const targetDist = Math.max(2.6, Math.min(5.0, Number(opts.outlierDist) || 3.6));
+
+    const gaussianPoints = [];
+    for (let i = 0; i < numPoints; i++) {
+      // Sample 3D isotropic Gaussian N(0, I), gently clipped inside 2.35σ so outliers stand out clearly
+      let gx = randStandardNormal();
+      let gy = randStandardNormal();
+      let gz = randStandardNormal();
+      const r = Math.sqrt(gx * gx + gy * gy + gz * gz);
+      if (r > 2.35) {
+        const shrink = (1.65 + Math.random() * 0.62) / r;
+        gx *= shrink;
+        gy *= shrink;
+        gz *= shrink;
+      }
+      const finalR = Math.sqrt(gx * gx + gy * gy + gz * gz);
+      gaussianPoints.push({
+        id: 'g_' + i,
+        x: +gx.toFixed(3),
+        y: +gy.toFixed(3),
+        z: +gz.toFixed(3),
+        r: +finalR.toFixed(3)
+      });
+    }
+
+    const outliers = [];
+    for (let j = 0; j < numOutliers; j++) {
+      // Uniformly random direction on the 3D unit sphere via normalized Gaussian vector
+      let dx = randStandardNormal();
+      let dy = randStandardNormal();
+      let dz = randStandardNormal();
+      let norm = Math.sqrt(dx * dx + dy * dy + dz * dz);
+      if (norm < 1e-6) {
+        dx = 1; dy = 0; dz = 0; norm = 1;
+      }
+      dx /= norm;
+      dy /= norm;
+      dz /= norm;
+
+      // Spread radial distance smoothly around targetDist while staying strictly outside 2σ shell
+      const jitter = (Math.random() - 0.5) * 0.95;
+      const dist = Math.max(2.45, Math.min(5.45, targetDist + jitter));
+      const ox = +(dx * dist).toFixed(2);
+      const oy = +(dy * dist).toFixed(2);
+      const oz = +(dz * dist).toFixed(2);
+      const sigmaDist = +Math.sqrt(ox * ox + oy * oy + oz * oz).toFixed(2);
+      const mapped = mapOutlierToSalesShock(ox, oy, oz, sigmaDist, j);
+
+      outliers.push({
+        id: 'out_' + (j + 1),
+        label: 'Outlier #' + (j + 1),
+        x: ox,
+        y: oy,
+        z: oz,
+        sigma: sigmaDist,
+        shock: mapped.shock,
+        shockId: mapped.shockId,
+        dealId: mapped.dealId,
+        dealAccount: mapped.deal.account,
+        dealValue: mapped.deal.value,
+        archetypeId: mapped.archetypeId,
+        buyerColor: mapped.buyerColor,
+        dominantAxis: mapped.dominantAxis,
+        mappedU: mapped.mappedU,
+        percentile: mapped.percentile,
+        tier: mapped.tier,
+        tierLabel: mapped.tierLabel,
+        narrative: mapped.narrative
+      });
+    }
+
+    // Sort outliers so Outlier #1..N stays indexed cleanly, and track max-sigma outlier index
+    let maxIdx = 0;
+    for (let k = 1; k < outliers.length; k++) {
+      if (outliers[k].sigma > outliers[maxIdx].sigma) maxIdx = k;
+    }
+
+    return {
+      axes: GAUSSIAN_3D_AXES,
+      gaussianPoints: gaussianPoints,
+      outliers: outliers,
+      defaultSelectedIdx: maxIdx,
+      stats: {
+        numPoints: numPoints,
+        numOutliers: numOutliers,
+        targetDist: targetDist,
+        maxSigma: outliers[maxIdx] ? outliers[maxIdx].sigma : targetDist
+      }
+    };
+  }
+
+  // 4 Helmsman ML Presets implementing scikit-learn "Choosing the Right Estimator"
+  const ML_ESTIMATOR_PRESETS = {
+    prob_anomaly: {
+      id: 'prob_anomaly',
+      label: 'Deal Win/Loss & ProbAnomaly',
+      shortTag: 'Classification',
+      sampleSize: '10k_100k',
+      taskType: 'classification',
+      isLabeled: true,
+      fewFeatures: true,
+      helmsmanContext: 'Scores stage-to-probability drift (e.g., CRM 80% vs Behavioral 34% on Account 12007) from anonymized deal telemetry to flag ProbAnomaly coaching drills — strictly advisory, zero HR automation.'
+    },
+    pipeline_forecast: {
+      id: 'pipeline_forecast',
+      label: 'Pipeline Forecast Regression',
+      shortTag: 'Regression',
+      sampleSize: '50_10k',
+      taskType: 'regression',
+      isLabeled: true,
+      fewFeatures: true,
+      helmsmanContext: 'Predicts continuous deal close-value exposure and quarterly slippage magnitude using sparse, interpretable drivers (velocity, multi-threading depth, stalled days) for CFO-ready forecast ranges.'
+    },
+    easi_clustering: {
+      id: 'easi_clustering',
+      label: 'EASI × Rep Persona Clustering',
+      shortTag: 'Clustering',
+      sampleSize: '50_10k',
+      taskType: 'clustering',
+      isLabeled: false,
+      fewFeatures: true,
+      helmsmanContext: 'Groups anonymized interaction patterns into behavioral coaching clusters (Red/Yellow/Green/Blue communication rhythms) to tailor Challenger roleplay prompts — never for employee ranking.'
+    },
+    outlier_projection: {
+      id: 'outlier_projection',
+      label: '3D Outlier Projection',
+      shortTag: 'Dim. Reduction',
+      sampleSize: '50_10k',
+      taskType: 'dimred',
+      isLabeled: false,
+      fewFeatures: false,
+      helmsmanContext: 'Projects high-dimensional deal signals (18+ CRM, email cadence, and risk features) down into the 3D Gaussian space (Velocity × Stage-Prob × Value Exposure) so 3σ+ Black Swan outliers jump off the canvas.'
+    }
+  };
+
+  function resolveSklearnEstimator(params) {
+    const p = params || {};
+    const sampleSize = p.sampleSize || '10k_100k'; // 'lt50' | '50_10k' | '10k_100k' | 'gt100k'
+    const taskType = p.taskType || 'classification'; // 'classification' | 'regression' | 'clustering' | 'dimred'
+    const isLabeled = p.isLabeled !== false;
+    const fewFeatures = !!p.fewFeatures;
+    const presetKey = p.presetKey || null;
+
+    const preset = presetKey && ML_ESTIMATOR_PRESETS[presetKey] ? ML_ESTIMATOR_PRESETS[presetKey] : null;
+
+    // Branch 0: < 50 samples -> Get More Data (exact scikit-learn top gate)
+    if (sampleSize === 'lt50') {
+      return {
+        quadrant: 'data_gate',
+        quadrantLabel: 'Data Sufficiency Gate',
+        pathSteps: ['START', '<50 samples', 'Get More Data'],
+        pathText: 'START → <50 samples → Get More Data',
+        primary: 'Collect More Samples (≥50)',
+        fallback: 'Domain Priors / Rule-Based Challenger Heuristics',
+        sklearnModule: 'Pre-ML Data Collection & Synthetic Bootstrapping',
+        complexityBadge: 'Insufficient N (<50)',
+        helmsmanUse: 'With fewer than 50 anonymized deals, statistical ML risks overfitting noise. Helmsman Vision combines deterministic Challenger/EASI coaching rules with Kappa heavy-tail simulation drills until ≥50 historical records accumulate.'
+      };
+    }
+
+    const isOver100k = sampleSize === 'gt100k';
+    const isUnder10k = sampleSize === '50_10k';
+
+    // Branch 1: Classification (or Predict Category -> Unlabeled redirect to Clustering)
+    if (taskType === 'classification') {
+      if (!isLabeled) {
+        if (isUnder10k) {
+          return {
+            quadrant: 'clustering',
+            quadrantLabel: 'Clustering (Unlabeled Category)',
+            pathSteps: ['START', '>50 samples', 'Predict Category', 'Unlabeled', 'Clustering', '<10K', fewFeatures ? 'Known Categories' : 'Unknown Categories', fewFeatures ? 'KMeans' : 'MeanShift / VBGMM'],
+            pathText: 'START → >50 samples → Predict Category → Unlabeled → Clustering → <10K → ' + (fewFeatures ? 'KMeans' : 'MeanShift / VBGMM'),
+            primary: fewFeatures ? 'KMeans' : 'MeanShift / VBGMM',
+            fallback: fewFeatures ? 'Spectral Clustering / GMM' : 'Gaussian Mixture Model (GMM)',
+            sklearnModule: fewFeatures ? 'sklearn.cluster.KMeans' : 'sklearn.cluster.MeanShift / BayesianGaussianMixture',
+            complexityBadge: 'Unsupervised · <10K',
+            helmsmanUse: 'Because outcome labels are absent, the scikit-learn flowchart routes category discovery into Clustering — letting Helmsman segment anonymized buyer behaviors and deal risk archetypes before supervision is available.'
+          };
+        }
+        return {
+          quadrant: 'clustering',
+          quadrantLabel: 'Clustering (Unlabeled Category)',
+          pathSteps: ['START', '>50 samples', 'Predict Category', 'Unlabeled', 'Clustering', '≥10K', 'MiniBatch KMeans'],
+          pathText: 'START → >50 samples → Predict Category → Unlabeled → Clustering → ≥10K → MiniBatch KMeans',
+          primary: 'MiniBatch KMeans',
+          fallback: 'BIRCH / Streaming GMM',
+          sklearnModule: 'sklearn.cluster.MiniBatchKMeans',
+          complexityBadge: 'Unsupervised · ≥10K',
+          helmsmanUse: 'Scales unsupervised deal & buyer archetype discovery across large anonymized enterprise datasets without waiting for closed-won/closed-lost labels.'
+        };
+      }
+
+      if (isOver100k) {
+        return {
+          quadrant: 'classification',
+          quadrantLabel: 'Classification (Large Scale)',
+          pathSteps: ['START', '>50 samples', 'Predict Category', 'Labeled', '≥100K', 'SGD Classifier', 'Kernel Approximation'],
+          pathText: 'START → >50 samples → Predict Category → Labeled → ≥100K → SGD Classifier → Kernel Approximation',
+          primary: 'SGD Classifier',
+          fallback: 'Kernel Approximation (Nystroem / RBFSampler) + Linear Model',
+          sklearnModule: 'sklearn.linear_model.SGDClassifier',
+          complexityBadge: 'Supervised · ≥100K',
+          helmsmanUse: preset ? preset.helmsmanContext : 'Handles 100K+ anonymized historical pipeline events in streaming mini-batches to flag ProbAnomaly drift and stage slippage with low latency.'
+        };
+      }
+
+      // Labeled Classification < 100K
+      return {
+        quadrant: 'classification',
+        quadrantLabel: 'Classification',
+        pathSteps: ['START', '>50 samples', 'Predict Category', 'Labeled', '<100K', 'Linear SVC', fewFeatures ? 'KNeighbors / SVC' : 'Naive Bayes (Text) / SVC', 'Ensemble Classifiers'],
+        pathText: 'START → >50 samples → Predict Category → Labeled → <100K → Linear SVC → Ensemble Classifiers',
+        primary: 'Linear SVC',
+        fallback: fewFeatures ? 'KNeighborsClassifier → SVC / Ensemble Classifiers (RandomForest, HistGradientBoosting)' : 'Naive Bayes (Text/Call Notes) → SVC → Ensemble Classifiers',
+        sklearnModule: 'sklearn.svm.LinearSVC → sklearn.ensemble.HistGradientBoostingClassifier',
+        complexityBadge: 'Supervised · <100K',
+        helmsmanUse: preset ? preset.helmsmanContext : 'Fast linear decision boundaries separate healthy enterprise deals from ProbAnomaly outliers, escalating to calibrated Ensemble Classifiers when non-linear stage-risk interactions matter.'
+      };
+    }
+
+    // Branch 2: Regression (Predict Quantity)
+    if (taskType === 'regression') {
+      if (isOver100k) {
+        return {
+          quadrant: 'regression',
+          quadrantLabel: 'Regression (Large Scale)',
+          pathSteps: ['START', '>50 samples', 'Predict Quantity', '≥100K', 'SGD Regressor'],
+          pathText: 'START → >50 samples → Predict Quantity → ≥100K → SGD Regressor',
+          primary: 'SGD Regressor',
+          fallback: 'HistGradientBoostingRegressor',
+          sklearnModule: 'sklearn.linear_model.SGDRegressor',
+          complexityBadge: 'Continuous · ≥100K',
+          helmsmanUse: preset ? preset.helmsmanContext : 'Computes scalable rolling revenue & close-date slippage forecasts across enterprise-wide anonymized CRM telemetry.'
+        };
+      }
+
+      if (fewFeatures) {
+        return {
+          quadrant: 'regression',
+          quadrantLabel: 'Sparse Regression',
+          pathSteps: ['START', '>50 samples', 'Predict Quantity', '<100K', 'Few Features Important', 'Lasso / ElasticNet'],
+          pathText: 'START → >50 samples → Predict Quantity → <100K → Few Features Important → Lasso / ElasticNet',
+          primary: 'Lasso / ElasticNet',
+          fallback: 'RidgeRegression → Ensemble Regressors (GradientBoosting)',
+          sklearnModule: 'sklearn.linear_model.ElasticNet',
+          complexityBadge: 'Sparse Continuous · <100K',
+          helmsmanUse: preset ? preset.helmsmanContext : 'Automatically zeros out noisy CRM fields and isolates the 3–5 high-signal drivers (Deal Velocity, Stage-Prob drift, Executive multi-threading) for transparent CFO forecast briefs.'
+        };
+      }
+
+      return {
+        quadrant: 'regression',
+        quadrantLabel: 'Dense Regression',
+        pathSteps: ['START', '>50 samples', 'Predict Quantity', '<100K', 'All Features Matter', 'RidgeRegression / SVR(linear)', 'SVR(rbf) / Ensemble Regressors'],
+        pathText: 'START → >50 samples → Predict Quantity → <100K → RidgeRegression / SVR(linear) → Ensemble Regressors',
+        primary: 'RidgeRegression / SVR (kernel="linear")',
+        fallback: 'SVR (kernel="rbf") → Ensemble Regressors (RandomForest / GradientBoosting)',
+        sklearnModule: 'sklearn.linear_model.Ridge → sklearn.ensemble.GradientBoostingRegressor',
+        complexityBadge: 'Dense Continuous · <100K',
+        helmsmanUse: preset ? preset.helmsmanContext : 'Combines many correlated pipeline, procurement, and support-ticket signals with L2 regularization to stabilize quarterly commit forecasts without overfitting.'
+      };
+    }
+
+    // Branch 3: Clustering
+    if (taskType === 'clustering') {
+      if (!isUnder10k) {
+        return {
+          quadrant: 'clustering',
+          quadrantLabel: 'Clustering (≥10K)',
+          pathSteps: ['START', '>50 samples', 'Discover Structure', 'Unlabeled', '≥10K', 'MiniBatch KMeans'],
+          pathText: 'START → >50 samples → Discover Structure → ≥10K → MiniBatch KMeans',
+          primary: 'MiniBatch KMeans',
+          fallback: 'BIRCH / Approximate Spectral Clustering',
+          sklearnModule: 'sklearn.cluster.MiniBatchKMeans',
+          complexityBadge: 'Unsupervised · ≥10K',
+          helmsmanUse: preset ? preset.helmsmanContext : 'Clusters large volumes of anonymized interaction telemetry into coaching cohorts and outlier pockets in constant memory.'
+        };
+      }
+
+      if (fewFeatures) {
+        return {
+          quadrant: 'clustering',
+          quadrantLabel: 'Clustering (<10K · Known K)',
+          pathSteps: ['START', '>50 samples', 'Discover Structure', 'Unlabeled', '<10K', 'Compact / Known Clusters', 'KMeans', 'Spectral Clustering / GMM'],
+          pathText: 'START → >50 samples → Discover Structure → <10K → Known Clusters → KMeans → Spectral / GMM',
+          primary: 'KMeans',
+          fallback: 'Spectral Clustering → Gaussian Mixture Model (GMM)',
+          sklearnModule: 'sklearn.cluster.KMeans → sklearn.mixture.GaussianMixture',
+          complexityBadge: 'Unsupervised · <10K',
+          helmsmanUse: preset ? preset.helmsmanContext : 'Partitions anonymized deal & buyer dynamics into clean, interpretable behavioral clusters (aligned with EASI 4-color archetypes) for targeted roleplay recommendations.'
+        };
+      }
+
+      return {
+        quadrant: 'clustering',
+        quadrantLabel: 'Clustering (<10K · Unknown K)',
+        pathSteps: ['START', '>50 samples', 'Discover Structure', 'Unlabeled', '<10K', 'Unknown Clusters', 'MeanShift / VBGMM'],
+        pathText: 'START → >50 samples → Discover Structure → <10K → Unknown Clusters → MeanShift / VBGMM',
+        primary: 'MeanShift / VBGMM',
+        fallback: 'Gaussian Mixture Model (GMM) / DBSCAN',
+        sklearnModule: 'sklearn.mixture.BayesianGaussianMixture',
+        complexityBadge: 'Density / Bayesian · <10K',
+        helmsmanUse: preset ? preset.helmsmanContext : 'Infers the natural number of hidden risk regimes automatically — isolating irregular outlier clusters outside the core 3D Gaussian deal distribution.'
+      };
+    }
+
+    // Branch 4: Dimensionality Reduction ("Just Looking" / 3D Projection)
+    if (isUnder10k) {
+      return {
+        quadrant: 'dimred',
+        quadrantLabel: 'Dimensionality Reduction',
+        pathSteps: ['START', '>50 samples', 'Just Looking (Structure)', 'Dimensionality Reduction', 'Randomized PCA', '<10K', 'Isomap / Spectral Embedding', 'LLE'],
+        pathText: 'START → >50 samples → Just Looking → Dimensionality Reduction → Randomized PCA → Isomap / Spectral Embedding → LLE',
+        primary: 'Randomized PCA',
+        fallback: 'Isomap / Spectral Embedding → Locally Linear Embedding (LLE)',
+        sklearnModule: 'sklearn.decomposition.PCA(svd_solver="randomized")',
+        complexityBadge: 'Projection · <10K',
+        helmsmanUse: preset ? preset.helmsmanContext : 'Compresses multi-metric pipeline risk vectors into orthogonal 3D axes (Deal Velocity, Stage-Prob Alignment, Value Exposure) so executives visually spot 3σ+ anomalies at a glance.'
+      };
+    }
+
+    return {
+      quadrant: 'dimred',
+      quadrantLabel: 'Dimensionality Reduction (≥10K)',
+      pathSteps: ['START', '>50 samples', 'Just Looking (Structure)', 'Dimensionality Reduction', 'Randomized PCA', '≥10K', 'Kernel Approximation'],
+      pathText: 'START → >50 samples → Just Looking → Dimensionality Reduction → Randomized PCA → ≥10K → Kernel Approximation',
+      primary: 'Randomized PCA',
+      fallback: 'Kernel Approximation (Nystroem) / TruncatedSVD',
+      sklearnModule: 'sklearn.decomposition.PCA(svd_solver="randomized") → sklearn.kernel_approximation',
+      complexityBadge: 'Projection · ≥10K',
+      helmsmanUse: preset ? preset.helmsmanContext : 'Projects 10K+ anonymized pipeline records rapidly into 3D Gaussian coordinates while preserving radial outlier geometry for real-time portfolio stress testing.'
+    };
+  }
+
+  /* ==========================================================================
    * EXPORT PUBLIC API
    * ========================================================================== */
 
@@ -1445,8 +1887,12 @@
     EASI_PROFILES: EASI_PROFILES,
     DEALS: DEALS,
     ARCHETYPES: ARCHETYPES,
+    GAUSSIAN_3D_AXES: GAUSSIAN_3D_AXES,
+    ML_ESTIMATOR_PRESETS: ML_ESTIMATOR_PRESETS,
     generateDensityCurve: generateDensityCurve,
     sampleOutlier: sampleOutlier,
+    generateGaussian3DDataset: generateGaussian3DDataset,
+    resolveSklearnEstimator: resolveSklearnEstimator,
     getEasiPairing: getEasiPairing,
     getDeal: getDeal,
     getArchetype: getArchetype,
