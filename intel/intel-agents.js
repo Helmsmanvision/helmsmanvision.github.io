@@ -78,7 +78,7 @@
       region: "UK & Ireland",
       dealBand: "£1.8M–£2.2M",
       exposureMid: 2.0,
-      stage: "Renewal Defense",
+      stage: "Renewal Defence",
       championRole: "Head of Risk Governance",
       buyerEasi: "blue",
       challenger: "mobilizer",
@@ -162,25 +162,25 @@
     cso_cro: {
       id: "cso_cro",
       label: "CSO / CRO",
-      subtitle: "Prioritizes Black Swans, £2M+ forecast risk, and board-level macro shifts.",
+      subtitle: "Prioritises Black Swans, £2M+ forecast risk, and board-level macro shifts.",
       categoryBoosts: { black_swan: 8, pain: 5, gain: 3, champion: 4, good_story: 1 }
     },
     regional_mgr: {
       id: "regional_mgr",
       label: "Regional Manager",
-      subtitle: "Prioritizes late-stage deal stalls, competitor lowballs, and coaching triggers.",
+      subtitle: "Prioritises late-stage deal stalls, competitor lowballs, and coaching triggers.",
       categoryBoosts: { pain: 6, champion: 6, black_swan: 5, gain: 3, good_story: 2 }
     },
     sales_rep: {
       id: "sales_rep",
       label: "Sales Rep",
-      subtitle: "Prioritizes immediate buyer triggers, champion promotions, and warm outreach hooks.",
+      subtitle: "Prioritises immediate buyer triggers, champion promotions, and warm outreach hooks.",
       categoryBoosts: { champion: 7, gain: 6, pain: 5, good_story: 5, black_swan: 3 }
     },
     cmo_marketing: {
       id: "cmo_marketing",
       label: "CMO / Marketing",
-      subtitle: "Prioritizes Good Stories, industry benchmarks, EU regulatory narratives, and growth signals.",
+      subtitle: "Prioritises Good Stories, industry benchmarks, EU regulatory narratives, and growth signals.",
       categoryBoosts: { good_story: 8, gain: 7, black_swan: 4, pain: 2, champion: 2 }
     }
   };
@@ -301,7 +301,7 @@
       validationDetail: "Verified via official corporate governance filing and Nordic corporate registry update.",
       accountId: "acct-nordic-energy-f",
       minutesAgo: 23,
-      whyNow: "A proven internal sponsor who previously championed analytics-led forecasting just took executive ownership of a £2.5M–£3.0M grid modernization mandate. First-90-day executives establish strategic vendor anchors within their first 30 days.",
+      whyNow: "A proven internal sponsor who previously championed analytics-led forecasting just took executive ownership of a £2.5M–£3.0M grid modernisation mandate. First-90-day executives establish strategic vendor anchors within their first 30 days.",
       peerSuggestor: {
         performer: "Top Performer C (Strategic Accounts)",
         proof: "Closed £2.4M expansion within 45 days of a Champion executive promotion",
@@ -319,7 +319,7 @@
         timerSeconds: 90,
         curveballText: "Breaking Intel: Your champion just stepped into the EVP Grid Transformation seat, but the new Board wants visible 90-day wins before approving £2.75M. Re-anchor the expansion narrative now."
       },
-      tags: ["Champion Move", "Grid Modernization", "Expansion"]
+      tags: ["Champion Move", "Grid Modernisation", "Expansion"]
     },
     {
       id: "sig-init-04",
@@ -351,7 +351,7 @@
         timerSeconds: 90,
         curveballText: "Breaking Intel: New EU AI Act human-oversight audit rules just landed on the Risk Committee's desk during your £2.0M renewal. Procurement wants a 60-day break-clause unless you prove audited governance."
       },
-      tags: ["EU AI Act", "Compliance", "Renewal Defense"]
+      tags: ["EU AI Act", "Compliance", "Renewal Defence"]
     },
     {
       id: "sig-init-05",
@@ -362,7 +362,7 @@
       baseEdge: 82,
       validationScore: 91,
       validationPass: 2,
-      validationDetail: "Corroborated via public status-page incident postmortem and 2 anonymized enterprise pricing notices.",
+      validationDetail: "Corroborated via public status-page incident postmortem and 2 anonymised enterprise pricing notices.",
       accountId: "acct-benelux-maritime-d",
       minutesAgo: 51,
       whyNow: "Benelux Maritime D was tempted by an incumbent's short-term lowball discount, but the rival's stealth 18% renewal escalator and reliability outage expose severe hidden 3-year TCO risk. Ideal warm 'Good Story' comparison for the SVP Commercial Fleet.",
@@ -383,7 +383,7 @@
         timerSeconds: 60,
         curveballText: "Breaking Intel: The incumbent offered a 30% Year-1 lowball to Benelux Maritime D despite quietly raising Year-2 renewals 18% after an outage. Defend full ACV against a skeptical Red buyer."
       },
-      tags: ["Competitor Move", "TCO", "Margin Defense"]
+      tags: ["Competitor Move", "TCO", "Margin Defence"]
     },
     {
       id: "sig-init-06",
@@ -397,16 +397,16 @@
       validationDetail: "Verified via German Federal Economic Ministry & EU Digital Industry portal notice.",
       accountId: "acct-dach-manufacturing-c",
       minutesAgo: 68,
-      whyNow: "DACH Manufacturing C has been stalled 28 days due to internal budget hesitation and works-council caution. A co-funded automation modernization grant provides non-dilutive budget and a compelling positive catalyst to re-engage the Plant Operations Director.",
+      whyNow: "DACH Manufacturing C has been stalled 28 days due to internal budget hesitation and works-council caution. A co-funded automation modernisation grant provides non-dilutive budget and a compelling positive catalyst to re-engage the Plant Operations Director.",
       peerSuggestor: {
         performer: "Top Performer C (DACH Manufacturing)",
         proof: "Re-awakened a 30-day stalled £2.1M Discovery deal in 72 hours",
         angle: "Frame the grant as a zero-disruption pilot subsidy that protects operations staff bandwidth while funding executive visibility."
       },
       draft: {
-        subject: "New €420M DACH industrial modernization grant — relevant to Q4 plant roadmap",
+        subject: "New €420M DACH industrial modernisation grant — relevant to Q4 plant roadmap",
         body: "Hi [Plant Operations Director],\n\nThought of your operations team immediately when the €420M DACH digital manufacturing grant window opened this morning—especially since qualifying analytics programs can offset initial rollout effort without straining plant headcount.\n\nWould it help if I sent a 1-page eligibility summary for your next leadership huddle?\n\nBest regards,\n[Your Name]",
-        callOpener: "I know your plant teams are protecting bandwidth right now, so I didn't call to push a timeline—a new €420M DACH modernization grant just opened that could co-fund a low-friction pilot."
+        callOpener: "I know your plant teams are protecting bandwidth right now, so I didn't call to push a timeline—a new €420M DACH modernisation grant just opened that could co-fund a low-friction pilot."
       },
       vrScenario: {
         hostility: 5,
@@ -447,7 +447,7 @@
         timerSeconds: 60,
         curveballText: "Breaking Internal Alert: P1 Support Ticket #4812 stalled pilot telemetry 48 hours before contract signature at Northern Logistics Group B. Contain the Red COO without giving up a 25% discount."
       },
-      tags: ["P1 Alert", "Support Telemetry", "Trust Defense"]
+      tags: ["P1 Alert", "Support Telemetry", "Trust Defence"]
     }
   ];
 
@@ -473,7 +473,7 @@
       },
       draft: {
         subject: "Navigating today's EUR/SEK swing — protecting forecast & margin visibility",
-        body: "Hi [VP Supply Chain],\n\nWith EUR/SEK volatility jumping to an 18-month high today, cross-border margin planning just got markedly harder. We modeled a local-currency phased option so your finance team removes FX uncertainty while accelerating margin protection in Q4.\n\nWorth a brief 10-minute look tomorrow morning?\n\nBest regards,\n[Your Name]",
+        body: "Hi [VP Supply Chain],\n\nWith EUR/SEK volatility jumping to an 18-month high today, cross-border margin planning just got markedly harder. We modelled a local-currency phased option so your finance team removes FX uncertainty while accelerating margin protection in Q4.\n\nWorth a brief 10-minute look tomorrow morning?\n\nBest regards,\n[Your Name]",
         callOpener: "Today's EUR/SEK move puts sudden pressure on Q4 import margins—I put together a quick local-currency phasing option so your CFO doesn't have to absorb FX drag on top of capex scrutiny."
       },
       vrScenario: {
@@ -493,17 +493,17 @@
       baseEdge: 83,
       validationScore: 96,
       validationPass: 1,
-      validationDetail: "Audited anonymized deployment benchmark signed off by Value Engineering.",
+      validationDetail: "Audited anonymised deployment benchmark signed off by Value Engineering.",
       accountId: "acct-benelux-maritime-d",
       whyNow: "Concrete peer proof from an analogous European maritime fleet counters competitor lowball claims with audited ROI velocity—especially potent for commercial executives demanding hard proof.",
       peerSuggestor: {
         performer: "Top Performer B (Benelux)",
-        proof: "Won £1.5M head-to-head RFP using an anonymized 60-day peer variance benchmark",
+        proof: "Won £1.5M head-to-head RFP using an anonymised 60-day peer variance benchmark",
         angle: "Lead with the 41% variance reduction outcome first, then invite their team to test the same diagnostic on 20 live deals."
       },
       draft: {
         subject: "Good story from European maritime: 41% forecast variance drop in 60 days",
-        body: "Hi [SVP Commercial Fleet],\n\nThought you'd appreciate a concrete peer result we just validated: a European maritime operator cut late-stage forecast variance by 41% in their first 60 days—paying back the annual platform investment before Quarter 2 closed.\n\nHappy to share the anonymized 1-page breakdown before your final vendor scorecard.\n\nBest regards,\n[Your Name]",
+        body: "Hi [SVP Commercial Fleet],\n\nThought you'd appreciate a concrete peer result we just validated: a European maritime operator cut late-stage forecast variance by 41% in their first 60 days—paying back the annual platform investment before Quarter 2 closed.\n\nHappy to share the anonymised 1-page breakdown before your final vendor scorecard.\n\nBest regards,\n[Your Name]",
         callOpener: "We just audited a 60-day benchmark from a peer European maritime fleet—41% reduction in late-stage forecast slippage. Mind if I send over the 1-page math before your CFO compares vendor bids?"
       },
       vrScenario: {
@@ -554,17 +554,17 @@
       baseEdge: 86,
       validationScore: 98,
       validationPass: 1,
-      validationDetail: "Directly verified from ERP billing exception queue linked to active Renewal Defense account.",
+      validationDetail: "Directly verified from ERP billing exception queue linked to active Renewal Defence account.",
       accountId: "acct-uk-finserv-e",
-      whyNow: "Unresolved billing friction during Renewal Defense hands Procurement ammunition to demand punitive break-clauses. Resolving the seat-reconciliation query proactively signals high-trust governance.",
+      whyNow: "Unresolved billing friction during Renewal Defence hands Procurement ammunition to demand punitive break-clauses. Resolving the seat-reconciliation query proactively signals high-trust governance.",
       peerSuggestor: {
         performer: "Top Performer A (UK FinServ)",
         proof: "Protected £2.0M renewal & expanded 14% by resolving a billing discrepancy proactively",
-        angle: "Own the reconciliation cleanly, deliver an audited utilization ledger, and transition directly to multi-year volume tier benefits."
+        angle: "Own the reconciliation cleanly, deliver an audited utilisation ledger, and transition directly to multi-year volume tier benefits."
       },
       draft: {
-        subject: "Proactive reconciliation complete — UK FinServ utilization & renewal schedule",
-        body: "Hi [Head of Risk Governance],\n\nOur finance operations monitor flagged a minor seat-reconciliation query on your current billing schedule. Rather than letting it slow down your renewal review, we audited utilization line-by-line and prepared a clean credit-adjusted schedule for Procurement.\n\nWould you like me to review the 1-page reconciliation with you before we send it to AP?\n\nBest regards,\n[Your Name]",
+        subject: "Proactive reconciliation complete — UK FinServ utilisation & renewal schedule",
+        body: "Hi [Head of Risk Governance],\n\nOur finance operations monitor flagged a minor seat-reconciliation query on your current billing schedule. Rather than letting it slow down your renewal review, we audited utilisation line-by-line and prepared a clean credit-adjusted schedule for Procurement.\n\nWould you like me to review the 1-page reconciliation with you before we send it to AP?\n\nBest regards,\n[Your Name]",
         callOpener: "Our internal finance alert caught a minor seat-reconciliation item on your account—we already audited and cleaned it up so Procurement has zero friction heading into renewal sign-off."
       },
       vrScenario: {
@@ -574,7 +574,7 @@
         timerSeconds: 90,
         curveballText: "Breaking Internal Alert: A billing reconciliation discrepancy just surfaced right before UK FinServ Infrastructure E's £2.0M renewal committee. Defend renewal scope and remove the 60-day break-clause."
       },
-      tags: ["Finance Alert", "Renewal Defense", "Governance"]
+      tags: ["Finance Alert", "Renewal Defence", "Governance"]
     },
     {
       headline: "Nordic Clean Grid Investment Package Approved: €1.8B Capex Acceleration Through 2027",
@@ -604,7 +604,7 @@
         timerSeconds: 60,
         curveballText: "Breaking Intel: €1.8B Nordic grid funding just accelerated timelines 2x, and a rival vendor is pitching a stripped-down tool at 20% less. Lock in the £2.75M expansion with the Yellow Mobilizer."
       },
-      tags: ["Grid Modernization", "Growth", "Nordics"]
+      tags: ["Grid Modernisation", "Growth", "Nordics"]
     },
     {
       headline: "Competitor Discontinues Regional European Support Desk — Shifts Mid-Tier Accounts to Automated Bots",
@@ -625,7 +625,7 @@
       draft: {
         subject: "Human-in-the-loop support guarantee vs. automated support shifts",
         body: "Hi [VP Supply Chain],\n\nWith several legacy software vendors moving European enterprise customers to automated support tiers this week, I wanted to confirm in writing that our proposal includes dedicated regional onboarding and direct human escalation SLAs.\n\nHappy to attach the SLA schedule to your procurement pack today.\n\nBest regards,\n[Your Name]",
-        callOpener: "You may have seen your incumbent vendor restructuring European support to automated queues—I wanted to make sure our written human-escalation SLA guarantee is front and center for your committee."
+        callOpener: "You may have seen your incumbent vendor restructuring European support to automated queues—I wanted to make sure our written human-escalation SLA guarantee is front and centre for your committee."
       },
       vrScenario: {
         hostility: 7,
@@ -643,7 +643,7 @@
    * -------------------------------------------------------------------------- */
   var NOISY_SAMPLES = [
     "Generic SaaS conference press release (Edge 28 · Blocked)",
-    "Unverified social rumor on consumer retail stock (Edge 31 · Blocked)",
+    "Unverified social rumour on consumer retail stock (Edge 31 · Blocked)",
     "Broad market daily wrap without account exposure (Edge 39 · Blocked)",
     "Duplicate RSS syndication of prior week's commentary (Edge 22 · Blocked)",
     "Low-relevance regional sports sponsorship announcement (Edge 19 · Blocked)",
@@ -693,7 +693,7 @@
    * Produces a Base64URL string suitable for `../gym-vr/#stress=<encoded>`.
    */
   function encodeStressShare(cfg) {
-    var validStages = ["Discovery", "Solution Proposed", "Negotiate to Win", "Renewal Defense"];
+    var validStages = ["Discovery", "Solution Proposed", "Negotiate to Win", "Renewal Defence"];
     var validEasi = ["red", "yellow", "green", "blue"];
     var validChallenger = ["blocker", "talker", "mobilizer"];
     var validDist = ["normal", "lognormal", "weibull", "kappa"];
@@ -822,7 +822,7 @@
 
     var whyNowMap = {
       black_swan: "Macro shock alert affecting " + acct.name + " (" + acct.dealBand + ", " + acct.stage + "). Executive priorities just shifted overnight — immediate 'Has The World Changed?' briefing protects pipeline velocity and positions your team as a trusted radar.",
-      pain: "Direct cost/risk pressure hitting " + acct.name + " (" + acct.dealBand + "). Buyers in " + acct.stage + " freeze traditional spend under this trigger unless you reframe immediately around fast payback, EBITDA defense, and self-funding execution.",
+      pain: "Direct cost/risk pressure hitting " + acct.name + " (" + acct.dealBand + "). Buyers in " + acct.stage + " freeze traditional spend under this trigger unless you reframe immediately around fast payback, EBITDA defence, and self-funding execution.",
       gain: "Strategic growth catalyst for " + acct.name + " (" + acct.dealBand + "). Capital and executive focus are actively opening — move now to anchor Helmsman Vision to the newly funded KPIs before competitors react.",
       champion: "Executive stakeholder shift connected to " + acct.name + " (" + acct.dealBand + "). Leadership transitions reset internal political capital inside 30 days — re-anchor your sponsor or equip them with a board-ready brief immediately.",
       good_story: "High-leverage proof point relevant to " + acct.name + " (" + acct.dealBand + "). Use this narrative to reinforce long-term TCO, reliability, and human-in-the-loop governance without sounding defensive."
@@ -850,7 +850,7 @@
         angle: "Send a crisp, zero-pitch executive briefing tailored to their new mandate and ask for a 12-minute alignment sync."
       },
       good_story: {
-        performer: "Top Performer B (Value Defense)",
+        performer: "Top Performer B (Value Defence)",
         proof: "Defeated a 25% rival lowball using verified peer outcomes",
         angle: "Share the concise TCO story neutrally and invite Finance to compare 3-year total risk."
       }
@@ -864,7 +864,7 @@
 
     var draft = {
       subject: subjectPrefix + ": " + shortHeadline,
-      body: "Hi [" + acct.championRole + "],\n\nFollowing the breaking update — \"" + rawHeadline + "\" — I immediately modeled how this impacts your " + acct.stage + " priorities at " + acct.name + ".\n\n" +
+      body: "Hi [" + acct.championRole + "],\n\nFollowing the breaking update — \"" + rawHeadline + "\" — I immediately modelled how this impacts your " + acct.stage + " priorities at " + acct.name + ".\n\n" +
         (category === "pain" || category === "black_swan"
           ? "Rather than letting budget or operational pressure stall momentum, we structured a self-funding 90-day risk-mitigation path that protects EBITDA without heavy upfront capex."
           : "This creates a clear window to accelerate your Q4/Q1 KPIs with audited human-in-the-loop governance from Day 1.") +
@@ -1087,7 +1087,7 @@
       role: "cso_cro",
       enabledChannels: enabledChannels,
       channelWeights: channelWeights,
-      customTopics: ["Capex Freeze", "EU AI Act", "Grid Modernization"],
+      customTopics: ["Capex Freeze", "EU AI Act", "Grid Modernisation"],
       edgeThreshold: 68,
       activeCategory: "all",
       signals: seededSignals,
@@ -1101,7 +1101,7 @@
           id: "cal-init-1",
           timestamp: now - 18 * 60000,
           type: "spot_on",
-          text: "Baseline Cybernetic Calibration · Champion Job Changes & Support Telemetry prioritized (1.05x)"
+          text: "Baseline Cybernetic Calibration · Champion Job Changes & Support Telemetry prioritised (1.05x)"
         }
       ],
       auditLog: [

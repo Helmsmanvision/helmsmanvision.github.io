@@ -57,7 +57,7 @@ const STAGES = {
   connect: {
     badge: "Stage 01 · Live in v0.1",
     title: "Data Quality & Business-Aware Imputation Gate",
-    desc: "Connect Salesforce, HubSpot, Microsoft 365, or start in 5 minutes with an anonymized CSV export through our interactive Column Mapping Wizard. Immutable weekly snapshots protect your forecast history while domain rules strip phantom closed-lost numbers and protect structural blanks.",
+    desc: "Connect Salesforce, HubSpot, Microsoft 365, or start in 5 minutes with an anonymised CSV export through our interactive Column Mapping Wizard. Immutable weekly snapshots protect your forecast history while domain rules strip phantom closed-lost numbers and protect structural blanks.",
     bullets: [
       "Automatically strips phantom probability on Closed Lost deals (proven: £79,240 caught in baseline test data).",
       "Deterministically derives missing fiscal quarters (46 rows) and flags probability anomalies (£3.81M caught).",
@@ -72,7 +72,7 @@ const STAGES = {
   sense: {
     badge: "Stage 02 · Internal + External Intelligence",
     title: "Unified Diagnostics, Pain/Gain & Black Swan Overrides",
-    desc: "Combine CRM pipeline velocity with finance, support, and external market signals to classify buyer motivation—Pain (Save Money) vs. Gain (Gain Money)—and detect macro shocks before managers penalize reps for events outside their control.",
+    desc: "Combine CRM pipeline velocity with finance, support, and external market signals to classify buyer motivation—Pain (Save Money) vs. Gain (Gain Money)—and detect macro shocks before managers penalise reps for events outside their control.",
     bullets: [
       "Live Target · Clean Weighted Pipeline · GAP · Traffic-Light tracking across Global, Region, BU, and Rep.",
       "Black Swan Override pauses quota pressure and pivots pitch messaging during sudden market disruptions.",
@@ -105,7 +105,7 @@ const STAGES = {
     desc: "Bridge the 80% 30-day training forgetting curve with targeted, bite-sized voice/text roleplay tailored to each seller’s EASI personality strengths and upcoming real deals—expanding to optional VR headsets in Phase 4 once web ROI is proven.",
     bullets: [
       "Simulated Challenger customer personas calibrated to statistical outlier and Black Swan scenarios.",
-      "Live behavioral scorecard tracking Empathy, Confidence, Listening, and Value Framing.",
+      "Live behavioural scorecard tracking Empathy, Confidence, Listening, and Value Framing.",
       "Zero automated HR scoring—built purely to coach and inspire individual growth."
     ],
     metrics: [
@@ -163,7 +163,7 @@ const ROLES = {
   cso: {
     badge: "Global Executive Scope",
     title: "Morning Steering Cockpit & Macro Overrides",
-    desc: "Spot red regions within 15 seconds, inspect pipeline coverage vs. annual target, trigger Black Swan macro overrides before teams are unfairly penalized, and run What-If coverage simulations.",
+    desc: "Spot red regions within 15 seconds, inspect pipeline coverage vs. annual target, trigger Black Swan macro overrides before teams are unfairly penalised, and run What-If coverage simulations.",
     goodnews: "NorthAM is tracking at 100.7% of target (+£0.14M) — one-click recognition draft ready for leadership.",
     actions: [
       "<strong>EUROPE Red (78.0%):</strong> Approve executive deal-desk review draft or reallocate pipeline focus.",
@@ -173,7 +173,7 @@ const ROLES = {
   },
   manager: {
     badge: "Regional Director / Sales Manager Scope",
-    title: "Coaching Prioritization & Pre-1:1 Preparation",
+    title: "Coaching Prioritisation & Pre-1:1 Preparation",
     desc: "See exactly which reps need deal support vs. skill coaching vs. drag removal. Walk into every weekly 1:1 with cited pipeline gaps, stage bottlenecks, and EASI-aligned coaching prompts.",
     goodnews: "Two mid-market reps lifted Negotiate-to-Win conversion by 6% this week — praise note drafted.",
     actions: [

@@ -153,7 +153,7 @@
       stressNote: 'CFO signals tightening Q3 budget scrutiny and pushes for a 12% Year-1 deferral.',
       blackSwanNote: 'Unannounced Board austerity memo freezes net-new capex — buyer demands a 90-day termination-for-convenience clause or immediate delay.',
       turn3Prompt: {
-        baseline: 'Before we finalize terms, Finance wants clear Year-1 payback milestones documented in the order form. How do you structure proof of value in the first 90 days?',
+        baseline: 'Before we finalise terms, Finance wants clear Year-1 payback milestones documented in the order form. How do you structure proof of value in the first 90 days?',
         stress: 'Quick curveball — our CFO just put a 15% capex scrutiny hold on new software. They are asking us to defer half the deployment unless you prove net-positive Year-1 cashflow today.',
         blackswan: 'Stop everything. Our Board just issued an emergency capex freeze an hour ago. Unless you include a 90-day termination-for-convenience break clause AND cut Year-1 outlay by 25%, this deal is dead until next fiscal year.'
       }
@@ -166,7 +166,7 @@
       stressNote: 'Top rival offered a 15% promotional discount with waived onboarding fees.',
       blackSwanNote: 'Tier-1 competitor dropped a predatory 25% kamikaze migration bid with 6 months free to steal the account before close.',
       turn3Prompt: {
-        baseline: 'Procurement did a routine market benchmark and noticed a lower headline license fee from an alternative vendor. How do you justify the delta?',
+        baseline: 'Procurement did a routine market benchmark and noticed a lower headline licence fee from an alternative vendor. How do you justify the delta?',
         stress: 'Your biggest competitor just landed in my inbox with a 15% migration promo and free implementation. My VP wants to know why we shouldn’t reopen RFP.',
         blackswan: 'Look, I have a countersigned 25% kamikaze bid from your #1 rival sitting on my desk right now — plus six months free switching credits. Match their price by Friday or I have to take them to committee.'
       }
@@ -482,7 +482,7 @@
       value: '£1.53M',
       stage: 'Influence & Develop (ProbAnomaly)',
       closeWindow: '19 days to close',
-      signalSummary: 'CRM Probability set at 80%, but Behavioral Evidence is 34% — single-threaded sponsor, zero Finance engagement.',
+      signalSummary: 'CRM Probability set at 80%, but Behavioural Evidence is 34% — single-threaded sponsor, zero Finance engagement.',
       buyerTitleByRole: {
         blocker: 'VP Finance (Skeptic) · Account 12007',
         talker: 'Commercial Director · Account 12007',
@@ -586,7 +586,7 @@
       if (deal.id === 'acc_2899') {
         return easiLead + ' Look, I know it has been 28 days since our last workshop, and we are totally excited about £2.49M transformation — let’s just keep the momentum warm and check back next month!';
       }
-      return easiLead + ' You guys are definitely our favorite vendor on this £1.53M rollout! I told our team it’s basically 80% done — just send over another nice summary deck I can forward around.';
+      return easiLead + ' You guys are definitely our favourite vendor on this £1.53M rollout! I told our team it’s basically 80% done — just send over another nice summary deck I can forward around.';
     }
     // Mobilizer
     if (deal.id === 'acc_12269') {
@@ -696,7 +696,7 @@
           id: 't2_trap',
           label: 'Accept Delay / Happy Ears',
           quality: 'weak',
-          text: 'Totally fair — no pressure at all! I’ll send over a full PDF deck and check back in three weeks once your internal team has had a chance to socialize it.',
+          text: 'Totally fair — no pressure at all! I’ll send over a full PDF deck and check back in three weeks once your internal team has had a chance to socialise it.',
           deltas: { empathy: 2, confidence: -10, listening: -6, valueFraming: -8 },
           chips: [
             { text: '-Lost Deal Control', type: 'neg' },
@@ -941,7 +941,7 @@
 
     let coachNote;
     if (quality === 'strong') {
-      coachNote = 'Strong custom response: combined commercial rigor, ' + EASI_PROFILES[buyerColor].name + ' buyer alignment, and forward momentum.';
+      coachNote = 'Strong custom response: combined commercial rigour, ' + EASI_PROFILES[buyerColor].name + ' buyer alignment, and forward momentum.';
     } else if (quality === 'mixed') {
       coachNote = 'Solid intent, but sharpen impact by quantifying £ ROI/payback and ending with a specific diagnostic or commitment question.';
     } else {
@@ -1063,7 +1063,7 @@
     }
     if (comp >= 64) {
       return {
-        text: 'We have a workable path forward, though Finance will still scrutinize the assumptions closely. Send over the written milestone plan and let’s test alignment with the wider committee next week.',
+        text: 'We have a workable path forward, though Finance will still scrutinise the assumptions closely. Send over the written milestone plan and let’s test alignment with the wider committee next week.',
         tag: 'Final Verdict · Conditional Progress',
         isShock: false
       };
@@ -1220,7 +1220,7 @@
     // Log turn telemetry for FIFA Replay
     session.turnLog.push({
       turn: currentTurn,
-      phaseLabel: ['Opening & Reframe', 'Discovery & Authority', 'Outlier Shock Defense', 'Mutual Action Close'][currentTurn - 1],
+      phaseLabel: ['Opening & Reframe', 'Discovery & Authority', 'Outlier Shock Defence', 'Mutual Action Close'][currentTurn - 1],
       buyerPrompt: lastBuyerMsg,
       repResponse: repText,
       sourceMode: sourceMode,
@@ -1337,13 +1337,13 @@
         turn: turningPoint.turn,
         title: 'Turn ' + turningPoint.turn + ' · ' + turningPoint.phaseLabel + ' (' + turningDeltaStr + ' pts)',
         body: turningPoint.deltas.composite >= 0
-          ? 'Momentum shifted decisively in your favor on Turn ' + turningPoint.turn + '. ' + turningPoint.coachNote
+          ? 'Momentum shifted decisively in your favour on Turn ' + turningPoint.turn + '. ' + turningPoint.coachNote
           : 'Deal control slipped on Turn ' + turningPoint.turn + ' (' + turningDeltaStr + ' pts). ' + turningPoint.coachNote
       },
       bestMoment: {
         turn: bestMoment.turn,
         title: 'Turn ' + bestMoment.turn + ' · ' + bestMoment.phaseLabel + ' (' + bestDeltaStr + ' pts)',
-        body: 'Highest behavioral lift against this ' + pairing.buyer.name + ' ' + arch.shortName + ': ' + bestMoment.coachNote
+        body: 'Highest behavioural lift against this ' + pairing.buyer.name + ' ' + arch.shortName + ': ' + bestMoment.coachNote
       },
       missedCue: {
         metric: lowestMetric.label,
@@ -1644,7 +1644,7 @@
       taskType: 'classification',
       isLabeled: true,
       fewFeatures: true,
-      helmsmanContext: 'Scores stage-to-probability drift (e.g., CRM 80% vs Behavioral 34% on Account 12007) from anonymized deal telemetry to flag ProbAnomaly coaching drills — strictly advisory, zero HR automation.'
+      helmsmanContext: 'Scores stage-to-probability drift (e.g., CRM 80% vs Behavioural 34% on Account 12007) from anonymised deal telemetry to flag ProbAnomaly coaching drills — strictly advisory, zero HR automation.'
     },
     pipeline_forecast: {
       id: 'pipeline_forecast',
@@ -1664,7 +1664,7 @@
       taskType: 'clustering',
       isLabeled: false,
       fewFeatures: true,
-      helmsmanContext: 'Groups anonymized interaction patterns into behavioral coaching clusters (Red/Yellow/Green/Blue communication rhythms) to tailor Challenger roleplay prompts — never for employee ranking.'
+      helmsmanContext: 'Groups anonymised interaction patterns into behavioural coaching clusters (Red/Yellow/Green/Blue communication rhythms) to tailor Challenger roleplay prompts — never for employee ranking.'
     },
     outlier_projection: {
       id: 'outlier_projection',
@@ -1699,7 +1699,7 @@
         fallback: 'Domain Priors / Rule-Based Challenger Heuristics',
         sklearnModule: 'Pre-ML Data Collection & Synthetic Bootstrapping',
         complexityBadge: 'Insufficient N (<50)',
-        helmsmanUse: 'With fewer than 50 anonymized deals, statistical ML risks overfitting noise. Helmsman Vision combines deterministic Challenger/EASI coaching rules with Kappa heavy-tail simulation drills until ≥50 historical records accumulate.'
+        helmsmanUse: 'With fewer than 50 anonymised deals, statistical ML risks overfitting noise. Helmsman Vision combines deterministic Challenger/EASI coaching rules with Kappa heavy-tail simulation drills until ≥50 historical records accumulate.'
       };
     }
 
@@ -1719,7 +1719,7 @@
             fallback: fewFeatures ? 'Spectral Clustering / GMM' : 'Gaussian Mixture Model (GMM)',
             sklearnModule: fewFeatures ? 'sklearn.cluster.KMeans' : 'sklearn.cluster.MeanShift / BayesianGaussianMixture',
             complexityBadge: 'Unsupervised · <10K',
-            helmsmanUse: 'Because outcome labels are absent, the scikit-learn flowchart routes category discovery into Clustering — letting Helmsman segment anonymized buyer behaviors and deal risk archetypes before supervision is available.'
+            helmsmanUse: 'Because outcome labels are absent, the scikit-learn flowchart routes category discovery into Clustering — letting Helmsman segment anonymised buyer behaviours and deal risk archetypes before supervision is available.'
           };
         }
         return {
@@ -1731,7 +1731,7 @@
           fallback: 'BIRCH / Streaming GMM',
           sklearnModule: 'sklearn.cluster.MiniBatchKMeans',
           complexityBadge: 'Unsupervised · ≥10K',
-          helmsmanUse: 'Scales unsupervised deal & buyer archetype discovery across large anonymized enterprise datasets without waiting for closed-won/closed-lost labels.'
+          helmsmanUse: 'Scales unsupervised deal & buyer archetype discovery across large anonymised enterprise datasets without waiting for closed-won/closed-lost labels.'
         };
       }
 
@@ -1745,7 +1745,7 @@
           fallback: 'Kernel Approximation (Nystroem / RBFSampler) + Linear Model',
           sklearnModule: 'sklearn.linear_model.SGDClassifier',
           complexityBadge: 'Supervised · ≥100K',
-          helmsmanUse: preset ? preset.helmsmanContext : 'Handles 100K+ anonymized historical pipeline events in streaming mini-batches to flag ProbAnomaly drift and stage slippage with low latency.'
+          helmsmanUse: preset ? preset.helmsmanContext : 'Handles 100K+ anonymised historical pipeline events in streaming mini-batches to flag ProbAnomaly drift and stage slippage with low latency.'
         };
       }
 
@@ -1775,7 +1775,7 @@
           fallback: 'HistGradientBoostingRegressor',
           sklearnModule: 'sklearn.linear_model.SGDRegressor',
           complexityBadge: 'Continuous · ≥100K',
-          helmsmanUse: preset ? preset.helmsmanContext : 'Computes scalable rolling revenue & close-date slippage forecasts across enterprise-wide anonymized CRM telemetry.'
+          helmsmanUse: preset ? preset.helmsmanContext : 'Computes scalable rolling revenue & close-date slippage forecasts across enterprise-wide anonymised CRM telemetry.'
         };
       }
 
@@ -1802,7 +1802,7 @@
         fallback: 'SVR (kernel="rbf") → Ensemble Regressors (RandomForest / GradientBoosting)',
         sklearnModule: 'sklearn.linear_model.Ridge → sklearn.ensemble.GradientBoostingRegressor',
         complexityBadge: 'Dense Continuous · <100K',
-        helmsmanUse: preset ? preset.helmsmanContext : 'Combines many correlated pipeline, procurement, and support-ticket signals with L2 regularization to stabilize quarterly commit forecasts without overfitting.'
+        helmsmanUse: preset ? preset.helmsmanContext : 'Combines many correlated pipeline, procurement, and support-ticket signals with L2 regularization to stabilise quarterly commit forecasts without overfitting.'
       };
     }
 
@@ -1818,7 +1818,7 @@
           fallback: 'BIRCH / Approximate Spectral Clustering',
           sklearnModule: 'sklearn.cluster.MiniBatchKMeans',
           complexityBadge: 'Unsupervised · ≥10K',
-          helmsmanUse: preset ? preset.helmsmanContext : 'Clusters large volumes of anonymized interaction telemetry into coaching cohorts and outlier pockets in constant memory.'
+          helmsmanUse: preset ? preset.helmsmanContext : 'Clusters large volumes of anonymised interaction telemetry into coaching cohorts and outlier pockets in constant memory.'
         };
       }
 
@@ -1832,7 +1832,7 @@
           fallback: 'Spectral Clustering → Gaussian Mixture Model (GMM)',
           sklearnModule: 'sklearn.cluster.KMeans → sklearn.mixture.GaussianMixture',
           complexityBadge: 'Unsupervised · <10K',
-          helmsmanUse: preset ? preset.helmsmanContext : 'Partitions anonymized deal & buyer dynamics into clean, interpretable behavioral clusters (aligned with EASI 4-color archetypes) for targeted roleplay recommendations.'
+          helmsmanUse: preset ? preset.helmsmanContext : 'Partitions anonymised deal & buyer dynamics into clean, interpretable behavioural clusters (aligned with EASI 4-color archetypes) for targeted roleplay recommendations.'
         };
       }
 
@@ -1854,9 +1854,9 @@
       return {
         quadrant: 'dimred',
         quadrantLabel: 'Dimensionality Reduction',
-        pathSteps: ['START', '>50 samples', 'Just Looking (Structure)', 'Dimensionality Reduction', 'Randomized PCA', '<10K', 'Isomap / Spectral Embedding', 'LLE'],
-        pathText: 'START → >50 samples → Just Looking → Dimensionality Reduction → Randomized PCA → Isomap / Spectral Embedding → LLE',
-        primary: 'Randomized PCA',
+        pathSteps: ['START', '>50 samples', 'Just Looking (Structure)', 'Dimensionality Reduction', 'Randomised PCA', '<10K', 'Isomap / Spectral Embedding', 'LLE'],
+        pathText: 'START → >50 samples → Just Looking → Dimensionality Reduction → Randomised PCA → Isomap / Spectral Embedding → LLE',
+        primary: 'Randomised PCA',
         fallback: 'Isomap / Spectral Embedding → Locally Linear Embedding (LLE)',
         sklearnModule: 'sklearn.decomposition.PCA(svd_solver="randomized")',
         complexityBadge: 'Projection · <10K',
@@ -1867,13 +1867,13 @@
     return {
       quadrant: 'dimred',
       quadrantLabel: 'Dimensionality Reduction (≥10K)',
-      pathSteps: ['START', '>50 samples', 'Just Looking (Structure)', 'Dimensionality Reduction', 'Randomized PCA', '≥10K', 'Kernel Approximation'],
-      pathText: 'START → >50 samples → Just Looking → Dimensionality Reduction → Randomized PCA → ≥10K → Kernel Approximation',
-      primary: 'Randomized PCA',
+      pathSteps: ['START', '>50 samples', 'Just Looking (Structure)', 'Dimensionality Reduction', 'Randomised PCA', '≥10K', 'Kernel Approximation'],
+      pathText: 'START → >50 samples → Just Looking → Dimensionality Reduction → Randomised PCA → ≥10K → Kernel Approximation',
+      primary: 'Randomised PCA',
       fallback: 'Kernel Approximation (Nystroem) / TruncatedSVD',
-      sklearnModule: 'sklearn.decomposition.PCA(svd_solver="randomized") → sklearn.kernel_approximation',
+      sklearnModule: 'sklearn.decomposition.PCA(svd_solver="randomised") → sklearn.kernel_approximation',
       complexityBadge: 'Projection · ≥10K',
-      helmsmanUse: preset ? preset.helmsmanContext : 'Projects 10K+ anonymized pipeline records rapidly into 3D Gaussian coordinates while preserving radial outlier geometry for real-time portfolio stress testing.'
+      helmsmanUse: preset ? preset.helmsmanContext : 'Projects 10K+ anonymised pipeline records rapidly into 3D Gaussian coordinates while preserving radial outlier geometry for real-time portfolio stress testing.'
     };
   }
 

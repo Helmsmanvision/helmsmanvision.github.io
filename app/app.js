@@ -2051,7 +2051,7 @@
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({ products: state.latestProducts, actor: actorLabel() })
         });
-        showToast('In-House Product Catalog saved — Product Mix % recalculated!');
+        showToast('In-House Product Catalogue saved — Product Mix % recalculated!');
         await loadAll();
       } catch (err) {
         showToast(`Failed to save products: ${err.message}`, true);

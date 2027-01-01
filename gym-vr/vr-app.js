@@ -953,7 +953,7 @@
         a.click();
         a.remove();
         URL.revokeObjectURL(url);
-        showToast("Exported anonymized FIFA Seller Card JSON.");
+        showToast("Exported anonymised FIFA Seller Card JSON.");
       });
     }
 
@@ -1265,7 +1265,7 @@
           var found = allCases.find(function (x) { return x.id === cid; });
           if (!found) return;
           startScenario(found, true);
-          showToast("Loaded anonymized CRM case: " + found.title);
+          showToast("Loaded anonymised CRM case: " + found.title);
         });
       });
     }
@@ -1334,7 +1334,7 @@
         state.customCases = state.customCases.slice(0, 6);
         saveJson(STORAGE_KEYS.customCases, state.customCases);
         renderCrmCases();
-        showToast("Added anonymized case to your local Case Library.");
+        showToast("Added anonymised case to your local Case Library.");
       });
     }
 

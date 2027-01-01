@@ -100,7 +100,7 @@
       label: "Kappa Fat-Tail",
       tailRisk: "Extreme Black Swan",
       stressWeight: 24,
-      description: "Heavy fat-tail outlier regime modeling compounded Black Swan disruptions (outages, sponsor exits, 30% lowballs)."
+      description: "Heavy fat-tail outlier regime modelling compounded Black Swan disruptions (outages, sponsor exits, 30% lowballs)."
     }
   };
 
@@ -218,8 +218,8 @@
       id: "case-uk-finserv-e",
       title: "UK FinServ Infrastructure E",
       dealBand: "£1.8M–£2.2M",
-      signal: "Renewal Defense · CFO Audit & Break-Clause",
-      stage: "Renewal Defense",
+      signal: "Renewal Defence · CFO Audit & Break-Clause",
+      stage: "Renewal Defence",
       buyerEasi: "blue",
       challenger: "mobilizer",
       distribution: "weibull",
@@ -229,7 +229,7 @@
       timerSeconds: 90,
       curveballId: "procurement_break",
       summary: "Analytical Mobilizer wants to renew and expand, but Procurement is forcing a 60-day break-clause under audit pressure.",
-      openingLine: "I want to defend this multi-year renewal in front of our Risk Committee, but Procurement inserted a 60-day break clause and questioned our realized utilization. Arm me with concrete proof or we shrink scope."
+      openingLine: "I want to defend this multi-year renewal in front of our Risk Committee, but Procurement inserted a 60-day break clause and questioned our realised utilization. Arm me with concrete proof or we shrink scope."
     },
     {
       id: "case-nordic-energy-f",
@@ -280,12 +280,12 @@
     {
       id: "sg-price",
       skillCode: "PRC",
-      title: "Price & Margin Defense",
+      title: "Price & Margin Defence",
       difficulty: 4,
       targetScore: 80,
       description: "Protect ACV and trade value-for-value when a Red Driver demands a 25% discount against a lowball bid.",
       config: {
-        title: "FIFA Drill · Price & Margin Defense (PRC)",
+        title: "FIFA Drill · Price & Margin Defence (PRC)",
         dealBand: "£2.0M–£2.5M",
         stage: "Negotiate to Win",
         buyerEasi: "red",
@@ -297,7 +297,7 @@
         timerSeconds: 60,
         curveballId: "competitor_lowball",
         focusSkill: "PRC",
-        openingLine: "Cut 25% off the annual license fee and waive implementation, and I'll sign by 5 PM. Otherwise Procurement has a cheaper vendor ready to go."
+        openingLine: "Cut 25% off the annual licence fee and waive implementation, and I'll sign by 5 PM. Otherwise Procurement has a cheaper vendor ready to go."
       }
     },
     {
@@ -329,7 +329,7 @@
       title: "Black Swan Recovery",
       difficulty: 5,
       targetScore: 82,
-      description: "Stabilize executive trust under a Kappa fat-tail shock: live P1 Outage #4812 plus a 60-second response clock.",
+      description: "Stabilise executive trust under a Kappa fat-tail shock: live P1 Outage #4812 plus a 60-second response clock.",
       config: {
         title: "FIFA Drill · Black Swan Recovery (SHK)",
         dealBand: "£2.0M–£2.5M",
@@ -353,7 +353,7 @@
       title: "EASI Opposite-Pole Flex",
       difficulty: 4,
       targetScore: 78,
-      description: "Intentionally flex across your opposite behavioral quadrant—calm precision for Blue, or decisive clarity for Red.",
+      description: "Intentionally flex across your opposite behavioural quadrant—calm precision for Blue, or decisive clarity for Red.",
       config: {
         title: "FIFA Drill · EASI Opposite-Pole Flex (EAS)",
         dealBand: "£1.8M–£2.2M",
@@ -398,7 +398,7 @@
   var SKILL_KEYS = ["DIS", "PRC", "CHL", "SHK", "EAS", "CLS"];
   var SKILL_LABELS = {
     DIS: "Discovery Depth",
-    PRC: "Price Defense",
+    PRC: "Price Defence",
     CHL: "Challenger Reframe",
     SHK: "Black Swan Recovery",
     EAS: "EASI Flex",
@@ -512,7 +512,7 @@
       return {
         title: String(p.t || "Shared Manager Stress-Test").slice(0, 72),
         dealBand: "£1.5M–£2.5M",
-        stage: ["Discovery", "Solution Proposed", "Negotiate to Win", "Renewal Defense"].indexOf(p.s) >= 0 ? p.s : "Negotiate to Win",
+        stage: ["Discovery", "Solution Proposed", "Negotiate to Win", "Renewal Defence"].indexOf(p.s) >= 0 ? p.s : "Negotiate to Win",
         buyerEasi: EASI_PROFILES[p.e] ? p.e : "blue",
         challenger: CHALLENGER_ARCHETYPES[p.c] ? p.c : "blocker",
         hostility: clamp(Number(p.h || 7), 1, 10),
@@ -710,7 +710,7 @@
         },
         {
           id: "opt-easi-bridge",
-          tag: "EASI Behavioral Flex",
+          tag: "EASI Behavioural Flex",
           title: "Mirror " + cap(buyerEasi) + " Priorities & Co-Design",
           line: buyerEasi === "blue"
             ? "Before we touch terms, let's inspect the audited root-cause log and run a downside stress test side-by-side so your Risk Committee sees verified mitigation math."
@@ -779,7 +779,7 @@
       return [
         {
           id: "t2-value-trade",
-          tag: "Give-Get Margin Defense",
+          tag: "Give-Get Margin Defence",
           title: "Hold ACV · Trade Scope/Terms",
           line: "We never discount core platform value—especially against stripped-down lowballs. If budget timing is the real constraint, we can phase rollout into a self-funding 90-day wave tied to a 36-month commitment.",
           trustDelta: 11,
@@ -877,7 +877,7 @@
     }
     if (/(phase|trade|milestone|sla|value|roi|payback|tco|self-funding|36-month|scope)/.test(lower)) {
       trustDelta += 5; tensionDelta -= 4; score += 8; skills.PRC += 4;
-      notes.push("Value-for-value margin defense");
+      notes.push("Value-for-value margin defence");
     }
     if (/(mutual action|tuesday|thursday|friday|committee|co-sign|next step|date|decision|sign-off)/.test(lower)) {
       trustDelta += 4; tensionDelta -= 4; score += 7; skills.CLS += 4;
@@ -895,7 +895,7 @@
         (bEasi === "green" && /(team|safe|smooth|support|align|onboarding|consensus)/.test(lower)) ||
         (bEasi === "yellow" && /(vision|win|board|champion|momentum|strategic)/.test(lower))) {
       trustDelta += 4; tensionDelta -= 4; score += 6; skills.EAS += 4;
-      notes.push("Strong EASI-" + cap(bEasi) + " behavioral fit");
+      notes.push("Strong EASI-" + cap(bEasi) + " behavioural fit");
     }
 
     // Concession / weak language penalties
@@ -947,7 +947,7 @@
       return "Now we're talking executive reality. That directly addresses my biggest blind spot. Walk me through how we lock Legal, Finance, and Operations into a clean sign-off timeline without losing momentum.";
     }
 
-    return "Interesting point—especially for a " + cfg.stage + " review. Still, our internal committee will challenge payback speed and implementation risk. How do you de-risk the first 90 days without discounting the core license?";
+    return "Interesting point—especially for a " + cfg.stage + " review. Still, our internal committee will challenge payback speed and implementation risk. How do you de-risk the first 90 days without discounting the core licence?";
   }
 
   function applyTurnResponse(session, choiceOrText) {
@@ -1029,9 +1029,9 @@
         code: "B",
         badgeClass: "wwad-badge-b",
         archetype: "Master B · EASI-Adaptive Diplomat",
-        focus: "Behavioral Mirroring (" + bEasi.name + " · " + bEasi.role + ")",
+        focus: "Behavioural Mirroring (" + bEasi.name + " · " + bEasi.role + ")",
         line: bEasi.id === "blue"
-          ? "I respect your rigor " + shockClause + ". Let's put slogans aside and walk through the audited downside model, EU AI Act governance proof, and SLA penalty table line by line so you have zero blind spots."
+          ? "I respect your rigour " + shockClause + ". Let's put slogans aside and walk through the audited downside model, EU AI Act governance proof, and SLA penalty table line by line so you have zero blind spots."
           : (bEasi.id === "red"
             ? "Bottom line " + shockClause + ": two concrete actions by 4 PM—written SLA accountability and a self-funding 90-day rollout protecting your EBITDA. Does that clear us to proceed?"
             : (bEasi.id === "green"
@@ -1107,7 +1107,7 @@
 
     // 3. Scrub Company Name (Column 0 or corporate entity suffixes)
     var anonId = "ENT-" + simpleHashCode(rowLine);
-    var anonCompany = "Anonymized Enterprise " + anonId;
+    var anonCompany = "Anonymised Enterprise " + anonId;
     if (cols.length >= 1 && cols[0] && !/\[REDACTED/.test(cols[0]) && !/^\d/.test(cols[0])) {
       scrubbedItems.push({ type: "Company Name", original: cols[0], replacement: anonCompany });
       cols[0] = anonCompany;
@@ -1141,7 +1141,7 @@
     var lower = rowLine.toLowerCase();
     var stage = "Solution Proposed";
     if (/negotiat|closing|redline|procurement/.test(lower)) stage = "Negotiate to Win";
-    else if (/renew|churn|retention/.test(lower)) stage = "Renewal Defense";
+    else if (/renew|churn|retention/.test(lower)) stage = "Renewal Defence";
     else if (/discover|qualif|early/.test(lower)) stage = "Discovery";
 
     var curveballId = "capex_freeze";
@@ -1195,7 +1195,7 @@
       competitorLowball: competitorLowball,
       timerSeconds: hostility >= 8 ? 60 : 0,
       curveballId: curveballId,
-      summary: "On-device anonymized case replicated from CRM row (" + signalFlags.join(", ") + "). Zero original identifiers retained.",
+      summary: "On-device anonymised case replicated from CRM row (" + signalFlags.join(", ") + "). Zero original identifiers retained.",
       openingLine: "We are reviewing this " + dealBand + " " + stage + " commitment under heightened scrutiny (" + signalFlags.join(", ") + "). Show me concrete economic proof and risk governance before we release approval."
     };
 

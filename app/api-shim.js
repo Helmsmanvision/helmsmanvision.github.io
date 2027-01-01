@@ -1300,7 +1300,7 @@
       const target = cockpit.kpis.target_gbp;
       const projected = baseW * (cov / Math.max(cockpit.kpis.coverage_ratio, 1)) * (1 + lift / 100) * (callM > 1.8 ? 0.92 : 1.0);
       const warning = callM >= 1.8
-        ? `Diminishing-returns & burnout warning: ${callM.toFixed(1)}x raw call pressure increases seller drag & attrition risk. Prioritize conversion coaching over call volume.`
+        ? `Diminishing-returns & burnout warning: ${callM.toFixed(1)}x raw call pressure increases seller drag & attrition risk. Prioritise conversion coaching over call volume.`
         : null;
       return jsonResp({
         projected_weighted_gbp: Math.round(projected),

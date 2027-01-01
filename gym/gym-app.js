@@ -855,7 +855,7 @@
       '<h3 style="margin:0 0 8px;">Full Turn-by-Turn Coaching Transcript</h3>' +
       rows +
       '<p style="margin-top:12px;font-size:10pt;color:#475569;">' +
-      '<strong>Helmsman Vision EU AI Act &amp; GDPR Guardrail:</strong> Advisory Coaching Only — never used for automated HR, compensation, ranking, or disciplinary scoring. 100% anonymized simulation (' + escapeHtml(debrief.deal.account) + ').' +
+      '<strong>Helmsman Vision EU AI Act &amp; GDPR Guardrail:</strong> Advisory Coaching Only — never used for automated HR, compensation, ranking, or disciplinary scoring. 100% anonymised simulation (' + escapeHtml(debrief.deal.account) + ').' +
       '</p>';
   }
 

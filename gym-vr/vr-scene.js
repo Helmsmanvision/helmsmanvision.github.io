@@ -881,7 +881,7 @@
 
     var rig = this._initWebGLBoardroom();
     if (!rig) {
-      return Promise.reject(new Error("WebGL context could not be initialized for WebXR."));
+      return Promise.reject(new Error("WebGL context could not be initialised for WebXR."));
     }
 
     return global.navigator.xr.requestSession("immersive-vr", {

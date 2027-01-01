@@ -709,7 +709,7 @@
           <div class="card-header">
             <div>
               <h2 class="card-title">🔔 Cross-Department Early Warning Feed (Rules #10–#18)</h2>
-              <p class="card-sub">Catches Finance cancellations, Support P1 bugs, Fulfillment shipments &amp; Competitor web campaigns</p>
+              <p class="card-sub">Catches Finance cancellations, Support P1 bugs, Fulfilment shipments &amp; Competitor web campaigns</p>
             </div>
             <span class="badge red">2 Urgent ($$$)</span>
           </div>

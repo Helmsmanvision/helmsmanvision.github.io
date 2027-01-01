@@ -53,7 +53,7 @@ window.HELMSMAN_SCENARIOS = {
       label: 'CMO / Marketing',
       name: 'Sofie B. — Chief Marketing Officer',
       subtitle: 'One-unit Sales-Marketing pipeline, "8 campaigns / 5 not working" audit & dormant lead rescue',
-      greeting: 'Good morning. Helmsman analyzed all 8 active demand campaigns against actual closed-stage progression: 3 campaigns generate 84% of qualified pipeline, while 5 campaigns show <0.6× ROI and 41 dormant MQLs.',
+      greeting: 'Good morning. Helmsman analysed all 8 active demand campaigns against actual closed-stage progression: 3 campaigns generate 84% of qualified pipeline, while 5 campaigns show <0.6× ROI and 41 dormant MQLs.',
       checklistTitle: 'Marketing ↔ Sales Alignment ("One Unit" Weekly Sync)',
       checklist: [
         { id: 'k1', title: 'Pause 5 underperforming campaigns & reallocate £142k to Nordic Executive Roundtables', sub: 'Projected +£3.8M weighted pipeline lift over 8 weeks', done: false },
@@ -92,7 +92,7 @@ window.HELMSMAN_SCENARIOS = {
       ruleTag: 'Rowland #2 • Top-Quartile Flight Risk (GDPR-Safe)',
       impact: '£10.46M Pipeline Retention',
       title: 'Top-quartile performer (Sales Rep 803) shows disengagement & manager-drag cluster',
-      body: 'Sales Rep 803 holds £10.46M open pipeline and consistently hits quota, but subordinate behavioral signals (zero manager co-visits in 60 days, 40% drop in internal collaboration, 2 peers in same pod showing identical drag) indicate flight risk. Replacing an enterprise rep costs ~£185k + 9 months ramp; reassigning line manager costs near zero.',
+      body: 'Sales Rep 803 holds £10.46M open pipeline and consistently hits quota, but subordinate behavioural signals (zero manager co-visits in 60 days, 40% drop in internal collaboration, 2 peers in same pod showing identical drag) indicate flight risk. Replacing an enterprise rep costs ~£185k + 9 months ramp; reassigning line manager costs near zero.',
       evidence: [
         { src: 'CRM Portfolio', ref: 'Sales Rep 803 • £10.46M Open' },
         { src: 'Drive vs Drag', ref: 'Drag Score 78/100 (Pod Cluster)' },
@@ -102,7 +102,7 @@ window.HELMSMAN_SCENARIOS = {
       optionB: 'Monitor 14 More Days',
       draftSubject: 'Confidential: Executive Check-In & Territory Support',
       draftTo: 'Sales Rep 803 (CC: HR Business Partner — Review Only)',
-      draftBody: `Hi,\n\nI wanted to personally recognize the quality of pipeline you've built this quarter (£10.46M across Global Accts) and schedule a 20-minute 1:1 next Tuesday.\n\nWe're reviewing how we deploy senior executive sponsorship and coaching support across strategic accounts, and I want your candid perspective on what friction we can remove for you this quarter.\n\nBest,\nJørgen`
+      draftBody: `Hi,\n\nI wanted to personally recognise the quality of pipeline you've built this quarter (£10.46M across Global Accts) and schedule a 20-minute 1:1 next Tuesday.\n\nWe're reviewing how we deploy senior executive sponsorship and coaching support across strategic accounts, and I want your candid perspective on what friction we can remove for you this quarter.\n\nBest,\nJørgen`
     },
     {
       id: 'act-rep-1',
@@ -140,7 +140,7 @@ window.HELMSMAN_SCENARIOS = {
       optionB: 'Keep Rep Solo Follow-up',
       draftSubject: 'Executive Co-Visit & TCO Counter-Play: Account 2899 (£2.49M)',
       draftTo: 'Sales Rep 910 (DACH Enterprise)',
-      draftBody: `Hi,\n\nHelmsman flagged Opportunity 7772 (Account 2899, £2.49M) has been idle in Influence & Develop for 28 days, coinciding with Competitor X's 20% migration discount campaign in DACH.\n\nLet's co-visit next week with our 3-year Total Cost of Ownership comparison (showing how we beat their discount in Year 2 via automation savings). I've attached the battlecard and queued a 5-min Skills Gym price-defense drill if you want to warm up first.\n\nBest,\nHenrik`
+      draftBody: `Hi,\n\nHelmsman flagged Opportunity 7772 (Account 2899, £2.49M) has been idle in Influence & Develop for 28 days, coinciding with Competitor X's 20% migration discount campaign in DACH.\n\nLet's co-visit next week with our 3-year Total Cost of Ownership comparison (showing how we beat their discount in Year 2 via automation savings). I've attached the battlecard and queued a 5-min Skills Gym price-defence drill if you want to warm up first.\n\nBest,\nHenrik`
     },
     {
       id: 'act-cmo-1',
@@ -168,7 +168,7 @@ window.HELMSMAN_SCENARIOS = {
       ruleTag: 'Rule #14 • Good News & Praise Cadence',
       impact: '+£1.12M Momentum',
       title: 'Good News: Sales Rep 136 advanced Opportunity 7849 (£1.12M) to Negotiate to Win',
-      body: 'Sales Rep 136 compressed cycle time by 34% by bringing Presales + Customer Success in early (matching top-decile winning habit). Last leadership recognition was 41 days ago — sending a tailored praise note reinforces winning behavior across the floor.',
+      body: 'Sales Rep 136 compressed cycle time by 34% by bringing Presales + Customer Success in early (matching top-decile winning habit). Last leadership recognition was 41 days ago — sending a tailored praise note reinforces winning behaviour across the floor.',
       evidence: [
         { src: 'CRM Milestone', ref: 'Opp 7849 • £1.12M -> Negotiate to Win' },
         { src: 'Habit Pattern', ref: 'Early Presales teaming (+34% velocity)' },
@@ -238,7 +238,7 @@ window.HELMSMAN_SCENARIOS = {
       region: 'DACH and Eastern Europe',
       value: 2620000,
       classification: 'PAIN',
-      tag: 'Save Money • Margin Defense',
+      tag: 'Save Money • Margin Defence',
       confidence: 85,
       sparkline: [50, 48, 52, 59, 65, 72, 77],
       headline: 'Competitor X offering 20% migration rebate; internal IT seeking consolidation of 4 legacy tools.',
@@ -271,7 +271,7 @@ window.HELMSMAN_SCENARIOS = {
     { rule: 'Rule #15', dept: 'Finance / Legal', severity: 'red', score: '$$$ (94/100)', account: 'Account 12269', msg: 'Renewal break-clause inquiry sent to Finance while £2.31M expansion sits in Negotiate to Win.' },
     { rule: 'Rule #17', dept: 'Engineering / Support', severity: 'red', score: '$$$ (89/100)', account: 'Account 12269', msg: 'P1 integration bug #4812 logged 18h ago — Support & Dev aware, Sales NOT notified in CRM.' },
     { rule: 'Rule #18', dept: 'Competitive Web Radar', severity: 'amber', score: '$$ (82/100)', account: 'Account 2899', msg: 'Competitor X launched 20% DACH migration rebate targeting active BU 2 prospects.' },
-    { rule: 'Rule #12', dept: 'Fulfillment / Ops', severity: 'green', score: '+$$ (78/100)', account: 'Account 11074', msg: 'New software module provisioned 48h ago — optimal window for expansion check-in call.' },
+    { rule: 'Rule #12', dept: 'Fulfilment / Ops', severity: 'green', score: '+$$ (78/100)', account: 'Account 11074', msg: 'New software module provisioned 48h ago — optimal window for expansion check-in call.' },
     { rule: 'Rule #16', dept: 'Customer Success', severity: 'amber', score: '$$ (84/100)', account: 'Account 9465', msg: 'Account deselected BU 2 Support add-on; cross-team alert sent to AE, CS & Technical Lead.' }
   ],
 
@@ -356,7 +356,7 @@ window.HELMSMAN_SCENARIOS = {
       challengerType: 'The Skeptic (Mobilizer)',
       neuroFocus: 'Loss Aversion & Value Anchoring',
       blackSwanEvent: '⚡ BLACK SWAN INJECTED: Anders just received a board Slack message ordering an immediate 15% capex freeze across Q4 IT contracts — AND mentions P1 Bug #4812.',
-      opening: 'Look, Mads — your team showed a nice demo last month, but we just locked Q4 budgets. Unless you take 25% off the £2.31M license fee right now, I\'m pushing this to next fiscal year. Also, my VP of IT tells me there\'s an open P1 bug on your connector?',
+      opening: 'Look, Mads — your team showed a nice demo last month, but we just locked Q4 budgets. Unless you take 25% off the £2.31M licence fee right now, I\'m pushing this to next fiscal year. Also, my VP of IT tells me there\'s an open P1 bug on your connector?',
       turns: [
         {
           options: [
@@ -410,7 +410,7 @@ window.HELMSMAN_SCENARIOS = {
     },
     {
       id: 'dach-blocker',
-      title: 'Opp 7772 (£2.49M) — Competitor 20% Rebate Defense',
+      title: 'Opp 7772 (£2.49M) — Competitor 20% Rebate Defence',
       role: 'Enterprise Sales',
       dealRef: 'Account 2899 • DACH • £2.49M',
       personaName: 'Dr. Claudia Weber — VP Procurement',
@@ -424,7 +424,7 @@ window.HELMSMAN_SCENARIOS = {
             {
               key: 'A',
               style: 'Augment-Not-Replace TCO Reframe (Optimal)',
-              text: 'Dr. Weber, congratulations to Thomas — and that actually makes risk minimization your #1 priority. Competitor X\'s 20% rebate requires a 9-month CRM migration that stalls your team during a leadership transition. Helmsman augments your existing Salesforce & M365 in 14 days with zero migration risk — saving €410k in Year-1 implementation overhead.',
+              text: 'Dr. Weber, congratulations to Thomas — and that actually makes risk minimisation your #1 priority. Competitor X\'s 20% rebate requires a 9-month CRM migration that stalls your team during a leadership transition. Helmsman augments your existing Salesforce & M365 in 14 days with zero migration risk — saving €410k in Year-1 implementation overhead.',
               deltas: { empathy: 11, confidence: 14, listening: 12, tension: 12 },
               coach: 'Strong Blocker handling: turns the champion exit + competitor rebate into proof of why zero-rip-and-replace augmentation is safer.',
               reply: 'Interesting — I had not factored the 9-month migration cost into Competitor X\'s rebate. Show me the 14-day EU Azure security & GDPR compliance architecture with our CISO on Thursday.'
@@ -500,7 +500,7 @@ window.HELMSMAN_SCENARIOS = {
       tab: 'cockpit',
       persona: 'rep',
       title: 'Step 2 of 6 — Kill Passive Dashboards: Forced Binary HITL Actions',
-      desc: 'Switch personas in one click (now viewing as Sales Rep). Instead of passive charts, Helmsman synthesizes CRM + Support + Finance into ready-to-send drafts with exact evidence citations — catching a P1 Bug & Finance break-clause email before a £2.31M negotiation call. Click "Review & Approve Draft" to test the HITL audit loop.'
+      desc: 'Switch personas in one click (now viewing as Sales Rep). Instead of passive charts, Helmsman synthesises CRM + Support + Finance into ready-to-send drafts with exact evidence citations — catching a P1 Bug & Finance break-clause email before a £2.31M negotiation call. Click "Review & Approve Draft" to test the HITL audit loop.'
     },
     {
       tab: 'intelligence',

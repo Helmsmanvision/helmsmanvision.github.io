@@ -598,7 +598,7 @@
       } else if (counts.gainPct >= 55) {
         guidance.textContent = "Buyer environment skews Gain-driven (" + counts.gainPct + "%) — lead with growth acceleration, expansion grants, and executive board KPI upside.";
       } else {
-        guidance.textContent = "Balanced Pain & Gain signal mix — pair downside risk defense for Finance with strategic growth upside for executive sponsors.";
+        guidance.textContent = "Balanced Pain & Gain signal mix — pair downside risk defence for Finance with strategic growth upside for executive sponsors.";
       }
     }
 
