@@ -1,16 +1,32 @@
 /* ============================================================================
  * Helmsman Vision — vr-scene.js
  * Zero-dependency Interactive 3D Executive Boardroom (Canvas 3D Projection)
- * + Real WebXR (navigator.xr) Immersive-VR Stereoscopic WebGL Session Helper
+ *   - 6 Live Character Moods (Facial Micro-Expressions, Gaze, Posture, Aura)
+ *   - 4 Visual Avatar Silhouettes (Executive Formal, Tech Architect,
+ *     Boardroom Chair, Nordic Pragmatist)
+ *   - Live 3D Boardroom Nameplate & Reaction Cue Banner above Avatar
+ *   - Live Outside Incident / Black Swan Shock FX + Camera Shake
+ *   - Real WebXR (navigator.xr) Immersive-VR Stereoscopic WebGL Session Helper
  * ============================================================================ */
 (function (global) {
   "use strict";
 
   var MOOD_PALETTES = {
     cyan: { hex: "#00b8c8", bright: "#40c8e0", rgb: [0, 184, 200], label: "Calm Cyan" },
-    amber: { hex: "#f59e0b", bright: "#fbbf24", rgb: [245, 158, 11], label: "Tense Amber" },
-    red: { hex: "#ef4444", bright: "#f87171", rgb: [239, 68, 68], label: "Skeptical Red" },
-    green: { hex: "#10b981", bright: "#34d399", rgb: [16, 185, 129], label: "Aligned Green" }
+    amber: { hex: "#f59e0b", bright: "#fbbf24", rgb: [245, 158, 11], label: "Sceptical Amber" },
+    orange: { hex: "#f97316", bright: "#fb923c", rgb: [249, 115, 22], label: "Impatient Orange" },
+    red: { hex: "#ef4444", bright: "#f87171", rgb: [239, 68, 68], label: "Defensive Red" },
+    violet: { hex: "#8b5cf6", bright: "#a78bfa", rgb: [139, 92, 246], label: "Distracted Violet" },
+    green: { hex: "#10b981", bright: "#34d399", rgb: [16, 185, 129], label: "Enthusiastic Green" }
+  };
+
+  var CHARACTER_MOOD_MAP = {
+    calm: { palette: "cyan", label: "Calm" },
+    sceptical: { palette: "amber", label: "Sceptical" },
+    impatient: { palette: "orange", label: "Impatient" },
+    defensive: { palette: "red", label: "Defensive" },
+    distracted: { palette: "violet", label: "Distracted" },
+    enthusiastic: { palette: "green", label: "Enthusiastic" }
   };
 
   var EASI_HEX = {
@@ -28,7 +44,10 @@
     return a + (b - a) * t;
   }
 
-  function computeMoodKey(trust, tension) {
+  function computeMoodKey(trust, tension, characterMood) {
+    if (characterMood && CHARACTER_MOOD_MAP[characterMood]) {
+      return CHARACTER_MOOD_MAP[characterMood].palette;
+    }
     if (tension >= 72 || trust <= 30) return "red";
     if (trust >= 70 && tension <= 45) return "green";
     if (tension >= 52 || trust <= 46) return "amber";
@@ -47,9 +66,15 @@
       theme: "dark",
       trust: 54,
       tension: 42,
-      moodKey: "cyan",
+      moodKey: "amber",
+      characterMood: "sceptical",
+      characterName: "Henrik Dalgaard",
+      characterRole: "Group CFO",
       buyerEasi: "blue",
-      buyerArchetype: "Blocker",
+      buyerArchetype: "The Sceptic",
+      avatarStyle: "nordic_pragmatist",
+      reactionCue: "Furrows brow & leans back",
+      reactionPulse: 0,
       dealBand: "£1.5M–£2.0M",
       stage: "Solution Proposed",
       distribution: "weibull",
@@ -74,8 +99,8 @@
       lastY: 0
     };
 
-    // Smoothly interpolated RGB aura
-    this.currentRgb = [0, 184, 200];
+    // Smoothly interpolated RGB aura & expression state
+    this.currentRgb = [245, 158, 11];
     this.time = 0;
     this.rafId = null;
     this.lastFrameTs = 0;
@@ -141,22 +166,36 @@
 
   HelmsmanVRScene.prototype.updateState = function (patch) {
     if (!patch) return;
+    var prevCue = this.state.reactionCue;
+    var prevMood = this.state.characterMood;
     for (var k in patch) {
       if (Object.prototype.hasOwnProperty.call(patch, k)) {
         this.state[k] = patch[k];
       }
     }
-    this.state.moodKey = computeMoodKey(this.state.trust, this.state.tension);
+    if ((patch.reactionCue && patch.reactionCue !== prevCue) || (patch.characterMood && patch.characterMood !== prevMood)) {
+      this.state.reactionPulse = 1.6;
+    }
+    this.state.moodKey = computeMoodKey(this.state.trust, this.state.tension, this.state.characterMood);
   };
 
   HelmsmanVRScene.prototype.getMoodInfo = function () {
-    return MOOD_PALETTES[this.state.moodKey] || MOOD_PALETTES.cyan;
+    var pal = MOOD_PALETTES[this.state.moodKey] || MOOD_PALETTES.cyan;
+    var cm = CHARACTER_MOOD_MAP[this.state.characterMood];
+    return {
+      hex: pal.hex,
+      bright: pal.bright,
+      rgb: pal.rgb,
+      label: cm ? cm.label : pal.label,
+      paletteKey: this.state.moodKey
+    };
   };
 
   HelmsmanVRScene.prototype.triggerCurveballShock = function (label) {
-    this.state.shockTimer = 2.6;
+    this.state.shockTimer = 3.2;
     this.state.shockLabel = label || "BLACK SWAN SHOCK";
-    this.state.moodKey = computeMoodKey(this.state.trust, Math.max(this.state.tension, 76));
+    this.state.reactionPulse = 2.0;
+    this.state.moodKey = computeMoodKey(this.state.trust, Math.max(this.state.tension, 76), this.state.characterMood);
   };
 
   HelmsmanVRScene.prototype.setAutoOrbit = function (enabled) {
@@ -218,7 +257,6 @@
       self.cam.targetZoom = clamp(self.cam.targetZoom + delta, 0.78, 1.38);
     }, { passive: false });
 
-    // Touch fallback for older mobile browsers without PointerEvents
     el.addEventListener("touchstart", function (e) {
       var p = getPos(e);
       self.cam.dragging = true;
@@ -251,10 +289,13 @@
     if (this.state.shockTimer > 0) {
       this.state.shockTimer = Math.max(0, this.state.shockTimer - dt);
     }
+    if (this.state.reactionPulse > 0) {
+      this.state.reactionPulse = Math.max(0, this.state.reactionPulse - dt);
+    }
 
     if (this.cam.autoOrbit && !this.cam.dragging) {
-      this.cam.targetYaw = Math.sin(this.time * 0.28) * 0.26;
-      this.cam.targetPitch = 0.08 + Math.sin(this.time * 0.19) * 0.03;
+      this.cam.targetYaw = Math.sin(this.time * 0.25) * 0.22;
+      this.cam.targetPitch = 0.08 + Math.sin(this.time * 0.17) * 0.025;
     }
 
     var smooth = Math.min(1, dt * 6.5);
@@ -262,12 +303,12 @@
     this.cam.pitch = lerp(this.cam.pitch, this.cam.targetPitch, smooth);
     this.cam.zoom = lerp(this.cam.zoom, this.cam.targetZoom, smooth);
 
-    var targetPalette = this.state.shockTimer > 0
+    var targetPalette = this.state.shockTimer > 0.6
       ? MOOD_PALETTES.red
       : (MOOD_PALETTES[this.state.moodKey] || MOOD_PALETTES.cyan);
 
     for (var i = 0; i < 3; i++) {
-      this.currentRgb[i] = lerp(this.currentRgb[i], targetPalette.rgb[i], Math.min(1, dt * 4.5));
+      this.currentRgb[i] = lerp(this.currentRgb[i], targetPalette.rgb[i], Math.min(1, dt * 5.2));
     }
 
     for (var m = 0; m < this.motes.length; m++) {
@@ -277,7 +318,6 @@
   };
 
   HelmsmanVRScene.prototype._project = function (x, y, z) {
-    // Rotate around pivot at (0, 0, 4.2) for natural 360-degree boardroom orbit
     var pivotZ = 4.2;
     var rx = x;
     var rz = z - pivotZ;
@@ -292,11 +332,10 @@
     var y2 = y * cosP - z1 * sinP;
     var z2 = y * sinP + z1 * cosP + pivotZ;
 
-    // Camera micro-shake during curveball shock
     var shakeX = 0;
     var shakeY = 0;
-    if (this.state.shockTimer > 1.7) {
-      var intensity = (this.state.shockTimer - 1.7) * 9;
+    if (this.state.shockTimer > 2.2) {
+      var intensity = (this.state.shockTimer - 2.2) * 10;
       shakeX = Math.sin(this.time * 58) * intensity;
       shakeY = Math.cos(this.time * 63) * intensity * 0.6;
     }
@@ -347,15 +386,23 @@
 
     // Radial mood ambiance behind panoramic glass
     var centerProj = this._project(0, 0.5, 5.2);
-    var glowR = Math.max(w, h) * 0.52;
+    var glowR = Math.max(w, h) * 0.54;
     var radGrad = ctx.createRadialGradient(centerProj.x, centerProj.y, 12, centerProj.x, centerProj.y, glowR);
-    radGrad.addColorStop(0, this._rgba(isLight ? 0.22 : 0.28));
-    radGrad.addColorStop(0.55, this._rgba(isLight ? 0.06 : 0.09));
+    radGrad.addColorStop(0, this._rgba(isLight ? 0.24 : 0.30));
+    radGrad.addColorStop(0.55, this._rgba(isLight ? 0.06 : 0.10));
     radGrad.addColorStop(1, "rgba(0,0,0,0)");
     ctx.fillStyle = radGrad;
     ctx.fillRect(0, 0, w, h);
 
-    // 2. 3D Panoramic Executive Window + Harbor Horizon Skyline
+    // Shock edge vignette flash
+    if (this.state.shockTimer > 0) {
+      var flashAlpha = Math.min(0.28, (this.state.shockTimer / 3.2) * 0.35 * (0.65 + 0.35 * Math.sin(this.time * 14)));
+      ctx.strokeStyle = "rgba(239, 68, 68, " + flashAlpha + ")";
+      ctx.lineWidth = 14;
+      ctx.strokeRect(0, 0, w, h);
+    }
+
+    // 2. 3D Panoramic Executive Window + Harbour Horizon Skyline
     this._drawBoardroomArchitecture(ctx, isLight);
 
     // 3. Ambient 3D Spatial Data Motes
@@ -364,10 +411,10 @@
     // 4. Spatial Aura Halo & Animated 3D Buyer Avatar (behind conference table)
     this._drawBuyerAvatar(ctx, isLight);
 
-    // 5. 3D Executive Glass Conference Table + Holographic Deal Ring & Outlier Curve
+    // 5. 3D Executive Glass Conference Table + Holographic Deal Ring & Nameplate
     this._drawExecutiveTable(ctx, isLight);
 
-    // 6. Active Shock Alert Banner in 3D Space
+    // 6. Active Shock / Outside Incident Alert Banner in 3D Space
     if (this.state.shockTimer > 0) {
       this._drawShockBanner(ctx);
     }
@@ -418,7 +465,7 @@
     ctx.lineWidth = 1.5;
     ctx.stroke();
 
-    // Window Mullions & Distant Nordic Harbor Skyline Silhouettes
+    // Distant Nordic Harbour Skyline Silhouettes
     var skylineHeights = [0.4, 0.75, 0.55, 1.05, 0.85, 0.48, 0.92, 0.66, 0.42];
     for (var s = 0; s < skylineHeights.length; s++) {
       var sx = -4.2 + s * 1.0;
@@ -436,7 +483,7 @@
       ctx.fill();
     }
 
-    // Side Glass Columns (left & right)
+    // Side Glass Columns
     var cols = [-4.6, -2.5, 2.5, 4.6];
     for (var c = 0; c < cols.length; c++) {
       var cx = cols[c];
@@ -476,27 +523,51 @@
   };
 
   HelmsmanVRScene.prototype._drawBuyerAvatar = function (ctx, isLight) {
-    var trust = this.state.trust;
+    var cMood = this.state.characterMood || "calm";
+    var style = this.state.avatarStyle || "executive_formal";
     var tension = this.state.tension;
-    var mood = this.state.moodKey;
 
-    // Posture shifts dynamically with trust & tension
-    // High tension -> leans forward slightly & shoulders tighten; Skeptical -> leans back guarded
-    var breath = Math.sin(this.time * 2.3) * 0.025;
-    var leanZ = tension >= 65 ? -0.22 : (trust <= 38 ? 0.24 : 0);
-    var headTilt = mood === "red" ? 0.06 : (mood === "green" ? -0.02 : Math.sin(this.time * 0.9) * 0.025);
-    var baseZ = 4.95 + leanZ;
+    // Mood-driven breathing, agitation, posture lean & head tilt/nod
+    var breathSpeed = cMood === "impatient" ? 4.8 : (cMood === "defensive" ? 3.8 : (cMood === "enthusiastic" ? 3.0 : 2.1));
+    var breathAmp = cMood === "impatient" ? 0.038 : 0.024;
+    var breath = Math.sin(this.time * breathSpeed) * breathAmp;
 
+    var leanZ = 0;
+    var headOffsetX = 0;
+    var headOffsetY = 0;
+    if (cMood === "enthusiastic") {
+      leanZ = -0.26; // leans forward engaged
+      headOffsetY = Math.sin(this.time * 4.2) * 0.03; // affirmative nod
+    } else if (cMood === "sceptical") {
+      leanZ = 0.24; // leans back assessing
+      headOffsetX = 0.075; // tilted analytical head
+    } else if (cMood === "defensive") {
+      leanZ = 0.28; // pulls back guarded
+      headOffsetX = -0.04;
+    } else if (cMood === "impatient") {
+      leanZ = -0.14;
+      headOffsetX = Math.sin(this.time * 2.4) * 0.055; // restless fidget
+      headOffsetY = Math.sin(this.time * 5.6) * 0.014;
+    } else if (cMood === "distracted") {
+      leanZ = 0.14;
+      headOffsetX = 0.11 + Math.sin(this.time * 1.1) * 0.04; // looking off-axis
+      headOffsetY = -0.04;
+    } else {
+      headOffsetX = Math.sin(this.time * 0.85) * 0.02;
+    }
+
+    var baseZ = 4.92 + leanZ;
     var chestP = this._project(0, 0.02 + breath, baseZ);
-    var headP = this._project(headTilt, 0.86 + breath * 1.2, baseZ - 0.05);
+    var headP = this._project(headOffsetX, 0.86 + breath * 1.2 + headOffsetY, baseZ - 0.05);
     var s = headP.scale;
 
     // Spatial Aura Halo behind buyer
-    var pulse = 1 + Math.sin(this.time * (tension >= 60 ? 5.2 : 2.1)) * 0.06;
-    var auraRadius = s * 0.82 * pulse;
+    var pulseSpeed = (cMood === "defensive" || cMood === "impatient" || tension >= 65) ? 5.2 : 2.1;
+    var pulse = 1 + Math.sin(this.time * pulseSpeed) * 0.065;
+    var auraRadius = s * 0.86 * pulse;
     var auraGrad = ctx.createRadialGradient(headP.x, headP.y + s * 0.15, s * 0.1, headP.x, headP.y + s * 0.15, auraRadius);
-    auraGrad.addColorStop(0, this._rgba(0.46));
-    auraGrad.addColorStop(0.55, this._rgba(0.16));
+    auraGrad.addColorStop(0, this._rgba(0.48));
+    auraGrad.addColorStop(0.55, this._rgba(0.17));
     auraGrad.addColorStop(1, "rgba(0,0,0,0)");
     ctx.fillStyle = auraGrad;
     ctx.beginPath();
@@ -504,17 +575,18 @@
     ctx.fill();
 
     // Spatial Concentric Ring around Avatar
-    ctx.strokeStyle = this._rgba(0.52);
+    ctx.strokeStyle = this._rgba(0.55);
     ctx.lineWidth = 1.6;
     ctx.beginPath();
     ctx.arc(headP.x, headP.y + s * 0.08, s * 0.56 * pulse, 0, Math.PI * 2);
     ctx.stroke();
 
     // Executive Chair Backrest Silhouette
-    var chL = this._project(-0.62, 1.05, baseZ + 0.35);
-    var chR = this._project(0.62, 1.05, baseZ + 0.35);
-    var chBL = this._project(-0.56, -0.65, baseZ + 0.35);
-    var chBR = this._project(0.56, -0.65, baseZ + 0.35);
+    var chW = style === "boardroom_chair" ? 0.72 : 0.60;
+    var chL = this._project(-chW, 1.08, baseZ + 0.35);
+    var chR = this._project(chW, 1.08, baseZ + 0.35);
+    var chBL = this._project(-chW + 0.06, -0.65, baseZ + 0.35);
+    var chBR = this._project(chW - 0.06, -0.65, baseZ + 0.35);
     ctx.fillStyle = isLight ? "rgba(15,23,42,0.18)" : "rgba(15,23,42,0.72)";
     ctx.strokeStyle = this._rgba(0.32);
     ctx.lineWidth = 1.4;
@@ -527,54 +599,143 @@
     ctx.fill();
     ctx.stroke();
 
-    // Tailored Executive Torso & Shoulders
-    var shW = s * (tension >= 65 ? 0.54 : 0.60);
-    var torsoH = s * 0.85;
-    ctx.fillStyle = isLight ? "#1e293b" : "#0e2238";
-    ctx.strokeStyle = this._rgba(0.55);
+    // ---- 4 DISTINCT AVATAR VISUAL SILHOUETTES ----
+    var shMult = style === "boardroom_chair" ? 0.66 : (style === "tech_architect" ? 0.54 : (style === "nordic_pragmatist" ? 0.58 : 0.61));
+    if (cMood === "defensive") shMult -= 0.05;
+    var shW = s * shMult;
+    var torsoH = s * 0.86;
+
+    // Suit / Jacket Colour by Avatar Style
+    var jacketFill;
+    if (style === "tech_architect") {
+      jacketFill = isLight ? "#0f172a" : "#0b1a2d";
+    } else if (style === "boardroom_chair") {
+      jacketFill = isLight ? "#1e293b" : "#112036";
+    } else if (style === "nordic_pragmatist") {
+      jacketFill = isLight ? "#334155" : "#162c42";
+    } else {
+      jacketFill = isLight ? "#1e293b" : "#0e2238";
+    }
+
+    ctx.fillStyle = jacketFill;
+    ctx.strokeStyle = this._rgba(0.6);
     ctx.lineWidth = 2;
     ctx.beginPath();
     ctx.moveTo(chestP.x - shW, chestP.y + torsoH * 0.55);
-    ctx.quadraticCurveTo(chestP.x - shW * 0.96, chestP.y - torsoH * 0.38, chestP.x - s * 0.16, chestP.y - torsoH * 0.45);
+    ctx.quadraticCurveTo(chestP.x - shW * 0.96, chestP.y - torsoH * 0.39, chestP.x - s * 0.16, chestP.y - torsoH * 0.45);
     ctx.lineTo(chestP.x + s * 0.16, chestP.y - torsoH * 0.45);
-    ctx.quadraticCurveTo(chestP.x + shW * 0.96, chestP.y - torsoH * 0.38, chestP.x + shW, chestP.y + torsoH * 0.55);
+    ctx.quadraticCurveTo(chestP.x + shW * 0.96, chestP.y - torsoH * 0.39, chestP.x + shW, chestP.y + torsoH * 0.55);
     ctx.closePath();
     ctx.fill();
     ctx.stroke();
 
-    // Crisp Shirt V-Collar & Tie/Lapel Accent
-    ctx.fillStyle = isLight ? "#f8fafc" : "#dbeafe";
-    ctx.beginPath();
-    ctx.moveTo(chestP.x - s * 0.12, chestP.y - torsoH * 0.44);
-    ctx.lineTo(chestP.x + s * 0.12, chestP.y - torsoH * 0.44);
-    ctx.lineTo(chestP.x, chestP.y - torsoH * 0.04);
-    ctx.closePath();
-    ctx.fill();
-
-    // EASI Color Lapel Pin Badge on Buyer Jacket
     var easiColor = EASI_HEX[this.state.buyerEasi] || EASI_HEX.blue;
+
+    // Collar / Neckline Detail per Avatar Style
+    if (style === "tech_architect") {
+      // Sleek dark mock-turtleneck + glowing data strip
+      ctx.fillStyle = isLight ? "#1e293b" : "#07111e";
+      ctx.beginPath();
+      ctx.roundRect ? ctx.roundRect(chestP.x - s * 0.13, chestP.y - torsoH * 0.48, s * 0.26, torsoH * 0.24, 4) : ctx.rect(chestP.x - s * 0.13, chestP.y - torsoH * 0.48, s * 0.26, torsoH * 0.24);
+      ctx.fill();
+      ctx.strokeStyle = this._rgba(0.75);
+      ctx.lineWidth = 1.4;
+      ctx.stroke();
+    } else if (style === "nordic_pragmatist") {
+      // Minimalist open collar over soft slate crew knit
+      ctx.fillStyle = isLight ? "#cbd5e1" : "#1e3a5f";
+      ctx.beginPath();
+      ctx.moveTo(chestP.x - s * 0.15, chestP.y - torsoH * 0.44);
+      ctx.quadraticCurveTo(chestP.x, chestP.y - torsoH * 0.16, chestP.x + s * 0.15, chestP.y - torsoH * 0.44);
+      ctx.closePath();
+      ctx.fill();
+    } else {
+      // Executive Formal & Boardroom Chair: Crisp V-shirt + Tie
+      ctx.fillStyle = isLight ? "#f8fafc" : "#dbeafe";
+      ctx.beginPath();
+      ctx.moveTo(chestP.x - s * 0.13, chestP.y - torsoH * 0.44);
+      ctx.lineTo(chestP.x + s * 0.13, chestP.y - torsoH * 0.44);
+      ctx.lineTo(chestP.x, chestP.y - torsoH * 0.03);
+      ctx.closePath();
+      ctx.fill();
+
+      // Executive Tie tinted with EASI colour
+      ctx.fillStyle = easiColor;
+      ctx.beginPath();
+      ctx.moveTo(chestP.x - s * 0.035, chestP.y - torsoH * 0.41);
+      ctx.lineTo(chestP.x + s * 0.035, chestP.y - torsoH * 0.41);
+      ctx.lineTo(chestP.x + s * 0.048, chestP.y - torsoH * 0.08);
+      ctx.lineTo(chestP.x, chestP.y - torsoH * 0.01);
+      ctx.lineTo(chestP.x - s * 0.048, chestP.y - torsoH * 0.08);
+      ctx.closePath();
+      ctx.fill();
+
+      if (style === "boardroom_chair") {
+        // Double-breasted peaked lapel lines & gold buttons
+        ctx.strokeStyle = "rgba(251, 191, 36, 0.55)";
+        ctx.lineWidth = 1.5;
+        ctx.beginPath();
+        ctx.moveTo(chestP.x - s * 0.24, chestP.y - torsoH * 0.34);
+        ctx.lineTo(chestP.x - s * 0.08, chestP.y + torsoH * 0.06);
+        ctx.moveTo(chestP.x + s * 0.24, chestP.y - torsoH * 0.34);
+        ctx.lineTo(chestP.x + s * 0.08, chestP.y + torsoH * 0.06);
+        ctx.stroke();
+      }
+    }
+
+    // EASI Colour Lapel Pin Badge on Buyer Jacket
     ctx.fillStyle = easiColor;
     ctx.beginPath();
-    ctx.arc(chestP.x + s * 0.21, chestP.y - torsoH * 0.16, Math.max(4, s * 0.045), 0, Math.PI * 2);
+    ctx.arc(chestP.x + s * 0.22, chestP.y - torsoH * 0.16, Math.max(4.5, s * 0.048), 0, Math.PI * 2);
     ctx.fill();
     ctx.strokeStyle = "#ffffff";
-    ctx.lineWidth = 1.2;
+    ctx.lineWidth = 1.4;
     ctx.stroke();
 
-    // Guarded Crossed-Arms Indicator when Skeptical/Tense
-    if (mood === "red" || tension >= 65) {
-      ctx.strokeStyle = this._rgba(0.6);
-      ctx.lineWidth = Math.max(2, s * 0.035);
+    // Defensive Crossed-Arms Posture
+    if (cMood === "defensive") {
+      ctx.strokeStyle = this._rgba(0.78);
+      ctx.lineWidth = Math.max(2.6, s * 0.042);
+      ctx.lineCap = "round";
       ctx.beginPath();
-      ctx.moveTo(chestP.x - shW * 0.65, chestP.y + torsoH * 0.18);
-      ctx.lineTo(chestP.x + shW * 0.45, chestP.y + torsoH * 0.28);
-      ctx.moveTo(chestP.x + shW * 0.65, chestP.y + torsoH * 0.18);
-      ctx.lineTo(chestP.x - shW * 0.45, chestP.y + torsoH * 0.28);
+      ctx.moveTo(chestP.x - shW * 0.68, chestP.y + torsoH * 0.16);
+      ctx.lineTo(chestP.x + shW * 0.48, chestP.y + torsoH * 0.28);
+      ctx.moveTo(chestP.x + shW * 0.68, chestP.y + torsoH * 0.16);
+      ctx.lineTo(chestP.x - shW * 0.48, chestP.y + torsoH * 0.28);
+      ctx.stroke();
+    }
+
+    // Impatient Watch-Glance Cue Indicator near wrist
+    if (cMood === "impatient") {
+      var watchPulse = 0.55 + 0.45 * Math.sin(this.time * 7);
+      var wx = chestP.x - shW * 0.55;
+      var wy = chestP.y + torsoH * 0.28;
+      ctx.fillStyle = "rgba(249, 115, 22, " + watchPulse + ")";
+      ctx.beginPath();
+      ctx.arc(wx, wy, Math.max(5, s * 0.055), 0, Math.PI * 2);
+      ctx.fill();
+      ctx.strokeStyle = "#ffffff";
+      ctx.lineWidth = 1.2;
+      ctx.stroke();
+    }
+
+    // Distracted Glowing Phone Alert Indicator off to side
+    if (cMood === "distracted") {
+      var phoneGlow = 0.5 + 0.5 * Math.sin(this.time * 6.5);
+      var px = chestP.x + shW * 0.68;
+      var py = chestP.y + torsoH * 0.16;
+      ctx.fillStyle = "rgba(167, 139, 250, " + (0.35 + phoneGlow * 0.5) + ")";
+      ctx.strokeStyle = "#ddd6fe";
+      ctx.lineWidth = 1.4;
+      ctx.beginPath();
+      if (ctx.roundRect) ctx.roundRect(px - 8, py - 13, 16, 26, 3);
+      else ctx.rect(px - 8, py - 13, 16, 26);
+      ctx.fill();
       ctx.stroke();
     }
 
     // Neck & Head
-    var headR = s * 0.245;
+    var headR = s * 0.248;
     ctx.fillStyle = isLight ? "#334155" : "#153252";
     ctx.fillRect(headP.x - headR * 0.34, headP.y + headR * 0.72, headR * 0.68, headR * 0.55);
 
@@ -582,49 +743,147 @@
     faceGrad.addColorStop(0, isLight ? "#475569" : "#1e446b");
     faceGrad.addColorStop(1, isLight ? "#1e293b" : "#0b1e34");
     ctx.fillStyle = faceGrad;
-    ctx.strokeStyle = this._rgba(0.85);
+    ctx.strokeStyle = this._rgba(0.88);
     ctx.lineWidth = 2;
     ctx.beginPath();
     ctx.ellipse(headP.x, headP.y, headR * 0.88, headR * 1.04, 0, 0, Math.PI * 2);
     ctx.fill();
     ctx.stroke();
 
-    // Eyes (with natural periodic blink)
-    var blinkPhase = this.time % 4.3;
-    var eyeH = blinkPhase > 4.18 ? 1.2 : Math.max(2.5, headR * 0.14);
+    // Hair / Crown Accent by Avatar Style
+    if (style === "boardroom_chair") {
+      // Distinguished silver-grey executive crown trim
+      ctx.strokeStyle = isLight ? "#94a3b8" : "#cbd5e1";
+      ctx.lineWidth = Math.max(2.5, headR * 0.14);
+      ctx.beginPath();
+      ctx.arc(headP.x, headP.y - headR * 0.1, headR * 0.88, Math.PI * 1.15, Math.PI * 1.85);
+      ctx.stroke();
+    } else if (style === "executive_formal") {
+      ctx.strokeStyle = isLight ? "#0f172a" : "#93c5fd";
+      ctx.lineWidth = Math.max(2, headR * 0.12);
+      ctx.beginPath();
+      ctx.arc(headP.x, headP.y - headR * 0.08, headR * 0.88, Math.PI * 1.18, Math.PI * 1.82);
+      ctx.stroke();
+    }
+
+    // ---- LIVE FACIAL MICRO-EXPRESSIONS (EYES, GAZE, BROWS, MOUTH) ----
+    var blinkPhase = this.time % 4.1;
+    var isBlink = blinkPhase > 3.98;
+    var eyeBaseH = cMood === "enthusiastic" ? headR * 0.165
+      : (cMood === "defensive" || cMood === "sceptical" ? headR * 0.105
+        : (cMood === "impatient" ? headR * 0.12 : headR * 0.14));
+    var eyeH = isBlink ? 1.2 : Math.max(2.2, eyeBaseH);
     var eyeY = headP.y - headR * 0.08;
     var eyeOff = headR * 0.33;
-    ctx.fillStyle = this._rgba(0.95);
+
+    // Gaze shift for Distracted (looks right/down at phone) & Impatient (glances down at watch)
+    var gazeX = 0;
+    var gazeY = 0;
+    if (cMood === "distracted") {
+      gazeX = headR * 0.08 * (0.6 + 0.4 * Math.sin(this.time * 1.6));
+      gazeY = headR * 0.06;
+    } else if (cMood === "impatient") {
+      var glanceCycle = Math.sin(this.time * 2.2);
+      if (glanceCycle > 0.3) {
+        gazeX = -headR * 0.07;
+        gazeY = headR * 0.07;
+      }
+    }
+
+    ctx.fillStyle = this._rgba(0.96);
     ctx.beginPath();
-    ctx.ellipse(headP.x - eyeOff, eyeY, headR * 0.12, eyeH, 0, 0, Math.PI * 2);
-    ctx.ellipse(headP.x + eyeOff, eyeY, headR * 0.12, eyeH, 0, 0, Math.PI * 2);
+    ctx.ellipse(headP.x - eyeOff + gazeX, eyeY + gazeY, headR * 0.125, eyeH, 0, 0, Math.PI * 2);
+    ctx.ellipse(headP.x + eyeOff + gazeX, eyeY + gazeY, headR * 0.125, eyeH, 0, 0, Math.PI * 2);
     ctx.fill();
 
-    // Expressive Eyebrows (furrowed when Red/Amber, relaxed when Cyan/Green)
-    var browTilt = mood === "red" ? 0.16 : (mood === "amber" ? 0.08 : (mood === "green" ? -0.07 : 0));
-    var browY = eyeY - headR * 0.24;
-    ctx.strokeStyle = "#e2e8f0";
-    ctx.lineWidth = Math.max(1.8, headR * 0.08);
+    // Spectacles for Tech Architect & Boardroom Chair
+    if (style === "tech_architect" || style === "boardroom_chair") {
+      ctx.strokeStyle = style === "boardroom_chair" ? "#fbbf24" : "#93c5fd";
+      ctx.lineWidth = 1.5;
+      var gw = headR * 0.34;
+      var gh = headR * 0.22;
+      ctx.strokeRect(headP.x - eyeOff - gw / 2, eyeY - gh / 2, gw, gh);
+      ctx.strokeRect(headP.x + eyeOff - gw / 2, eyeY - gh / 2, gw, gh);
+      ctx.beginPath();
+      ctx.moveTo(headP.x - eyeOff + gw / 2, eyeY);
+      ctx.lineTo(headP.x + eyeOff - gw / 2, eyeY);
+      ctx.stroke();
+    }
+
+    // Expressive Eyebrows (6 distinct mood configurations!)
+    var browY = eyeY - headR * 0.25;
+    ctx.strokeStyle = "#f1f5f9";
+    ctx.lineWidth = Math.max(2, headR * 0.088);
     ctx.lineCap = "round";
     ctx.beginPath();
-    ctx.moveTo(headP.x - eyeOff - headR * 0.16, browY - headR * browTilt);
-    ctx.lineTo(headP.x - eyeOff + headR * 0.16, browY + headR * browTilt);
-    ctx.moveTo(headP.x + eyeOff - headR * 0.16, browY + headR * browTilt);
-    ctx.lineTo(headP.x + eyeOff + headR * 0.16, browY - headR * browTilt);
+    if (cMood === "defensive") {
+      // Deep angry V-furrow
+      ctx.moveTo(headP.x - eyeOff - headR * 0.17, browY - headR * 0.13);
+      ctx.lineTo(headP.x - eyeOff + headR * 0.17, browY + headR * 0.15);
+      ctx.moveTo(headP.x + eyeOff - headR * 0.17, browY + headR * 0.15);
+      ctx.lineTo(headP.x + eyeOff + headR * 0.17, browY - headR * 0.13);
+    } else if (cMood === "sceptical") {
+      // Asymmetric raised right brow + furrowed left brow
+      ctx.moveTo(headP.x - eyeOff - headR * 0.17, browY - headR * 0.02);
+      ctx.lineTo(headP.x - eyeOff + headR * 0.17, browY + headR * 0.10);
+      ctx.moveTo(headP.x + eyeOff - headR * 0.17, browY - headR * 0.08);
+      ctx.quadraticCurveTo(headP.x + eyeOff, browY - headR * 0.20, headP.x + eyeOff + headR * 0.17, browY - headR * 0.04);
+    } else if (cMood === "impatient") {
+      // Tense lowered flat furrow
+      ctx.moveTo(headP.x - eyeOff - headR * 0.17, browY + headR * 0.02);
+      ctx.lineTo(headP.x - eyeOff + headR * 0.17, browY + headR * 0.11);
+      ctx.moveTo(headP.x + eyeOff - headR * 0.17, browY + headR * 0.11);
+      ctx.lineTo(headP.x + eyeOff + headR * 0.17, browY + headR * 0.02);
+    } else if (cMood === "enthusiastic") {
+      // High open arched brows
+      ctx.moveTo(headP.x - eyeOff - headR * 0.17, browY - headR * 0.04);
+      ctx.quadraticCurveTo(headP.x - eyeOff, browY - headR * 0.18, headP.x - eyeOff + headR * 0.17, browY - headR * 0.06);
+      ctx.moveTo(headP.x + eyeOff - headR * 0.17, browY - headR * 0.06);
+      ctx.quadraticCurveTo(headP.x + eyeOff, browY - headR * 0.18, headP.x + eyeOff + headR * 0.17, browY - headR * 0.04);
+    } else if (cMood === "distracted") {
+      // Slight tilted neutral brows
+      ctx.moveTo(headP.x - eyeOff - headR * 0.16, browY - headR * 0.04);
+      ctx.lineTo(headP.x - eyeOff + headR * 0.16, browY - headR * 0.01);
+      ctx.moveTo(headP.x + eyeOff - headR * 0.16, browY - headR * 0.05);
+      ctx.lineTo(headP.x + eyeOff + headR * 0.16, browY - headR * 0.08);
+    } else {
+      // Calm composed brows
+      ctx.moveTo(headP.x - eyeOff - headR * 0.16, browY);
+      ctx.lineTo(headP.x - eyeOff + headR * 0.16, browY);
+      ctx.moveTo(headP.x + eyeOff - headR * 0.16, browY);
+      ctx.lineTo(headP.x + eyeOff + headR * 0.16, browY);
+    }
     ctx.stroke();
 
     // Expressive Mouth / Lip-sync Speech Wave
     var mouthY = headP.y + headR * 0.42;
-    ctx.strokeStyle = this._rgba(0.95);
-    ctx.lineWidth = Math.max(2, headR * 0.075);
+    ctx.strokeStyle = this._rgba(0.96);
+    ctx.lineWidth = Math.max(2.1, headR * 0.08);
     ctx.beginPath();
     if (this.state.speaking) {
-      var amp = (0.06 + Math.abs(Math.sin(this.time * 16)) * 0.12) * headR;
+      var amp = (0.06 + Math.abs(Math.sin(this.time * 16)) * 0.13) * headR;
       ctx.ellipse(headP.x, mouthY, headR * 0.22, Math.max(2, amp), 0, 0, Math.PI * 2);
+    } else if (cMood === "enthusiastic") {
+      ctx.moveTo(headP.x - headR * 0.28, mouthY - headR * 0.02);
+      ctx.quadraticCurveTo(headP.x, mouthY + headR * 0.24, headP.x + headR * 0.28, mouthY - headR * 0.02);
+    } else if (cMood === "defensive") {
+      ctx.moveTo(headP.x - headR * 0.25, mouthY + headR * 0.07);
+      ctx.quadraticCurveTo(headP.x, mouthY - headR * 0.17, headP.x + headR * 0.25, mouthY + headR * 0.07);
+    } else if (cMood === "sceptical") {
+      // Slight crooked sceptical line
+      ctx.moveTo(headP.x - headR * 0.24, mouthY + headR * 0.04);
+      ctx.quadraticCurveTo(headP.x, mouthY - headR * 0.04, headP.x + headR * 0.24, mouthY - headR * 0.07);
+    } else if (cMood === "impatient") {
+      // Tight compressed horizontal line
+      ctx.moveTo(headP.x - headR * 0.20, mouthY);
+      ctx.lineTo(headP.x + headR * 0.20, mouthY);
+    } else if (cMood === "distracted") {
+      ctx.moveTo(headP.x - headR * 0.16, mouthY + headR * 0.02);
+      ctx.quadraticCurveTo(headP.x, mouthY + headR * 0.05, headP.x + headR * 0.16, mouthY);
     } else {
-      var curve = mood === "green" ? headR * 0.16 : (mood === "red" ? -headR * 0.14 : (mood === "amber" ? -headR * 0.05 : headR * 0.05));
-      ctx.moveTo(headP.x - headR * 0.24, mouthY);
-      ctx.quadraticCurveTo(headP.x, mouthY + curve, headP.x + headR * 0.24, mouthY);
+      // Calm gentle smile
+      ctx.moveTo(headP.x - headR * 0.23, mouthY);
+      ctx.quadraticCurveTo(headP.x, mouthY + headR * 0.11, headP.x + headR * 0.23, mouthY);
     }
     ctx.stroke();
 
@@ -644,23 +903,47 @@
       }
     }
 
-    // Floating Buyer Role Tag above Avatar
-    var tagY = headP.y - headR * 1.55;
-    var tagText = "BUYER · " + String(this.state.buyerEasi || "blue").toUpperCase() + " · " + String(this.state.buyerArchetype || "Blocker").toUpperCase();
-    ctx.font = "700 10.5px ui-monospace, SFMono-Regular, Menlo, monospace";
-    var tw = ctx.measureText(tagText).width + 18;
+    // ---- LIVE REACTION CUE BANNER ABOVE AVATAR ----
+    var cueText = String(this.state.reactionCue || "Composed posture").trim();
+    if (cueText) {
+      var cueY = headP.y - headR * 2.02;
+      var pulseScale = this.state.reactionPulse > 0 ? 1 + Math.sin(this.time * 10) * 0.025 : 1;
+      ctx.save();
+      ctx.translate(headP.x, cueY);
+      ctx.scale(pulseScale, pulseScale);
+      ctx.font = "700 11px -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif";
+      var cueLabel = "● " + cueText;
+      var cw = Math.min(this.viewW - 44, ctx.measureText(cueLabel).width + 22);
+      ctx.fillStyle = isLight ? "rgba(255,255,255,0.92)" : "rgba(2,16,32,0.86)";
+      ctx.strokeStyle = this._rgba(this.state.reactionPulse > 0 ? 0.98 : 0.72);
+      ctx.lineWidth = this.state.reactionPulse > 0 ? 1.8 : 1.2;
+      ctx.beginPath();
+      if (ctx.roundRect) ctx.roundRect(-cw / 2, -12, cw, 24, 12);
+      else ctx.rect(-cw / 2, -12, cw, 24);
+      ctx.fill();
+      ctx.stroke();
+      ctx.fillStyle = isLight ? "#0f172a" : "#f8fafc";
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      ctx.fillText(cueLabel, 0, 0, cw - 12);
+      ctx.restore();
+    }
+
+    // Floating Character Archetype & Mood Tag directly above head
+    var tagY = headP.y - headR * 1.46;
+    var moodTitle = CHARACTER_MOOD_MAP[cMood] ? CHARACTER_MOOD_MAP[cMood].label.toUpperCase() : "CALM";
+    var tagText = String(this.state.buyerArchetype || "THE SCEPTIC").toUpperCase() + " · " + String(this.state.buyerEasi || "blue").toUpperCase() + " · " + moodTitle;
+    ctx.font = "700 10px ui-monospace, SFMono-Regular, Menlo, monospace";
+    var tw = Math.min(this.viewW - 40, ctx.measureText(tagText).width + 18);
     ctx.fillStyle = isLight ? "rgba(255,255,255,0.88)" : "rgba(2,16,32,0.78)";
-    ctx.strokeStyle = this._rgba(0.65);
+    ctx.strokeStyle = this._rgba(0.62);
     ctx.lineWidth = 1;
     ctx.beginPath();
-    if (ctx.roundRect) {
-      ctx.roundRect(headP.x - tw / 2, tagY - 11, tw, 22, 11);
-    } else {
-      ctx.rect(headP.x - tw / 2, tagY - 11, tw, 22);
-    }
+    if (ctx.roundRect) ctx.roundRect(headP.x - tw / 2, tagY - 10, tw, 20, 10);
+    else ctx.rect(headP.x - tw / 2, tagY - 10, tw, 20);
     ctx.fill();
     ctx.stroke();
-    ctx.fillStyle = isLight ? "#0f172a" : "#f8fafc";
+    ctx.fillStyle = isLight ? "#0f172a" : "#e2e8f0";
     ctx.textAlign = "center";
     ctx.textBaseline = "middle";
     ctx.fillText(tagText, headP.x, tagY);
@@ -705,7 +988,7 @@
     }
     ctx.stroke();
 
-    // Holographic Statistical Outlier Sparkline floating over table center
+    // Holographic Statistical Outlier Sparkline floating over table centre
     var dist = String(this.state.distribution || "weibull").toLowerCase();
     ctx.strokeStyle = this._rgba(0.95);
     ctx.lineWidth = 2.2;
@@ -722,48 +1005,72 @@
       } else if (dist === "kappa") {
         hyVal = 0.22 + 0.78 / (1 + Math.pow((t - 0.65) * 4.5, 2));
       } else {
-        // Weibull late-stage hazard curve
         hyVal = Math.pow(t, 1.8) * Math.exp(-Math.pow(t * 1.25, 2.2)) * 2.4;
       }
       var wave = Math.sin(this.time * 2.4 + t * 5) * 0.025;
-      var sp = this._project(hx, -0.45 + hyVal * 0.42 + wave, 3.15);
+      var sp = this._project(hx, -0.45 + hyVal * 0.40 + wave, 3.15);
       if (k === 0) ctx.moveTo(sp.x, sp.y);
       else ctx.lineTo(sp.x, sp.y);
     }
     ctx.stroke();
 
+    // ---- 3D BOARDROOM EXECUTIVE NAMEPLATE (LIVE CHARACTER NAME & ROLE) ----
+    var npP = this._project(0, -0.52, 3.92);
+    var nameLine = String(this.state.characterName || "Henrik Dalgaard");
+    var roleLine = String(this.state.characterRole || "Group CFO");
+    ctx.font = "800 11.5px -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif";
+    var w1 = ctx.measureText(nameLine).width;
+    ctx.font = "600 9.5px ui-monospace, SFMono-Regular, Menlo, monospace";
+    var w2 = ctx.measureText(roleLine).width;
+    var npW = Math.min(this.viewW - 40, Math.max(150, Math.max(w1, w2) + 28));
+
+    ctx.fillStyle = isLight ? "rgba(15, 23, 42, 0.90)" : "rgba(2, 13, 26, 0.90)";
+    ctx.strokeStyle = EASI_HEX[this.state.buyerEasi] || "#3b82f6";
+    ctx.lineWidth = 1.6;
+    ctx.beginPath();
+    if (ctx.roundRect) ctx.roundRect(npP.x - npW / 2, npP.y - 16, npW, 32, 6);
+    else ctx.rect(npP.x - npW / 2, npP.y - 16, npW, 32);
+    ctx.fill();
+    ctx.stroke();
+
+    ctx.fillStyle = "#f8fafc";
+    ctx.textAlign = "center";
+    ctx.textBaseline = "middle";
+    ctx.font = "800 11.5px -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif";
+    ctx.fillText(nameLine, npP.x, npP.y - 5, npW - 14);
+    ctx.fillStyle = "#94a3b8";
+    ctx.font = "600 9.5px ui-monospace, SFMono-Regular, Menlo, monospace";
+    ctx.fillText(roleLine.toUpperCase(), npP.x, npP.y + 8, npW - 14);
+
     // Floating Deal Band & Distribution Hologram Text
-    var lblP = this._project(0, -0.58, 2.65);
-    ctx.font = "700 11px ui-monospace, SFMono-Regular, Menlo, monospace";
+    var lblP = this._project(0, -0.60, 2.52);
+    ctx.font = "700 10.5px ui-monospace, SFMono-Regular, Menlo, monospace";
     ctx.textAlign = "center";
     ctx.fillStyle = isLight ? "#1e5096" : "#40c8e0";
     ctx.fillText(this.state.dealBand + " · " + dist.toUpperCase() + " MODEL", lblP.x, lblP.y);
   };
 
   HelmsmanVRScene.prototype._drawShockBanner = function (ctx) {
-    var alpha = Math.min(1, this.state.shockTimer * 0.8);
-    var p = this._project(0, 1.55, 4.1);
-    var txt = "⚡ CURVEBALL SHOCK: " + this.state.shockLabel.toUpperCase();
+    var alpha = Math.min(1, this.state.shockTimer * 0.85);
+    var p = this._project(0, 1.56, 4.1);
+    var txt = "⚡ " + this.state.shockLabel.toUpperCase();
     ctx.font = "800 12.5px ui-monospace, SFMono-Regular, Menlo, monospace";
-    var bw = Math.min(this.viewW - 40, ctx.measureText(txt).width + 30);
+    var bw = Math.min(this.viewW - 40, ctx.measureText(txt).width + 32);
 
     ctx.save();
     ctx.globalAlpha = alpha;
-    ctx.fillStyle = "rgba(220, 38, 38, 0.9)";
+    ctx.fillStyle = "rgba(220, 38, 38, 0.92)";
     ctx.strokeStyle = "#fecaca";
-    ctx.lineWidth = 1.6;
+    ctx.lineWidth = 1.8;
     ctx.beginPath();
-    if (ctx.roundRect) {
-      ctx.roundRect(p.x - bw / 2, p.y - 16, bw, 32, 8);
-    } else {
-      ctx.rect(p.x - bw / 2, p.y - 16, bw, 32);
-    }
+    if (ctx.roundRect) ctx.roundRect(p.x - bw / 2, p.y - 16, bw, 32, 8);
+    else ctx.rect(p.x - bw / 2, p.y - 16, bw, 32);
     ctx.fill();
     ctx.stroke();
     ctx.fillStyle = "#ffffff";
     ctx.textAlign = "center";
     ctx.textBaseline = "middle";
-    ctx.fillText(txt, p.x, p.y);
+    ctx.fillText(txt, p.x, p.y, bw - 14);
     ctx.restore();
   };
 
@@ -827,30 +1134,25 @@
     gl.attachShader(prog, compile(gl.FRAGMENT_SHADER, fsSrc));
     gl.linkProgram(prog);
 
-    // Build 3D Boardroom line + cube geometry (floor grid, conference table, buyer avatar monolith)
     var verts = [];
     function pushLine(x1, y1, z1, x2, y2, z2, r, g, b) {
       verts.push(x1, y1, z1, r, g, b, x2, y2, z2, r, g, b);
     }
 
-    // Floor grid (y = 0)
     for (var i = -4; i <= 4; i++) {
       pushLine(i, 0, -5, i, 0, 1, 0.1, 0.5, 0.65);
       pushLine(-4, 0, -i - 1, 4, 0, -i - 1, 0.1, 0.5, 0.65);
     }
-    // Conference table wireframe (y = 0.78, z = -1.7)
     var segs = 24;
     for (var s = 0; s < segs; s++) {
       var a1 = (s / segs) * Math.PI * 2;
       var a2 = ((s + 1) / segs) * Math.PI * 2;
       pushLine(Math.cos(a1) * 1.4, 0.78, -1.7 + Math.sin(a1) * 0.7, Math.cos(a2) * 1.4, 0.78, -1.7 + Math.sin(a2) * 0.7, 0.0, 0.78, 0.88);
     }
-    // Buyer avatar spatial silhouette across table (z = -2.65)
     pushLine(-0.32, 0.8, -2.65, 0.32, 0.8, -2.65, 0.25, 0.85, 0.95);
     pushLine(-0.32, 0.8, -2.65, -0.26, 1.38, -2.65, 0.25, 0.85, 0.95);
     pushLine(0.32, 0.8, -2.65, 0.26, 1.38, -2.65, 0.25, 0.85, 0.95);
     pushLine(-0.26, 1.38, -2.65, 0.26, 1.38, -2.65, 0.25, 0.85, 0.95);
-    // Head octagon
     for (var h = 0; h < 12; h++) {
       var ha1 = (h / 12) * Math.PI * 2;
       var ha2 = ((h + 1) / 12) * Math.PI * 2;

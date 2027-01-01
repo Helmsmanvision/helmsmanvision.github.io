@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Helmsman Vision — VR &amp; FIFA Skills Gym + Manager Stress-Test Studio</title>
-  <meta name="description" content="VR-ready executive B2B sales simulation combining WebXR 3D boardroom roleplay, FIFA-style Seller Skill Games, Manager Stress-Test Studio, and on-device CRM Deal Anonymization. Advisory coaching only." />
+  <meta name="description" content="VR-ready executive B2B sales simulation combining WebXR 3D boardroom roleplay, Interactive Multi-Character Avatars, FIFA-style Seller Skill Games, Live Manager Director Console, and on-device CRM Deal Anonymisation. Advisory coaching only." />
   <link rel="icon" type="image/svg+xml" href="../favicon.svg" />
   <link rel="stylesheet" href="../tokens.css" />
   <link rel="stylesheet" href="styles.css" />
@@ -147,6 +147,9 @@
           </div>
 
           <div class="vr-controls-group">
+            <button type="button" id="btn-toggle-director" class="btn btn-gold btn-sm" aria-expanded="true" aria-controls="live-director-console" title="Toggle Live Sales Manager / Trainer Director Console">
+              <span id="btn-toggle-director-label">🎛️ Live Director Console: On</span>
+            </button>
             <button type="button" id="btn-voice-mic" class="btn btn-ghost btn-sm" title="Speak your executive response using browser Speech-to-Text">
               <span id="voice-mic-label">🎙️ Voice Mic (STT)</span>
             </button>
@@ -159,6 +162,116 @@
             <button type="button" id="btn-reset-drill" class="btn btn-ghost btn-sm">
               <span>↺ Restart Drill</span>
             </button>
+          </div>
+        </div>
+
+        <!-- ==================== LIVE SALES MANAGER / TRAINER DIRECTOR CONSOLE ==================== -->
+        <div class="director-console" id="live-director-console" aria-label="Live Sales Manager and Trainer Director Console">
+          <div class="director-console-head">
+            <div class="director-head-left">
+              <span class="director-live-badge">LIVE DIRECTOR CONSOLE</span>
+              <span class="director-head-title">Sales Manager / Trainer Real-Time Character, Mood, Reaction &amp; Disruption Controls</span>
+            </div>
+            <div class="director-head-right">
+              <span class="director-cue-pill" id="director-active-cue">Cue: Furrows brow &amp; leans back</span>
+              <button type="button" id="btn-director-copy-link" class="btn btn-ghost btn-xs" title="Copy shareable link with current Character, Mood, Reactions &amp; Incident">🔗 Share Live Setup</button>
+            </div>
+          </div>
+
+          <div class="director-grid">
+            <!-- COLUMN 1: CHARACTER & AVATAR SWITCHER (ALL 7 VR 3 SUB-ARCHETYPES) -->
+            <div class="director-col">
+              <div class="director-col-head">
+                <span class="eyebrow">01 · Character &amp; Avatar Switcher</span>
+                <span class="director-sub-hint">7 Challenger Customer Sub-Archetypes</span>
+              </div>
+
+              <div class="archetype-chips" id="dir-archetype-chips" role="radiogroup" aria-label="Switch Challenger Customer Sub-Archetype">
+                <!-- Populated dynamically by vr-app.js -->
+              </div>
+
+              <div class="director-mini-grid">
+                <div class="director-field">
+                  <label for="dir-char-name" class="director-label">Character Name</label>
+                  <input type="text" id="dir-char-name" class="hv-input hv-input-sm" maxlength="42" value="Henrik Dalgaard" />
+                </div>
+                <div class="director-field">
+                  <label for="dir-char-role" class="director-label">Role Title</label>
+                  <input type="text" id="dir-char-role" class="hv-input hv-input-sm" maxlength="48" value="Group CFO" />
+                </div>
+              </div>
+
+              <div class="director-mini-grid">
+                <div class="director-field">
+                  <span class="director-label">Buyer EASI Colour</span>
+                  <div class="mini-easi-group" id="dir-buyer-easi-group" role="radiogroup" aria-label="Buyer EASI Colour">
+                    <button type="button" class="mini-easi-btn easi-red" data-val="red" role="radio" aria-checked="false">Red</button>
+                    <button type="button" class="mini-easi-btn easi-yellow" data-val="yellow" role="radio" aria-checked="false">Yellow</button>
+                    <button type="button" class="mini-easi-btn easi-green" data-val="green" role="radio" aria-checked="false">Green</button>
+                    <button type="button" class="mini-easi-btn easi-blue is-active" data-val="blue" role="radio" aria-checked="true">Blue</button>
+                  </div>
+                </div>
+                <div class="director-field">
+                  <label for="dir-avatar-style" class="director-label">Avatar Visual Style</label>
+                  <select id="dir-avatar-style" class="hv-select hv-select-sm">
+                    <option value="executive_formal">Executive Formal</option>
+                    <option value="tech_architect">Tech Architect</option>
+                    <option value="boardroom_chair">Boardroom Chair</option>
+                    <option value="nordic_pragmatist" selected>Nordic Pragmatist</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+
+            <!-- COLUMN 2: LIVE MOOD & AVATAR REACTION CONTROLLER -->
+            <div class="director-col">
+              <div class="director-col-head">
+                <span class="eyebrow">02 · Live Mood &amp; Reaction Controller</span>
+                <span class="director-sub-hint">Updates 3D Face, Posture &amp; Tone</span>
+              </div>
+
+              <div class="mood-btn-grid" id="dir-mood-group" role="radiogroup" aria-label="Live Character Mood">
+                <button type="button" class="mood-btn mood-opt-calm" data-mood="calm" role="radio" aria-checked="false">Calm</button>
+                <button type="button" class="mood-btn mood-opt-sceptical is-active" data-mood="sceptical" role="radio" aria-checked="true">Sceptical</button>
+                <button type="button" class="mood-btn mood-opt-impatient" data-mood="impatient" role="radio" aria-checked="false">Impatient</button>
+                <button type="button" class="mood-btn mood-opt-defensive" data-mood="defensive" role="radio" aria-checked="false">Defensive</button>
+                <button type="button" class="mood-btn mood-opt-distracted" data-mood="distracted" role="radio" aria-checked="false">Distracted</button>
+                <button type="button" class="mood-btn mood-opt-enthusiastic" data-mood="enthusiastic" role="radio" aria-checked="false">Enthusiastic</button>
+              </div>
+
+              <div class="director-intensity-row">
+                <span class="director-label" style="margin:0;">Reaction Intensity:</span>
+                <div class="seg-group seg-group-compact" id="dir-intensity-group" role="radiogroup" aria-label="Avatar Reaction Intensity">
+                  <button type="button" class="seg-btn seg-btn-xs" data-val="mild" role="radio" aria-checked="false">Mild</button>
+                  <button type="button" class="seg-btn seg-btn-xs is-active" data-val="sharp" role="radio" aria-checked="true">Sharp</button>
+                  <button type="button" class="seg-btn seg-btn-xs" data-val="walkout" role="radio" aria-checked="false">Walk-Out Risk</button>
+                </div>
+              </div>
+
+              <div class="reaction-profile-grid" id="dir-reaction-profile-grid">
+                <!-- 5 Rep Behaviour Reaction Dropdowns populated by vr-app.js -->
+              </div>
+            </div>
+
+            <!-- COLUMN 3: LIVE OUTSIDE INCIDENT / MEETING DISRUPTION DIRECTOR -->
+            <div class="director-col">
+              <div class="director-col-head">
+                <span class="eyebrow">03 · Outside Incident Director</span>
+                <span class="director-sub-hint">Mid-Meeting Disturbances (VR 3)</span>
+              </div>
+
+              <div class="incident-btn-grid" id="dir-incident-grid">
+                <!-- 6 One-Click Outside Incident Buttons populated by vr-app.js -->
+              </div>
+
+              <form class="custom-incident-form" id="dir-custom-incident-form">
+                <label for="dir-custom-incident-input" class="director-label">Custom Outside Incident (Type Any Disturbance)</label>
+                <div class="custom-incident-row">
+                  <input type="text" id="dir-custom-incident-input" class="hv-input hv-input-sm" placeholder="e.g., Board Chair enters room demanding 30-day pilot..." maxlength="220" />
+                  <button type="submit" id="btn-dir-disturb-now" class="btn btn-danger btn-xs">⚡ Disturb Meeting Now</button>
+                </div>
+              </form>
+            </div>
           </div>
         </div>
       </div>
@@ -430,8 +543,49 @@
                 <option value="Discovery">Discovery</option>
                 <option value="Solution Proposed">Solution Proposed</option>
                 <option value="Negotiate to Win" selected>Negotiate to Win</option>
-                <option value="Renewal Defense">Renewal Defence</option>
+                <option value="Renewal Defence">Renewal Defence</option>
               </select>
+            </div>
+          </div>
+
+          <div class="form-grid-2">
+            <div class="field-block">
+              <label for="st-sub-archetype" class="field-label">Challenger Customer Persona (7 VR 3 Archetypes)</label>
+              <select id="st-sub-archetype" class="hv-select">
+                <optgroup label="Mobilisers">
+                  <option value="go_getter">The Go-Getter — Gets it Done</option>
+                  <option value="teacher">The Teacher — Sells the Vision</option>
+                  <option value="sceptic" selected>The Sceptic — Makes You Prove It</option>
+                </optgroup>
+                <optgroup label="Talkers">
+                  <option value="guide">The Guide — Tells You Everything</option>
+                  <option value="friend">The Friend — Likes to Hang Out</option>
+                  <option value="climber">The Climber — Out for Themselves</option>
+                </optgroup>
+                <optgroup label="Blockers">
+                  <option value="blocker">The Blocker — Protects the Status Quo</option>
+                </optgroup>
+              </select>
+            </div>
+            <div class="field-block">
+              <label for="st-avatar-style" class="field-label">Avatar Visual Style</label>
+              <select id="st-avatar-style" class="hv-select">
+                <option value="executive_formal">Executive Formal</option>
+                <option value="tech_architect">Tech Architect</option>
+                <option value="boardroom_chair">Boardroom Chair</option>
+                <option value="nordic_pragmatist" selected>Nordic Pragmatist</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-grid-2">
+            <div class="field-block">
+              <label for="st-char-name" class="field-label">Character Name (Synthetic Persona)</label>
+              <input type="text" id="st-char-name" class="hv-input" value="Henrik Dalgaard" maxlength="42" />
+            </div>
+            <div class="field-block">
+              <label for="st-char-role" class="field-label">Character Role Title</label>
+              <input type="text" id="st-char-role" class="hv-input" value="Group CFO" maxlength="48" />
             </div>
           </div>
 
@@ -446,12 +600,41 @@
               </div>
             </div>
             <div class="field-block">
-              <span class="field-label">Challenger Archetype</span>
-              <div class="seg-group" id="st-challenger-group" role="radiogroup" aria-label="Buyer Challenger Archetype">
-                <button type="button" class="seg-btn is-active" data-val="blocker" role="radio" aria-checked="true">Blocker</button>
+              <span class="field-label">Challenger Group</span>
+              <div class="seg-group" id="st-challenger-group" role="radiogroup" aria-label="Buyer Challenger Group">
+                <button type="button" class="seg-btn" data-val="blocker" role="radio" aria-checked="false">Blocker</button>
                 <button type="button" class="seg-btn" data-val="talker" role="radio" aria-checked="false">Talker</button>
-                <button type="button" class="seg-btn" data-val="mobilizer" role="radio" aria-checked="false">Mobilizer</button>
+                <button type="button" class="seg-btn is-active" data-val="mobilizer" role="radio" aria-checked="true">Mobiliser</button>
               </div>
+            </div>
+          </div>
+
+          <div class="form-grid-2">
+            <div class="field-block">
+              <label for="st-mood" class="field-label">Starting Character Mood</label>
+              <select id="st-mood" class="hv-select">
+                <option value="calm">Calm</option>
+                <option value="sceptical" selected>Sceptical</option>
+                <option value="impatient">Impatient</option>
+                <option value="defensive">Defensive</option>
+                <option value="distracted">Distracted</option>
+                <option value="enthusiastic">Enthusiastic</option>
+              </select>
+            </div>
+            <div class="field-block">
+              <span class="field-label">Avatar Reaction Intensity</span>
+              <div class="seg-group" id="st-intensity-group" role="radiogroup" aria-label="Avatar Reaction Intensity">
+                <button type="button" class="seg-btn" data-val="mild" role="radio" aria-checked="false">Mild</button>
+                <button type="button" class="seg-btn is-active" data-val="sharp" role="radio" aria-checked="true">Sharp</button>
+                <button type="button" class="seg-btn" data-val="walkout" role="radio" aria-checked="false">Walk-Out</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="field-block">
+            <span class="field-label">Avatar Reaction Profile (How Buyer Reacts to Rep Behaviours)</span>
+            <div class="st-reaction-grid" id="st-reaction-profile-grid">
+              <!-- Populated by vr-app.js -->
             </div>
           </div>
 
@@ -459,7 +642,7 @@
           <div class="slider-stack">
             <div class="slider-field">
               <div class="slider-label-row">
-                <label for="st-hostility" class="field-label">Buyer Hostility &amp; Skepticism</label>
+                <label for="st-hostility" class="field-label">Buyer Hostility &amp; Scepticism</label>
                 <strong class="slider-val" id="st-hostility-val">7 / 10</strong>
               </div>
               <input type="range" id="st-hostility" class="hv-range" min="1" max="10" step="1" value="7" />
@@ -505,19 +688,28 @@
           </div>
 
           <div class="field-block">
-            <label for="st-curveball" class="field-label">Live Curveball Injection</label>
+            <label for="st-curveball" class="field-label">Live Outside Incident / Curveball Injection</label>
             <select id="st-curveball" class="hv-select">
-              <option value="capex_freeze">Sudden 15% Capex Freeze</option>
-              <option value="p1_outage" selected>P1 Support Outage #4812</option>
-              <option value="sponsor_leaves">Executive Sponsor Leaves</option>
-              <option value="competitor_lowball">30% Competitor Lowball</option>
-              <option value="procurement_break">Procurement Break-Clause</option>
-              <option value="custom">Custom Manager Curveball Text…</option>
+              <optgroup label="VR 3 Outside Incidents (Mid-Meeting Disturbances)">
+                <option value="son_sick">Son / Family Sick Call (Empathy &amp; Composure Test)</option>
+                <option value="cfo_budget_cut">Sudden CFO Budget Cut (-20%)</option>
+                <option value="black_swan_freight">Black Swan Market / Freight Shock</option>
+                <option value="urgent_ceo_call">Urgent CEO Phone Call</option>
+                <option value="p1_outage_alert" selected>P1 Production Outage Alert</option>
+                <option value="competitor_20_email">Competitor 20%-Off Email</option>
+              </optgroup>
+              <optgroup label="Classic Enterprise Curveballs">
+                <option value="capex_freeze">Sudden 15% Capex Freeze</option>
+                <option value="sponsor_leaves">Executive Sponsor Leaves</option>
+                <option value="competitor_lowball">30% Competitor Lowball</option>
+                <option value="procurement_break">Procurement Break-Clause</option>
+                <option value="custom">Custom Outside Incident / Curveball Text…</option>
+              </optgroup>
             </select>
           </div>
 
           <div class="field-block is-hidden" id="st-custom-curveball-wrap">
-            <label for="st-custom-curveball" class="field-label">Custom Manager Curveball Prompt</label>
+            <label for="st-custom-curveball" class="field-label">Custom Outside Incident / Manager Curveball Prompt</label>
             <textarea id="st-custom-curveball" class="hv-textarea" rows="3" placeholder="e.g., Board CFO just demanded a 90-day pilot opt-out clause and froze all multi-year commitments until Q2..."></textarea>
           </div>
         </div>

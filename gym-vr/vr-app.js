@@ -1,7 +1,8 @@
 /* ============================================================================
  * Helmsman Vision — vr-app.js
- * Controller wiring all 4 modes:
- *   1. 3D / VR Arena & Roleplay (WebXR + 3D Canvas + STT/TTS + Curveballs + WWAD)
+ * Controller wiring all 4 modes + Live Sales Manager / Trainer Director Console:
+ *   1. 3D / VR Arena & Roleplay (WebXR + 3D Canvas + Live Director Console +
+ *      7 VR 3 Archetypes + 6 Live Moods + Reaction Matrix + Outside Incidents)
  *   2. FIFA Skill Games & Glowing Ultimate Seller Card + Calibration Feedback
  *   3. Manager / Trainer Stress-Test Studio + Shareable #stress= URL Codec
  *   4. CRM Deal -> Anonymous Case Replicator + On-Device CSV Scrubber
@@ -61,6 +62,7 @@
     var state = {
       activeTab: "arena",
       theme: "dark",
+      directorOpen: true,
       fifaProfile: loadJson(STORAGE_KEYS.fifa, Engine.createDefaultFifaProfile()),
       feedbackLogs: loadJson(STORAGE_KEYS.feedback, []),
       savedDrills: loadJson(STORAGE_KEYS.savedDrills, []),
@@ -77,18 +79,27 @@
         title: "Q4 CFO Capex Squeeze + P1 Escalation",
         stage: "Negotiate to Win",
         buyerEasi: "blue",
-        challenger: "blocker",
+        challenger: "mobilizer",
+        subArchetype: "sceptic",
+        characterName: "Henrik Dalgaard",
+        characterRole: "Group CFO",
+        avatarStyle: "nordic_pragmatist",
+        characterMood: "sceptical",
+        reactionProfile: Engine.createDefaultReactionProfile(),
+        reactionIntensity: "sharp",
+        incidentId: "p1_outage_alert",
+        customIncidentText: "",
         hostility: 7,
         discountPressure: 25,
         competitorLowball: 20,
         timerSeconds: 60,
         distribution: "weibull",
-        curveballId: "p1_outage",
+        curveballId: "p1_outage_alert",
         customCurveballText: ""
       }
     };
 
-    // Initialize 3D Boardroom + WebXR Scene
+    // Initialise 3D Boardroom + WebXR Scene
     var canvas = $("vrBoardroomCanvas");
     var scene = new SceneClass(canvas);
     scene.start();
@@ -103,7 +114,7 @@
       if (toastTimer) clearTimeout(toastTimer);
       toastTimer = setTimeout(function () {
         el.classList.add("is-hidden");
-      }, 3200);
+      }, 3400);
     }
 
     /* ------------------------------------------------------------------------
@@ -229,7 +240,6 @@
           showToast(isActive ? "Entered WebXR Immersive Boardroom" : "Exited WebXR — returned to 3D Boardroom");
         },
         function () {
-          // Controller trigger press injects a curveball shock inside VR!
           triggerLiveCurveball();
         }
       ).catch(function (err) {
@@ -298,7 +308,8 @@
       try {
         global.speechSynthesis.cancel();
         var utter = new global.SpeechSynthesisUtterance(text);
-        utter.rate = 1.02;
+        utter.lang = "en-GB";
+        utter.rate = state.session && state.session.currentMood === "impatient" ? 1.12 : 1.01;
         utter.pitch = state.session && state.session.config.buyerEasi === "red" ? 0.92 : 1.0;
         utter.onstart = function () { scene.updateState({ speaking: true }); };
         utter.onend = function () { scene.updateState({ speaking: false }); };
@@ -319,7 +330,7 @@
       }
       try {
         var rec = new SR();
-        rec.lang = "en-US";
+        rec.lang = "en-GB";
         rec.interimResults = false;
         rec.maxAlternatives = 1;
         state.recognition = rec;
@@ -398,16 +409,305 @@
           state.timerRemaining = 0;
           updateTimerUI();
           stopTimer();
-          // Time-out increases room tension and warns rep!
           state.session.tension = Math.min(99, state.session.tension + 10);
           state.session.trust = Math.max(8, state.session.trust - 6);
+          Engine.setSessionMood(state.session, "impatient");
           state.session.lastCoachCue = "CLOCK EXPIRED: Executive buyers read hesitation as uncertainty—deliver a decisive response immediately!";
           syncArenaUI();
-          showToast("⏱ Response timer expired — buyer tension spiked!");
+          showToast("⏱ Response timer expired — buyer grew impatient!");
         } else {
           updateTimerUI();
         }
       }, 1000);
+    }
+
+    /* ------------------------------------------------------------------------
+     * LIVE SALES MANAGER / TRAINER DIRECTOR CONSOLE (TAB 1)
+     * ------------------------------------------------------------------------ */
+    function renderDirectorControlsStatic() {
+      // 1. 7 Challenger Customer Sub-Archetype Chips
+      var archWrap = $("dir-archetype-chips");
+      if (archWrap) {
+        archWrap.innerHTML = Engine.CHALLENGER_SUB_ORDER.map(function (id) {
+          var sub = Engine.CHALLENGER_SUB_ARCHETYPES[id];
+          return (
+            '<button type="button" class="archetype-chip grp-' + sub.group + '" data-sub="' + sub.id + '" role="radio" aria-checked="false" title="' + escapeHtml(sub.name + " (" + sub.groupLabel + ") — " + sub.description) + '">' +
+              '<span class="archetype-chip-name">' + escapeHtml(sub.shortName) + '</span>' +
+              '<span class="archetype-chip-sub">' + escapeHtml(sub.tagline) + '</span>' +
+            '</button>'
+          );
+        }).join("");
+
+        archWrap.querySelectorAll(".archetype-chip").forEach(function (btn) {
+          btn.addEventListener("click", function (e) {
+            if (!state.session) return;
+            var subId = e.currentTarget.getAttribute("data-sub");
+            var sub = Engine.CHALLENGER_SUB_ARCHETYPES[subId];
+            if (!sub) return;
+            Engine.updateSessionCharacter(state.session, {
+              subArchetype: subId,
+              applyArchetypeDefaults: true
+            });
+            syncArenaUI();
+            showToast("Switched buyer live → " + sub.name + " (" + sub.defaultName + " · " + sub.tagline + ")");
+          });
+        });
+      }
+
+      // 2. 5 Rep-Behaviour Reaction Dropdowns (both Arena Director & Tab 3 Studio)
+      function buildReactionSelectGrid(containerId, prefix, onChange) {
+        var wrap = $(containerId);
+        if (!wrap) return;
+        var keys = Object.keys(Engine.REACTION_TRIGGERS);
+        wrap.innerHTML = keys.map(function (tk) {
+          var trig = Engine.REACTION_TRIGGERS[tk];
+          var optsHtml = trig.options.map(function (o) {
+            return '<option value="' + escapeHtml(o.id) + '">' + escapeHtml(o.label) + '</option>';
+          }).join("");
+          return (
+            '<div class="reaction-row">' +
+              '<label for="' + prefix + tk + '">' + escapeHtml(trig.label) + '</label>' +
+              '<select id="' + prefix + tk + '" class="hv-select hv-select-sm" data-trigger="' + escapeHtml(tk) + '">' + optsHtml + '</select>' +
+            '</div>'
+          );
+        }).join("");
+
+        wrap.querySelectorAll("select").forEach(function (sel) {
+          sel.addEventListener("change", function (e) {
+            onChange(e.currentTarget.getAttribute("data-trigger"), e.currentTarget.value);
+          });
+        });
+      }
+
+      buildReactionSelectGrid("dir-reaction-profile-grid", "dir-react-", function (triggerId, optionId) {
+        if (!state.session) return;
+        var rp = Object.assign({}, state.session.config.reactionProfile);
+        rp.triggers = Object.assign({}, rp.triggers);
+        rp.triggers[triggerId] = optionId;
+        Engine.updateSessionCharacter(state.session, { reactionProfile: rp });
+        var trigDef = Engine.REACTION_TRIGGERS[triggerId];
+        var optDef = trigDef.options.find(function (x) { return x.id === optionId; });
+        syncArenaUI();
+        showToast("Reaction set: " + trigDef.label + " → " + (optDef ? optDef.label : optionId));
+      });
+
+      buildReactionSelectGrid("st-reaction-profile-grid", "st-react-", function (triggerId, optionId) {
+        state.stressDraft.reactionProfile.triggers[triggerId] = optionId;
+        readStressDraftFromForm();
+      });
+
+      // 3. 6 Live Outside Incident Buttons
+      var incWrap = $("dir-incident-grid");
+      if (incWrap) {
+        var incKeys = ["son_sick", "cfo_budget_cut", "black_swan_freight", "urgent_ceo_call", "p1_outage_alert", "competitor_20_email"];
+        incWrap.innerHTML = incKeys.map(function (ik) {
+          var inc = Engine.OUTSIDE_INCIDENTS[ik];
+          return (
+            '<button type="button" class="incident-btn" data-inc="' + inc.id + '" title="' + escapeHtml(inc.label + " — " + inc.category) + '">' +
+              '<span class="incident-btn-title">⚡ ' + escapeHtml(inc.shortLabel) + '</span>' +
+              '<span class="incident-btn-cat">' + escapeHtml(inc.category) + '</span>' +
+            '</button>'
+          );
+        }).join("");
+
+        incWrap.querySelectorAll(".incident-btn").forEach(function (btn) {
+          btn.addEventListener("click", function (e) {
+            var incId = e.currentTarget.getAttribute("data-inc");
+            triggerOutsideIncident(incId, "");
+          });
+        });
+      }
+    }
+
+    function syncDirectorConsoleUI() {
+      var s = state.session;
+      if (!s) return;
+      var cfg = s.config;
+
+      // Active Reaction Cue Pill
+      if ($("director-active-cue")) {
+        $("director-active-cue").textContent = "Cue: " + (s.lastReactionCue || "Composed posture");
+      }
+
+      // Active Archetype Chip
+      var archBtns = document.querySelectorAll("#dir-archetype-chips .archetype-chip");
+      for (var i = 0; i < archBtns.length; i++) {
+        var isA = archBtns[i].getAttribute("data-sub") === cfg.subArchetype;
+        archBtns[i].classList.toggle("is-active", isA);
+        archBtns[i].setAttribute("aria-checked", isA ? "true" : "false");
+      }
+
+      // Character Name, Role, Style (avoid clobbering while user is actively typing)
+      var nameInput = $("dir-char-name");
+      if (nameInput && document.activeElement !== nameInput) nameInput.value = cfg.characterName || "";
+      var roleInput = $("dir-char-role");
+      if (roleInput && document.activeElement !== roleInput) roleInput.value = cfg.characterRole || "";
+      var styleSel = $("dir-avatar-style");
+      if (styleSel) styleSel.value = cfg.avatarStyle || "nordic_pragmatist";
+
+      // Buyer EASI Buttons
+      var easiBtns = document.querySelectorAll("#dir-buyer-easi-group .mini-easi-btn");
+      for (var e = 0; e < easiBtns.length; e++) {
+        var matchE = easiBtns[e].getAttribute("data-val") === cfg.buyerEasi;
+        easiBtns[e].classList.toggle("is-active", matchE);
+        easiBtns[e].setAttribute("aria-checked", matchE ? "true" : "false");
+      }
+
+      // 6 Mood Buttons
+      var moodBtns = document.querySelectorAll("#dir-mood-group .mood-btn");
+      for (var m = 0; m < moodBtns.length; m++) {
+        var matchM = moodBtns[m].getAttribute("data-mood") === s.currentMood;
+        moodBtns[m].classList.toggle("is-active", matchM);
+        moodBtns[m].setAttribute("aria-checked", matchM ? "true" : "false");
+      }
+
+      // Reaction Intensity Buttons
+      var rp = cfg.reactionProfile || Engine.createDefaultReactionProfile();
+      var intBtns = document.querySelectorAll("#dir-intensity-group .seg-btn");
+      for (var n = 0; n < intBtns.length; n++) {
+        var matchN = intBtns[n].getAttribute("data-val") === rp.intensity;
+        intBtns[n].classList.toggle("is-active", matchN);
+        intBtns[n].setAttribute("aria-checked", matchN ? "true" : "false");
+      }
+
+      // Reaction Profile Selects
+      var trigKeys = Object.keys(Engine.REACTION_TRIGGERS);
+      for (var t = 0; t < trigKeys.length; t++) {
+        var sel = $("dir-react-" + trigKeys[t]);
+        if (sel && rp.triggers && rp.triggers[trigKeys[t]]) {
+          sel.value = rp.triggers[trigKeys[t]];
+        }
+      }
+
+      // Fired Incident Highlights
+      var incBtns = document.querySelectorAll("#dir-incident-grid .incident-btn");
+      for (var k = 0; k < incBtns.length; k++) {
+        var id = incBtns[k].getAttribute("data-inc");
+        incBtns[k].classList.toggle("is-fired", !!(s.activeIncident && s.activeIncident.id === id));
+      }
+    }
+
+    function triggerOutsideIncident(incidentId, customText) {
+      if (!state.session) return;
+      if (state.session.completed) {
+        showToast("Drill already completed — click Restart Drill to test another mid-meeting incident.");
+        return;
+      }
+      var inc = Engine.injectOutsideIncident(state.session, incidentId, customText);
+      scene.updateState({
+        characterMood: state.session.currentMood,
+        reactionCue: state.session.lastReactionCue,
+        trust: state.session.trust,
+        tension: state.session.tension
+      });
+      scene.triggerCurveballShock(inc.banner || inc.label);
+      syncArenaUI();
+      speakBuyerLine(inc.prompt);
+      showToast("⚡ Outside Incident Fired: " + inc.label);
+    }
+
+    // Wire Director Console Interactive Controls
+    if ($("btn-toggle-director")) {
+      $("btn-toggle-director").addEventListener("click", function (e) {
+        state.directorOpen = !state.directorOpen;
+        var consoleEl = $("live-director-console");
+        if (consoleEl) consoleEl.classList.toggle("is-hidden", !state.directorOpen);
+        e.currentTarget.setAttribute("aria-expanded", state.directorOpen ? "true" : "false");
+        if ($("btn-toggle-director-label")) {
+          $("btn-toggle-director-label").textContent = state.directorOpen
+            ? "🎛️ Live Director Console: On"
+            : "🎛️ Live Director Console: Off";
+        }
+      });
+    }
+
+    if ($("dir-char-name")) {
+      $("dir-char-name").addEventListener("input", function (e) {
+        if (!state.session) return;
+        Engine.updateSessionCharacter(state.session, { characterName: e.target.value });
+        syncArenaUI();
+      });
+    }
+
+    if ($("dir-char-role")) {
+      $("dir-char-role").addEventListener("input", function (e) {
+        if (!state.session) return;
+        Engine.updateSessionCharacter(state.session, { characterRole: e.target.value });
+        syncArenaUI();
+      });
+    }
+
+    if ($("dir-avatar-style")) {
+      $("dir-avatar-style").addEventListener("change", function (e) {
+        if (!state.session) return;
+        Engine.updateSessionCharacter(state.session, { avatarStyle: e.target.value });
+        syncArenaUI();
+        var stObj = Engine.AVATAR_STYLES[e.target.value];
+        showToast("Avatar style updated → " + (stObj ? stObj.label : e.target.value));
+      });
+    }
+
+    document.querySelectorAll("#dir-buyer-easi-group .mini-easi-btn").forEach(function (btn) {
+      btn.addEventListener("click", function (e) {
+        if (!state.session) return;
+        var val = e.currentTarget.getAttribute("data-val");
+        Engine.updateSessionCharacter(state.session, { buyerEasi: val });
+        syncArenaUI();
+        showToast("Buyer EASI updated live → " + cap(val));
+      });
+    });
+
+    document.querySelectorAll("#dir-mood-group .mood-btn").forEach(function (btn) {
+      btn.addEventListener("click", function (e) {
+        if (!state.session) return;
+        var moodId = e.currentTarget.getAttribute("data-mood");
+        var mood = Engine.setSessionMood(state.session, moodId);
+        if (!mood) return;
+        syncArenaUI();
+        showToast("Live Mood → " + mood.label + " (" + mood.cue + ")");
+      });
+    });
+
+    document.querySelectorAll("#dir-intensity-group .seg-btn").forEach(function (btn) {
+      btn.addEventListener("click", function (e) {
+        if (!state.session) return;
+        var val = e.currentTarget.getAttribute("data-val");
+        var rp = Object.assign({}, state.session.config.reactionProfile, { intensity: val });
+        Engine.updateSessionCharacter(state.session, { reactionProfile: rp });
+        syncArenaUI();
+        var intObj = Engine.REACTION_INTENSITIES[val];
+        showToast("Reaction Intensity → " + (intObj ? intObj.label : val));
+      });
+    });
+
+    if ($("dir-custom-incident-form")) {
+      $("dir-custom-incident-form").addEventListener("submit", function (e) {
+        e.preventDefault();
+        var inp = $("dir-custom-incident-input");
+        if (!inp || !inp.value.trim()) {
+          showToast("Type a custom outside incident first (e.g., 'Board Chair joins unannounced').");
+          return;
+        }
+        var txt = inp.value.trim();
+        inp.value = "";
+        triggerOutsideIncident("custom", txt);
+      });
+    }
+
+    if ($("btn-director-copy-link")) {
+      $("btn-director-copy-link").addEventListener("click", function () {
+        if (!state.session) return;
+        var liveCfg = Object.assign({}, state.session.config, {
+          characterMood: state.session.currentMood,
+          incidentId: state.session.activeIncident ? state.session.activeIncident.id : state.session.config.incidentId,
+          customIncidentText: state.session.activeIncident && state.session.activeIncident.id === "custom"
+            ? state.session.activeIncident.prompt
+            : state.session.config.customIncidentText
+        });
+        var url = buildStressShareUrl(liveCfg);
+        copyTextToClipboard(url);
+        showToast("Copied shareable #stress= link with live Character, Mood, Reactions & Incident!");
+      });
     }
 
     /* ------------------------------------------------------------------------
@@ -419,7 +719,9 @@
       if ($("wwad-panel")) $("wwad-panel").classList.add("is-hidden");
       if ($("debrief-card")) $("debrief-card").classList.add("is-hidden");
 
-      if (config && config.autoShockOnStart) {
+      if (state.session.activeIncident) {
+        scene.triggerCurveballShock(state.session.activeIncident.banner || state.session.activeIncident.label);
+      } else if (config && config.autoShockOnStart) {
         scene.triggerCurveballShock(state.session.activeCurveball ? state.session.activeCurveball.label : "BLACK SWAN SHOCK");
       }
 
@@ -440,14 +742,22 @@
       if (!s) return;
       var cfg = s.config;
       var buyerEasiProfile = Engine.EASI_PROFILES[cfg.buyerEasi] || Engine.EASI_PROFILES.blue;
+      var subObj = Engine.CHALLENGER_SUB_ARCHETYPES[cfg.subArchetype] || Engine.CHALLENGER_SUB_ARCHETYPES.sceptic;
       var distProfile = Engine.OUTLIER_DISTRIBUTIONS[cfg.distribution] || Engine.OUTLIER_DISTRIBUTIONS.weibull;
+      var rp = cfg.reactionProfile || Engine.createDefaultReactionProfile();
+      var intensityObj = Engine.REACTION_INTENSITIES[rp.intensity] || Engine.REACTION_INTENSITIES.sharp;
 
-      // Sync 3D Scene
+      // Sync 3D Scene (Avatar Silhouette, Nameplate, Mood, Reaction Cue Banner)
       scene.updateState({
         trust: s.trust,
         tension: s.tension,
+        characterMood: s.currentMood,
+        characterName: cfg.characterName || subObj.defaultName,
+        characterRole: cfg.characterRole || subObj.defaultRole,
         buyerEasi: cfg.buyerEasi,
-        buyerArchetype: cap(cfg.challenger),
+        buyerArchetype: subObj.name,
+        avatarStyle: cfg.avatarStyle || subObj.defaultAvatarStyle,
+        reactionCue: s.lastReactionCue,
         dealBand: cfg.dealBand || "£1.5M–£2.0M",
         stage: cfg.stage,
         distribution: cfg.distribution,
@@ -466,21 +776,24 @@
       if ($("hud-scenario-title")) $("hud-scenario-title").textContent = cfg.title;
       if ($("hud-stage-badge")) $("hud-stage-badge").textContent = cfg.stage;
       if ($("hud-deal-band")) $("hud-deal-band").textContent = cfg.dealBand || "£1.5M–£2.0M";
-      if ($("hud-buyer-easi")) $("hud-buyer-easi").textContent = "Buyer: " + buyerEasiProfile.name + " · " + buyerEasiProfile.role;
-      if ($("hud-buyer-challenger")) $("hud-buyer-challenger").textContent = cap(cfg.challenger);
+      if ($("hud-buyer-easi")) $("hud-buyer-easi").textContent = cfg.characterName + " · " + buyerEasiProfile.name;
+      if ($("hud-buyer-challenger")) $("hud-buyer-challenger").textContent = subObj.name + " (" + subObj.groupLabel + ")";
       if ($("hud-outlier-model")) $("hud-outlier-model").textContent = distProfile.label;
       if ($("hud-stress-index")) $("hud-stress-index").textContent = "Stress " + s.stressIndex + "/100";
 
       var moodEl = $("hud-mood-badge");
       if (moodEl) {
         moodEl.textContent = mood.label;
-        moodEl.className = "hud-mood-badge mood-" + scene.state.moodKey;
+        moodEl.className = "hud-mood-badge mood-" + mood.paletteKey;
       }
 
       if ($("hud-trust-val")) $("hud-trust-val").textContent = s.trust + "%";
       if ($("hud-trust-bar")) $("hud-trust-bar").style.width = s.trust + "%";
       if ($("hud-tension-val")) $("hud-tension-val").textContent = s.tension + "%";
       if ($("hud-tension-bar")) $("hud-tension-bar").style.width = s.tension + "%";
+
+      // Sync Live Director Console UI
+      syncDirectorConsoleUI();
 
       // Rep EASI Selector & Friction Badge
       var repBtns = document.querySelectorAll("#rep-easi-selector .mini-easi-btn");
@@ -567,32 +880,33 @@
       var telEl = $("arena-telemetry-list");
       if (telEl) {
         telEl.innerHTML = [
+          { k: "Character", v: (cfg.characterName || subObj.defaultName) + " · " + (cfg.characterRole || subObj.defaultRole) },
+          { k: "VR 3 Persona", v: subObj.name + " (" + subObj.tagline + ")" },
           { k: "Buyer EASI", v: buyerEasiProfile.name + " · " + buyerEasiProfile.role },
-          { k: "Challenger", v: cap(cfg.challenger) },
-          { k: "Discount Demand", v: (cfg.discountPressure || 0) + "%" },
-          { k: "Lowball Gap", v: (cfg.competitorLowball || 0) + "%" },
-          { k: "Outlier Model", v: distProfile.name },
-          { k: "Stress Tier", v: s.stressTier }
+          { k: "Live Mood", v: mood.label },
+          { k: "Reaction Mode", v: intensityObj.label },
+          { k: "Stress Tier", v: s.stressTier + " (" + s.stressIndex + "/100)" }
         ].map(function (item) {
           return '<div class="telemetry-item"><span>' + escapeHtml(item.k) + '</span><strong>' + escapeHtml(item.v) + '</strong></div>';
         }).join("");
       }
 
-      // Active Curveball Status Box
+      // Active Curveball / Outside Incident Status Box
+      var activeDisruption = s.activeIncident || s.activeCurveball;
       var cbBox = $("active-curveball-box");
       if (cbBox) {
-        cbBox.classList.toggle("is-shock-live", !!s.activeCurveball);
+        cbBox.classList.toggle("is-shock-live", !!activeDisruption);
       }
       if ($("curveball-status-tag")) {
-        $("curveball-status-tag").textContent = s.activeCurveball ? "⚡ LIVE: " + s.activeCurveball.label : "No Shock Active";
+        $("curveball-status-tag").textContent = activeDisruption ? "⚡ LIVE: " + activeDisruption.label : "No Disruption Active";
       }
       if ($("curveball-tail-risk")) {
         $("curveball-tail-risk").textContent = "Tail Risk: " + distProfile.tailRisk;
       }
       if ($("curveball-status-desc")) {
-        $("curveball-status-desc").textContent = s.activeCurveball
-          ? s.activeCurveball.prompt
-          : "Trigger ⚡ Inject Curveball at any moment to stress-test composure under an unexpected enterprise shock.";
+        $("curveball-status-desc").textContent = activeDisruption
+          ? activeDisruption.prompt
+          : "Trigger an Outside Incident in the Live Director Console or click ⚡ Inject Curveball at any moment.";
       }
 
       // Live Coach Cue & Skill Gains
@@ -611,6 +925,10 @@
 
       var res = Engine.applyTurnResponse(state.session, choiceOrText);
       if (!res) return;
+
+      if (res.reaction && res.reaction.walkoutRisk) {
+        scene.triggerCurveballShock("WALK-OUT RISK · " + res.reaction.triggerLabel.toUpperCase());
+      }
 
       if ($("wwad-panel")) $("wwad-panel").classList.add("is-hidden");
       syncArenaUI();
@@ -696,13 +1014,12 @@
         return;
       }
       var cbId = state.session.config.curveballId || "p1_outage";
-      // If same curveball already fired, pick another shock so repeated clicks stay fresh
       if (state.session.activeCurveball && state.session.activeCurveball.id === cbId) {
         var keys = Object.keys(Engine.CURVEBALL_LIBRARY);
         cbId = keys[(keys.indexOf(cbId) + 1) % keys.length];
       }
       var cb = Engine.injectCurveball(state.session, cbId, state.session.config.customCurveballText);
-      scene.triggerCurveballShock(cb.label);
+      scene.triggerCurveballShock(cb.banner || cb.label);
       syncArenaUI();
       speakBuyerLine(cb.prompt);
       showToast("⚡ Curveball Shock Injected: " + cb.label);
@@ -851,6 +1168,7 @@
       if (gamesGrid) {
         gamesGrid.innerHTML = Engine.FIFA_SKILL_GAMES.map(function (g) {
           var best = prof.bestScores && prof.bestScores[g.id] ? prof.bestScores[g.id] + " / 100" : "— / 100";
+          var sub = Engine.CHALLENGER_SUB_ARCHETYPES[g.config.subArchetype] || Engine.CHALLENGER_SUB_ARCHETYPES.sceptic;
           var stars = "";
           for (var s = 0; s < 5; s++) stars += s < g.difficulty ? "★" : "☆";
           return (
@@ -866,7 +1184,7 @@
               '<div>' +
                 '<div class="sg-meta" style="margin-bottom:9px;">' +
                   '<span class="pill">' + escapeHtml(g.config.stage) + '</span>' +
-                  '<span class="pill">Buyer: ' + cap(g.config.buyerEasi) + ' / ' + cap(g.config.challenger) + '</span>' +
+                  '<span class="pill">Buyer: ' + cap(g.config.buyerEasi) + ' / ' + escapeHtml(sub.shortName) + '</span>' +
                   '<span class="pill">' + escapeHtml(stars) + '</span>' +
                 '</div>' +
                 '<div class="sg-foot">' +
@@ -1008,12 +1326,27 @@
       var d = state.stressDraft;
       if ($("st-title")) d.title = $("st-title").value.trim() || "Custom Manager Stress-Test";
       if ($("st-stage")) d.stage = $("st-stage").value;
+      if ($("st-sub-archetype")) d.subArchetype = $("st-sub-archetype").value;
+      if ($("st-avatar-style")) d.avatarStyle = $("st-avatar-style").value;
+      if ($("st-char-name")) d.characterName = $("st-char-name").value.trim() || "Henrik Dalgaard";
+      if ($("st-char-role")) d.characterRole = $("st-char-role").value.trim() || "Group CFO";
+      if ($("st-mood")) d.characterMood = $("st-mood").value;
       if ($("st-hostility")) d.hostility = Number($("st-hostility").value);
       if ($("st-discount")) d.discountPressure = Number($("st-discount").value);
       if ($("st-lowball")) d.competitorLowball = Number($("st-lowball").value);
       if ($("st-distribution")) d.distribution = $("st-distribution").value;
-      if ($("st-curveball")) d.curveballId = $("st-curveball").value;
-      if ($("st-custom-curveball")) d.customCurveballText = $("st-custom-curveball").value.trim();
+      if ($("st-curveball")) {
+        d.curveballId = $("st-curveball").value;
+        if (Engine.OUTSIDE_INCIDENTS[d.curveballId] || d.curveballId === "custom") {
+          d.incidentId = d.curveballId;
+        } else {
+          d.incidentId = "";
+        }
+      }
+      if ($("st-custom-curveball")) {
+        d.customCurveballText = $("st-custom-curveball").value.trim();
+        d.customIncidentText = d.customCurveballText;
+      }
 
       if ($("st-hostility-val")) $("st-hostility-val").textContent = d.hostility + " / 10";
       if ($("st-discount-val")) $("st-discount-val").textContent = d.discountPressure + "%";
@@ -1026,20 +1359,41 @@
     }
 
     function applyStressDraftToForm(cfg) {
-      state.stressDraft = Object.assign({}, state.stressDraft, cfg);
+      var merged = Object.assign({}, state.stressDraft, cfg);
+      if (cfg && cfg.reactionProfile) {
+        merged.reactionProfile = JSON.parse(JSON.stringify(cfg.reactionProfile));
+        merged.reactionIntensity = merged.reactionProfile.intensity;
+      }
+      state.stressDraft = merged;
       var d = state.stressDraft;
       if ($("st-title")) $("st-title").value = d.title;
-      if ($("st-stage")) $("st-stage").value = d.stage;
+      if ($("st-stage")) $("st-stage").value = d.stage === "Renewal Defense" ? "Renewal Defence" : d.stage;
+      if ($("st-sub-archetype")) $("st-sub-archetype").value = d.subArchetype || "sceptic";
+      if ($("st-avatar-style")) $("st-avatar-style").value = d.avatarStyle || "nordic_pragmatist";
+      if ($("st-char-name")) $("st-char-name").value = d.characterName || "Henrik Dalgaard";
+      if ($("st-char-role")) $("st-char-role").value = d.characterRole || "Group CFO";
+      if ($("st-mood")) $("st-mood").value = d.characterMood || "sceptical";
       if ($("st-hostility")) $("st-hostility").value = d.hostility;
       if ($("st-discount")) $("st-discount").value = d.discountPressure;
       if ($("st-lowball")) $("st-lowball").value = d.competitorLowball;
       if ($("st-distribution")) $("st-distribution").value = d.distribution;
-      if ($("st-curveball")) $("st-curveball").value = d.curveballId;
-      if ($("st-custom-curveball")) $("st-custom-curveball").value = d.customCurveballText || "";
+      if ($("st-curveball")) {
+        var cbVal = d.incidentId || (d.curveballId === "p1_outage" ? "p1_outage_alert" : d.curveballId) || "p1_outage_alert";
+        $("st-curveball").value = cbVal;
+      }
+      if ($("st-custom-curveball")) $("st-custom-curveball").value = d.customIncidentText || d.customCurveballText || "";
 
       syncSegGroup("#st-easi-group", d.buyerEasi);
       syncSegGroup("#st-challenger-group", d.challenger);
       syncSegGroup("#st-timer-group", String(d.timerSeconds));
+      syncSegGroup("#st-intensity-group", d.reactionProfile ? d.reactionProfile.intensity : (d.reactionIntensity || "sharp"));
+
+      var rp = d.reactionProfile || Engine.createDefaultReactionProfile();
+      Object.keys(Engine.REACTION_TRIGGERS).forEach(function (tk) {
+        var sel = $("st-react-" + tk);
+        if (sel && rp.triggers && rp.triggers[tk]) sel.value = rp.triggers[tk];
+      });
+
       readStressDraftFromForm();
     }
 
@@ -1065,10 +1419,40 @@
     }
 
     wireSegGroup("#st-easi-group", function (v) { state.stressDraft.buyerEasi = v; });
-    wireSegGroup("#st-challenger-group", function (v) { state.stressDraft.challenger = v; });
+    wireSegGroup("#st-challenger-group", function (v) {
+      state.stressDraft.challenger = v;
+      var defSub = Engine.getSubArchetypeForGroup(v);
+      state.stressDraft.subArchetype = defSub;
+      if ($("st-sub-archetype")) $("st-sub-archetype").value = defSub;
+    });
     wireSegGroup("#st-timer-group", function (v) { state.stressDraft.timerSeconds = Number(v); });
+    wireSegGroup("#st-intensity-group", function (v) {
+      state.stressDraft.reactionIntensity = v;
+      state.stressDraft.reactionProfile.intensity = v;
+    });
 
-    ["st-title", "st-stage", "st-hostility", "st-discount", "st-lowball", "st-distribution", "st-curveball", "st-custom-curveball"].forEach(function (id) {
+    if ($("st-sub-archetype")) {
+      $("st-sub-archetype").addEventListener("change", function (e) {
+        var sub = Engine.CHALLENGER_SUB_ARCHETYPES[e.target.value];
+        if (!sub) return;
+        state.stressDraft.subArchetype = sub.id;
+        state.stressDraft.challenger = sub.group;
+        state.stressDraft.buyerEasi = sub.defaultEasi;
+        state.stressDraft.characterName = sub.defaultName;
+        state.stressDraft.characterRole = sub.defaultRole;
+        state.stressDraft.avatarStyle = sub.defaultAvatarStyle;
+        state.stressDraft.characterMood = sub.defaultMood;
+        if ($("st-char-name")) $("st-char-name").value = sub.defaultName;
+        if ($("st-char-role")) $("st-char-role").value = sub.defaultRole;
+        if ($("st-avatar-style")) $("st-avatar-style").value = sub.defaultAvatarStyle;
+        if ($("st-mood")) $("st-mood").value = sub.defaultMood;
+        syncSegGroup("#st-easi-group", sub.defaultEasi);
+        syncSegGroup("#st-challenger-group", sub.group);
+        readStressDraftFromForm();
+      });
+    }
+
+    ["st-title", "st-stage", "st-avatar-style", "st-char-name", "st-char-role", "st-mood", "st-hostility", "st-discount", "st-lowball", "st-distribution", "st-curveball", "st-custom-curveball"].forEach(function (id) {
       var el = $(id);
       if (el) el.addEventListener("input", readStressDraftFromForm);
       if (el && el.tagName === "SELECT") el.addEventListener("change", readStressDraftFromForm);
@@ -1132,11 +1516,12 @@
       }
       listEl.innerHTML = state.savedDrills.map(function (d, idx) {
         var st = Engine.computeStressIndex(d);
+        var sub = Engine.CHALLENGER_SUB_ARCHETYPES[d.subArchetype] || Engine.CHALLENGER_SUB_ARCHETYPES.sceptic;
         return (
           '<div class="saved-drill-item">' +
             '<div>' +
               '<strong style="font-size:13px;">' + escapeHtml(d.title) + '</strong>' +
-              '<div class="saved-drill-meta">' + escapeHtml(d.stage) + ' · ' + cap(d.buyerEasi) + '/' + cap(d.challenger) + ' · Stress ' + st.score + '/100</div>' +
+              '<div class="saved-drill-meta">' + escapeHtml(d.stage) + ' · ' + escapeHtml(d.characterName || sub.defaultName) + ' (' + escapeHtml(sub.shortName) + ') · Stress ' + st.score + '/100</div>' +
             '</div>' +
             '<div class="saved-drill-actions">' +
               '<button type="button" class="btn btn-primary btn-xs btn-launch-saved" data-idx="' + idx + '">Launch</button>' +
@@ -1181,22 +1566,39 @@
           stage: "Negotiate to Win",
           buyerEasi: "red",
           challenger: "blocker",
+          subArchetype: "blocker",
+          characterName: "Klaus Becker",
+          characterRole: "Director of Procurement",
+          avatarStyle: "boardroom_chair",
+          characterMood: "defensive",
+          reactionProfile: {
+            intensity: "walkout",
+            triggers: {
+              discount_offer: "walkout_warn",
+              weak_roi: "walkout_warn",
+              empathetic_reframe: "cautious_nod",
+              challenger_insight: "defensive_test",
+              technical_bluff: "walkout_warn"
+            }
+          },
+          reactionIntensity: "walkout",
+          incidentId: "black_swan_freight",
           hostility: 10,
           discountPressure: 35,
           competitorLowball: 30,
           timerSeconds: 30,
           distribution: "kappa",
-          curveballId: "p1_outage",
+          curveballId: "black_swan_freight",
           customCurveballText: ""
         });
-        showToast("Loaded Extreme Black Swan preset (Stress 97/100).");
+        showToast("Loaded Extreme Black Swan preset (Walk-Out Risk active).");
       });
     }
 
     if ($("btn-st-launch")) {
       $("btn-st-launch").addEventListener("click", function () {
         readStressDraftFromForm();
-        var cfg = Object.assign({ dealBand: "£1.5M–£2.5M", autoShockOnStart: true }, state.stressDraft);
+        var cfg = Object.assign({ dealBand: "£1.5M–£2.5M", autoShockOnStart: true }, JSON.parse(JSON.stringify(state.stressDraft)));
         startScenario(cfg, true);
         showToast("Stress-Test launched in 3D/VR Arena!");
       });
@@ -1205,7 +1607,7 @@
     if ($("btn-st-save")) {
       $("btn-st-save").addEventListener("click", function () {
         readStressDraftFromForm();
-        state.savedDrills.unshift(Object.assign({}, state.stressDraft));
+        state.savedDrills.unshift(JSON.parse(JSON.stringify(state.stressDraft)));
         state.savedDrills = state.savedDrills.slice(0, 12);
         saveJson(STORAGE_KEYS.savedDrills, state.savedDrills);
         renderSavedDrills();
@@ -1220,7 +1622,7 @@
         copyTextToClipboard(url);
         var fb = $("st-share-feedback");
         if (fb) {
-          fb.innerHTML = "<strong>✓ Shareable Stress-Test Link Copied!</strong> Anyone opening this link auto-loads this exact drill:<br><code>" + escapeHtml(url) + "</code>";
+          fb.innerHTML = "<strong>✓ Shareable Stress-Test Link Copied!</strong> Anyone opening this link auto-loads this exact Character, Mood, Reaction Profile &amp; Incident:<br><code>" + escapeHtml(url) + "</code>";
           fb.classList.remove("is-hidden");
         }
         showToast("Shareable #stress= link copied to clipboard!");
@@ -1236,6 +1638,7 @@
       var allCases = Engine.CRM_CASES.concat(state.customCases);
       grid.innerHTML = allCases.map(function (c) {
         var st = Engine.computeStressIndex(c);
+        var sub = Engine.CHALLENGER_SUB_ARCHETYPES[c.subArchetype] || Engine.CHALLENGER_SUB_ARCHETYPES.sceptic;
         return (
           '<article class="crm-case-card">' +
             '<div>' +
@@ -1249,7 +1652,7 @@
             '<div>' +
               '<div class="crm-tags" style="margin-bottom:10px;">' +
                 '<span class="pill">' + escapeHtml(c.stage) + '</span>' +
-                '<span class="pill">' + cap(c.buyerEasi) + ' / ' + cap(c.challenger) + '</span>' +
+                '<span class="pill">' + cap(c.buyerEasi) + ' / ' + escapeHtml(sub.shortName) + '</span>' +
                 '<span class="pill">' + cap(c.distribution) + '</span>' +
                 '<span class="pill">Stress ' + st.score + '</span>' +
               '</div>' +
@@ -1297,10 +1700,11 @@
       var prevEl = $("crm-anonymized-preview");
       if (prevEl) {
         var ac = res.anonymizedCase;
+        var sub = Engine.CHALLENGER_SUB_ARCHETYPES[ac.subArchetype] || Engine.CHALLENGER_SUB_ARCHETYPES.sceptic;
         prevEl.innerHTML =
           '<div style="font-weight:800;font-size:14px;margin-top:6px;">' + escapeHtml(ac.title) + ' <span class="crm-band">(' + escapeHtml(ac.dealBand) + ')</span></div>' +
           '<div style="margin:6px 0;"><span class="crm-signal-pill">' + escapeHtml(ac.signal) + '</span></div>' +
-          '<div style="font-size:12px;color:var(--hv-text-secondary);">Stage: <strong>' + escapeHtml(ac.stage) + '</strong> · Buyer: <strong>' + cap(ac.buyerEasi) + ' / ' + cap(ac.challenger) + '</strong> · Outlier: <strong>' + cap(ac.distribution) + '</strong></div>';
+          '<div style="font-size:12px;color:var(--hv-text-secondary);">Stage: <strong>' + escapeHtml(ac.stage) + '</strong> · Buyer: <strong>' + cap(ac.buyerEasi) + ' / ' + escapeHtml(sub.name) + '</strong> · Outlier: <strong>' + cap(ac.distribution) + '</strong></div>';
       }
 
       showToast("Scrubbed " + res.scrubbedItems.length + " PII/value entities 100% locally in browser.");
@@ -1363,10 +1767,11 @@
     }
 
     /* ------------------------------------------------------------------------
-     * INITIAL BOOT: Check for Shareable #stress= URL Hash, Else Load Case 1
+     * INITIAL BOOT: Render Static Director Controls + Load #stress= or Case 1
      * ------------------------------------------------------------------------ */
+    renderDirectorControlsStatic();
     renderFifaTab();
-    renderStressPreview();
+    applyStressDraftToForm(state.stressDraft);
     renderSavedDrills();
     renderCrmCases();
 

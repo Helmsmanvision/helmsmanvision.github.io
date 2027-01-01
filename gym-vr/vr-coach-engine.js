@@ -1,14 +1,17 @@
 /* ============================================================================
  * Helmsman Vision — vr-coach-engine.js
  * Complete Client-Side Adaptive Coaching Engine:
- *   - EASI 4-Color Behavioral Profiles & Opposite-Pole Flex Matrix
- *   - Challenger Sale Personas (Blocker / Talker / Mobilizer)
+ *   - EASI 4-Colour Behavioural Profiles & Opposite-Pole Flex Matrix
+ *   - Challenger Customer 7 Sub-Archetypes (VR 3 MindMap) + 3 Groups
+ *   - Live Character Customisation (Name, Role, EASI, Avatar Visual Style)
+ *   - Live Character Mood Controller (6 Moods) & Programmable Avatar Reactions
+ *   - Live Outside Incident / Meeting Disruption Director (6 Presets + Custom)
  *   - Statistical Outlier Distributions (Normal / Lognormal / Weibull / Kappa)
  *   - 4-Turn Adaptive Boardroom Roleplay & Live Curveball Shock Injection
  *   - "What Would Top Performer ABC Do Here?" 3-Master Coach Generator
  *   - FIFA 0-99 Ultimate Seller Card + 6 Targeted Skill Games
  *   - Manager Stress-Test Index Calculator + Shareable #stress= URL Codec
- *   - 100% On-Device CRM CSV Row Anonymizer & Case Replicator
+ *   - 100% On-Device CRM CSV Row Anonymiser & Case Replicator
  * ============================================================================ */
 (function (global) {
   "use strict";
@@ -36,14 +39,14 @@
       role: "Collaborator",
       opposite: "red",
       cue: "Consensus-seeking, risk-averse to team disruption. De-risk rollout, change management, and stakeholder harmony.",
-      buyerVoice: "Our operations teams are stretched thin—how do we guarantee this won't destabilize Q3 delivery?"
+      buyerVoice: "Our operations teams are stretched thin—how do we guarantee this won't destabilise Q3 delivery?"
     },
     blue: {
       id: "blue",
       name: "Blue",
       role: "Analyst",
       opposite: "yellow",
-      cue: "Evidence-driven, skeptical of unverified claims. Bring audited benchmarks, downside math, and SLA governance.",
+      cue: "Evidence-driven, sceptical of unverified claims. Bring audited benchmarks, downside math, and SLA governance.",
       buyerVoice: "Your ROI deck assumes linear adoption. Show me the audited downside model and SLA penalties."
     }
   };
@@ -52,7 +55,7 @@
     blocker: {
       id: "blocker",
       label: "Blocker",
-      description: "Actively protects status quo, demands steep concessions or stalls procurement sign-off.",
+      description: "Actively protects the status quo, demands steep concessions or stalls procurement sign-off.",
       tensionBias: 10
     },
     talker: {
@@ -63,9 +66,397 @@
     },
     mobilizer: {
       id: "mobilizer",
-      label: "Mobilizer",
+      label: "Mobiliser",
       description: "High-leverage internal champion who challenges you hard because they must defend the business case to the CFO.",
       tensionBias: 4
+    }
+  };
+
+  /* --------------------------------------------------------------------------
+   * All 7 Challenger Customer Sub-Archetypes (VR 3 MindMap)
+   * -------------------------------------------------------------------------- */
+  var CHALLENGER_SUB_ORDER = [
+    "go_getter",
+    "teacher",
+    "sceptic",
+    "guide",
+    "friend",
+    "climber",
+    "blocker"
+  ];
+
+  var CHALLENGER_SUB_ARCHETYPES = {
+    go_getter: {
+      id: "go_getter",
+      name: "The Go-Getter",
+      shortName: "Go-Getter",
+      group: "mobilizer",
+      groupLabel: "Mobiliser",
+      tagline: "Gets it Done",
+      defaultName: "Mads Lind",
+      defaultRole: "VP of Operations",
+      defaultEasi: "red",
+      defaultAvatarStyle: "executive_formal",
+      defaultMood: "impatient",
+      tensionBias: 6,
+      description: "Action-focused Mobiliser who drives internal consensus rapidly once convinced of measurable commercial impact.",
+      voiceStyle: "Give me the hard operational upside and a crisp 90-day execution path—if this moves EBITDA, I will drive it through the committee myself."
+    },
+    teacher: {
+      id: "teacher",
+      name: "The Teacher",
+      shortName: "Teacher",
+      group: "mobilizer",
+      groupLabel: "Mobiliser",
+      tagline: "Sells the Vision",
+      defaultName: "Sofie Nørgaard",
+      defaultRole: "Chief Transformation Officer",
+      defaultEasi: "yellow",
+      defaultAvatarStyle: "boardroom_chair",
+      defaultMood: "enthusiastic",
+      tensionBias: 2,
+      description: "Persuasive Mobiliser who loves bold commercial insights and excels at evangelising a compelling strategic narrative internally.",
+      voiceStyle: "I like the disruptive angle, yet I need a sharp Board story with clear proof points so I can teach our leadership team why inaction is the real risk."
+    },
+    sceptic: {
+      id: "sceptic",
+      name: "The Sceptic",
+      shortName: "Sceptic",
+      group: "mobilizer",
+      groupLabel: "Mobiliser",
+      tagline: "Makes You Prove It",
+      defaultName: "Henrik Dalgaard",
+      defaultRole: "Group CFO",
+      defaultEasi: "blue",
+      defaultAvatarStyle: "nordic_pragmatist",
+      defaultMood: "sceptical",
+      tensionBias: 9,
+      description: "Rigorous Mobiliser who interrogates every assumption—hardest to win over, but your strongest internal defender once proven right.",
+      voiceStyle: "Do not give me marketing adjectives. Walk me through the conservative downside model, audited peer numbers, and contractual SLA remedies."
+    },
+    guide: {
+      id: "guide",
+      name: "The Guide",
+      shortName: "Guide",
+      group: "talker",
+      groupLabel: "Talker",
+      tagline: "Tells You Everything",
+      defaultName: "Kasper Holm",
+      defaultRole: "Head of Commercial Ops",
+      defaultEasi: "green",
+      defaultAvatarStyle: "nordic_pragmatist",
+      defaultMood: "calm",
+      tensionBias: 1,
+      description: "Helpful insider Talker who shares rich organisational context openly, yet lacks authority to force a tough Board decision.",
+      voiceStyle: "I am happy to share how Finance and IT are reacting behind the scenes, though getting everyone aligned before quarter-end will take careful choreography."
+    },
+    friend: {
+      id: "friend",
+      name: "The Friend",
+      shortName: "Friend",
+      group: "talker",
+      groupLabel: "Talker",
+      tagline: "Likes to Hang Out",
+      defaultName: "Camilla Krogh",
+      defaultRole: "Senior Programme Manager",
+      defaultEasi: "yellow",
+      defaultAvatarStyle: "tech_architect",
+      defaultMood: "enthusiastic",
+      tensionBias: 0,
+      description: "Warm, affable Talker who enjoys meetings and rapport, creating a false sense of momentum while avoiding hard commercial commitments.",
+      voiceStyle: "We always have such great conversations! Let's keep the energy going and maybe circle back next month once the team catches its breath."
+    },
+    climber: {
+      id: "climber",
+      name: "The Climber",
+      shortName: "Climber",
+      group: "talker",
+      groupLabel: "Talker",
+      tagline: "Out for Themselves",
+      defaultName: "Anders Vester",
+      defaultRole: "VP of Strategy",
+      defaultEasi: "red",
+      defaultAvatarStyle: "executive_formal",
+      defaultMood: "distracted",
+      tensionBias: 7,
+      description: "Politically ambitious Talker focused primarily on personal visibility and quick wins rather than broader organisational consensus.",
+      voiceStyle: "If I attach my name to this initiative before the Board review, what visible win can I put in front of the CEO within sixty days?"
+    },
+    blocker: {
+      id: "blocker",
+      name: "The Blocker",
+      shortName: "Blocker",
+      group: "blocker",
+      groupLabel: "Blocker",
+      tagline: "Protects the Status Quo",
+      defaultName: "Klaus Becker",
+      defaultRole: "Director of Procurement",
+      defaultEasi: "blue",
+      defaultAvatarStyle: "boardroom_chair",
+      defaultMood: "defensive",
+      tensionBias: 12,
+      description: "Entrenched Blocker who resists disruption, weaponises procurement clauses, and stalls deals unless Cost of Inaction is irrefutable.",
+      voiceStyle: "Our incumbent process works well enough and switching creates operational exposure. Unless you cut fees sharply and accept a break clause, we are staying put."
+    }
+  };
+
+  /* --------------------------------------------------------------------------
+   * 4 Visual Avatar Silhouettes / Styles
+   * -------------------------------------------------------------------------- */
+  var AVATAR_STYLES = {
+    executive_formal: {
+      id: "executive_formal",
+      label: "Executive Formal",
+      shortLabel: "Executive Formal",
+      description: "Structured tailored blazer, crisp collar & tie, authoritative C-suite silhouette."
+    },
+    tech_architect: {
+      id: "tech_architect",
+      label: "Tech Architect",
+      shortLabel: "Tech Architect",
+      description: "Sleek dark mock-turtleneck under unstructured jacket, rimless spectacles, telemetry pin."
+    },
+    boardroom_chair: {
+      id: "boardroom_chair",
+      label: "Boardroom Chair",
+      shortLabel: "Boardroom Chair",
+      description: "Broad double-breasted executive silhouette, distinguished silver trim, gold lapel pin."
+    },
+    nordic_pragmatist: {
+      id: "nordic_pragmatist",
+      label: "Nordic Pragmatist",
+      shortLabel: "Nordic Pragmatist",
+      description: "Minimalist Scandinavian open-collar blazer over fine knit, clean understated profile."
+    }
+  };
+
+  /* --------------------------------------------------------------------------
+   * 6 Live Character Moods (Manager / Trainer Director Controls)
+   * -------------------------------------------------------------------------- */
+  var CHARACTER_MOODS = {
+    calm: {
+      id: "calm",
+      label: "Calm",
+      aura: "cyan",
+      trustShift: 4,
+      tensionShift: -8,
+      cue: "Composed posture & steady eye contact",
+      replyPrefix: "Let's look at this methodically. "
+    },
+    sceptical: {
+      id: "sceptical",
+      label: "Sceptical",
+      aura: "amber",
+      trustShift: -6,
+      tensionShift: 9,
+      cue: "Furrows brow & leans back",
+      replyPrefix: "I remain unconvinced—prove that assumption. "
+    },
+    impatient: {
+      id: "impatient",
+      label: "Impatient",
+      aura: "orange",
+      trustShift: -5,
+      tensionShift: 14,
+      cue: "Glances at watch impatiently",
+      replyPrefix: "Time is tight—get straight to the point. "
+    },
+    defensive: {
+      id: "defensive",
+      label: "Defensive",
+      aura: "red",
+      trustShift: -12,
+      tensionShift: 19,
+      cue: "Crosses arms & narrows gaze",
+      replyPrefix: "Hold on—you are pushing too hard without addressing our risk. "
+    },
+    distracted: {
+      id: "distracted",
+      label: "Distracted",
+      aura: "violet",
+      trustShift: -6,
+      tensionShift: 10,
+      cue: "Checks phone & shifts gaze away",
+      replyPrefix: "Sorry, my inbox is blowing up—keep this brief. "
+    },
+    enthusiastic: {
+      id: "enthusiastic",
+      label: "Enthusiastic",
+      aura: "green",
+      trustShift: 12,
+      tensionShift: -12,
+      cue: "Nods & leans forward intently",
+      replyPrefix: "Now that resonates strongly—let's build on it. "
+    }
+  };
+
+  /* --------------------------------------------------------------------------
+   * Programmable Avatar Reaction Profile (Triggers x Responses x Intensity)
+   * -------------------------------------------------------------------------- */
+  var REACTION_INTENSITIES = {
+    mild: { id: "mild", label: "Mild", mult: 0.75, stressAdd: 0 },
+    sharp: { id: "sharp", label: "Sharp", mult: 1.15, stressAdd: 5 },
+    walkout: { id: "walkout", label: "Walk-Out Risk", mult: 1.55, stressAdd: 12 }
+  };
+
+  var REACTION_TRIGGERS = {
+    discount_offer: {
+      id: "discount_offer",
+      label: "Discount Offer",
+      polarity: "negative",
+      options: [
+        { id: "sceptical_freeze", label: "Sceptical Freeze", mood: "sceptical", cue: "Furrows brow & leans back — questions initial pricing integrity", trust: -5, tension: 7, score: -8 },
+        { id: "push_back_hard", label: "Demand Deeper Cut", mood: "impatient", cue: "Taps table & demands an extra 10% concession", trust: -7, tension: 11, score: -12 },
+        { id: "walkout_warn", label: "Procurement Escalation", mood: "defensive", cue: "Closes notebook — threatens to hand deal straight to Procurement", trust: -10, tension: 15, score: -15 },
+        { id: "cautious_nod", label: "Cautious Interest", mood: "calm", cue: "Nods cautiously — asks what trade-off is attached", trust: -1, tension: 2, score: -3 }
+      ]
+    },
+    weak_roi: {
+      id: "weak_roi",
+      label: "Weak ROI Proof",
+      polarity: "negative",
+      options: [
+        { id: "demand_proof", label: "Demand Audited Proof", mood: "sceptical", cue: "Furrows brow & leans back — demands audited downside math", trust: -6, tension: 9, score: -9 },
+        { id: "brush_off", label: "Impatient Brush-Off", mood: "impatient", cue: "Glances at watch impatiently — dismisses vague claims", trust: -8, tension: 12, score: -11 },
+        { id: "walkout_warn", label: "Walk-Out Threat", mood: "defensive", cue: "Pushes chair back — threatens to end meeting early", trust: -11, tension: 16, score: -15 },
+        { id: "polite_drift", label: "Polite Disengagement", mood: "distracted", cue: "Glances down at phone — loses urgency", trust: -4, tension: 5, score: -6 }
+      ]
+    },
+    empathetic_reframe: {
+      id: "empathetic_reframe",
+      label: "Empathetic Reframe",
+      polarity: "positive",
+      options: [
+        { id: "warm_lean_in", label: "Warm & Lean In", mood: "enthusiastic", cue: "Relaxes shoulders & nods warmly — trust visibly rises", trust: 9, tension: -11, score: 8 },
+        { id: "cautious_nod", label: "Cautious Nod", mood: "calm", cue: "Nods measuredly — tension softens across the table", trust: 6, tension: -7, score: 5 },
+        { id: "test_deeper", label: "Appreciate & Probe", mood: "calm", cue: "Appreciates empathy, then asks for crisp next steps", trust: 5, tension: -5, score: 4 },
+        { id: "still_guarded", label: "Stay Guarded", mood: "sceptical", cue: "Acknowledges courtesy, yet keeps posture guarded", trust: 2, tension: -2, score: 1 }
+      ]
+    },
+    challenger_insight: {
+      id: "challenger_insight",
+      label: "Challenger Insight",
+      polarity: "positive",
+      options: [
+        { id: "lean_in_engage", label: "Lean In & Engage", mood: "enthusiastic", cue: "Nods & leans forward intently — reframe lands cleanly", trust: 10, tension: -9, score: 9 },
+        { id: "cautious_nod", label: "Respectful Challenge", mood: "calm", cue: "Raises eyebrow with respect — engages on Cost of Inaction", trust: 7, tension: -6, score: 6 },
+        { id: "defensive_test", label: "Push Back First", mood: "sceptical", cue: "Tests your benchmark sharply before conceding the point", trust: 3, tension: 3, score: 4 },
+        { id: "push_back_hard", label: "Defensive Pushback", mood: "defensive", cue: "Crosses arms — resists external benchmark comparison", trust: -2, tension: 7, score: 1 }
+      ]
+    },
+    technical_bluff: {
+      id: "technical_bluff",
+      label: "Technical Bluff",
+      polarity: "negative",
+      options: [
+        { id: "push_back_hard", label: "Call Out Bluff Hard", mood: "defensive", cue: "Narrows eyes & challenges unverified technical claim", trust: -9, tension: 14, score: -12 },
+        { id: "demand_proof", label: "Demand Architecture Spec", mood: "sceptical", cue: "Furrows brow — asks for verified compliance documentation", trust: -6, tension: 9, score: -8 },
+        { id: "walkout_warn", label: "Immediate Walk-Out Risk", mood: "defensive", cue: "Closes laptop sharply — questions vendor credibility", trust: -13, tension: 18, score: -16 },
+        { id: "sceptical_freeze", label: "Cold Silence", mood: "sceptical", cue: "Falls quiet & jots down a red flag note", trust: -5, tension: 8, score: -7 }
+      ]
+    }
+  };
+
+  function createDefaultReactionProfile() {
+    return {
+      intensity: "sharp",
+      triggers: {
+        discount_offer: "sceptical_freeze",
+        weak_roi: "demand_proof",
+        empathetic_reframe: "warm_lean_in",
+        challenger_insight: "lean_in_engage",
+        technical_bluff: "push_back_hard"
+      }
+    };
+  }
+
+  /* --------------------------------------------------------------------------
+   * Live Outside Incidents / Meeting Disruptions (VR 3 MindMap Unknown Factors)
+   * -------------------------------------------------------------------------- */
+  var OUTSIDE_INCIDENTS = {
+    son_sick: {
+      id: "son_sick",
+      label: "Son / Family Sick Call",
+      shortLabel: "Son / Family Sick",
+      category: "Personal Emergency",
+      banner: "FAMILY CALL · SON SICK",
+      mood: "distracted",
+      reactionCue: "Answers urgent phone call — visibly worried about family",
+      trustDelta: -4,
+      tensionDelta: 15,
+      stressAdd: 10,
+      prompt: "Excuse me for ten seconds—that's the school nurse calling. My son has just come down with a high fever and needs collecting within the hour. Look, my head is suddenly half out of this room—how do you want to handle the next two minutes?",
+      coachNote: "EMPATHY & COMPOSURE TEST: Acknowledge their son and family immediately, offer to pause or compress to one essential next step—never pitch slides aggressively over a personal crisis."
+    },
+    cfo_budget_cut: {
+      id: "cfo_budget_cut",
+      label: "Sudden CFO Budget Cut (-20%)",
+      shortLabel: "CFO Budget Cut -20%",
+      category: "Finance Freeze",
+      banner: "CFO ALERT · -20% BUDGET CUT",
+      mood: "defensive",
+      reactionCue: "Reads CFO message & crosses arms defensively",
+      trustDelta: -11,
+      tensionDelta: 20,
+      stressAdd: 14,
+      prompt: "Stop right there—Group Finance just posted an immediate 20% budget cut across all Q4 commercial initiatives. Unless we restructure this into a self-funding phased wave or prove rapid payback, this deal gets parked today.",
+      coachNote: "BUDGET SHOCK: Do not panic-discount core value; quantify Cost of Inaction and propose a phased, self-funding structure tied to Board EBITDA protection."
+    },
+    black_swan_freight: {
+      id: "black_swan_freight",
+      label: "Black Swan Market / Freight Shock",
+      shortLabel: "Black Swan Shock",
+      category: "Macro Turbulence",
+      banner: "BLACK SWAN · MARKET / FREIGHT SHOCK",
+      mood: "sceptical",
+      reactionCue: "Stares at breaking market alert & furrows brow",
+      trustDelta: -9,
+      tensionDelta: 21,
+      stressAdd: 15,
+      prompt: "Did you just see the breaking wire? Freight rates and raw material indices just jumped 35% overnight. Our Executive Committee is in emergency mode—why on earth would we commit capital right now when our margin outlook just shifted?",
+      coachNote: "BLACK SWAN CONTAINMENT: Stay calm under macro turbulence; connect Helmsman directly to forecast resilience, margin protection, and early outlier detection."
+    },
+    urgent_ceo_call: {
+      id: "urgent_ceo_call",
+      label: "Urgent CEO Phone Call",
+      shortLabel: "Urgent CEO Call",
+      category: "Executive Interruption",
+      banner: "INTERRUPTION · URGENT CEO CALL",
+      mood: "distracted",
+      reactionCue: "Checks urgent CEO message & glances at watch",
+      trustDelta: -6,
+      tensionDelta: 14,
+      stressAdd: 10,
+      prompt: "Hold on—that's the CEO pinging me about tomorrow's investor briefing. I have literally three minutes left before I have to step out of this boardroom. Give me the single sharpest reason this stays on Friday's executive agenda.",
+      coachNote: "EXECUTIVE SCARCITY: Respect their time immediately; compress to one Board-level headline and lock a concrete follow-up slot before they leave."
+    },
+    p1_outage_alert: {
+      id: "p1_outage_alert",
+      label: "P1 Production Outage Alert",
+      shortLabel: "P1 Outage Alert",
+      category: "IT Escalation",
+      banner: "IT ESCALATION · P1 PRODUCTION OUTAGE",
+      mood: "defensive",
+      reactionCue: "Receives P1 outage alert — leans back sharply",
+      trustDelta: -14,
+      tensionDelta: 23,
+      stressAdd: 16,
+      prompt: "Before we talk contract terms, our VP of Operations just escalated P1 Production Outage #4812 from the pilot environment—two hours of stalled telemetry right before our steering review. Why should I put my credibility behind this?",
+      coachNote: "OPERATIONAL RECOVERY: Own accountability transparently, commit to written root-cause & SLA governance, and separate containment from long-term value."
+    },
+    competitor_20_email: {
+      id: "competitor_20_email",
+      label: "Competitor 20%-Off Email",
+      shortLabel: "Competitor -20% Email",
+      category: "Competitive Undercut",
+      banner: "INBOX FLASH · COMPETITOR 20% OFF",
+      mood: "impatient",
+      reactionCue: "Reads competitor email & taps desk impatiently",
+      trustDelta: -8,
+      tensionDelta: 18,
+      stressAdd: 12,
+      prompt: "A written email just landed in my inbox from your main competitor offering 20% off annual licence fees plus waived onboarding if we sign by Thursday. Match that or explain why I shouldn't hand this straight to Procurement.",
+      coachNote: "MARGIN DEFENCE: Refuse unilateral price matching; expose total cost of ownership risk and trade value-for-value terms."
     }
   };
 
@@ -131,7 +522,7 @@
       label: "30% Competitor Lowball",
       trustDelta: -8,
       tensionDelta: 18,
-      prompt: "Your main competitor just landed on my desk with a written offer 30% below your ACV plus free migration services. Match that discount today or Procurement closes the RFP in their favor."
+      prompt: "Your main competitor just landed on my desk with a written offer 30% below your ACV plus free migration services. Match that discount today or Procurement closes the RFP in their favour."
     },
     procurement_break: {
       id: "procurement_break",
@@ -143,7 +534,7 @@
   };
 
   /* --------------------------------------------------------------------------
-   * 6 Pre-Loaded Anonymized Enterprise CRM Cases (Zero Real PII)
+   * 6 Pre-Loaded Anonymised Enterprise CRM Cases (Zero Real PII)
    * -------------------------------------------------------------------------- */
   var CRM_CASES = [
     {
@@ -154,13 +545,18 @@
       stage: "Solution Proposed",
       buyerEasi: "blue",
       challenger: "blocker",
+      subArchetype: "sceptic",
+      characterName: "Henrik Dalgaard",
+      characterRole: "Group CFO",
+      avatarStyle: "nordic_pragmatist",
+      characterMood: "sceptical",
       distribution: "weibull",
       hostility: 7,
       discountPressure: 20,
       competitorLowball: 15,
       timerSeconds: 0,
       curveballId: "capex_freeze",
-      summary: "High forecast confidence masks a silent Blue CFO Blocker demanding audited TCO math before releasing capex.",
+      summary: "High forecast confidence masks a silent Blue CFO Sceptic demanding audited TCO math before releasing capex.",
       openingLine: "Your champion marked this 80% likely to close this month, yet I haven't seen a single audited sensitivity model showing how this pays back inside 12 months. Why shouldn't we push this to Q2?"
     },
     {
@@ -171,6 +567,11 @@
       stage: "Negotiate to Win",
       buyerEasi: "red",
       challenger: "blocker",
+      subArchetype: "blocker",
+      characterName: "Klaus Becker",
+      characterRole: "Director of Operations & Procurement",
+      avatarStyle: "boardroom_chair",
+      characterMood: "defensive",
       distribution: "kappa",
       hostility: 8,
       discountPressure: 25,
@@ -188,6 +589,11 @@
       stage: "Discovery",
       buyerEasi: "green",
       challenger: "talker",
+      subArchetype: "guide",
+      characterName: "Kasper Holm",
+      characterRole: "Plant Operations Director",
+      avatarStyle: "nordic_pragmatist",
+      characterMood: "calm",
       distribution: "lognormal",
       hostility: 5,
       discountPressure: 10,
@@ -195,7 +601,7 @@
       timerSeconds: 0,
       curveballId: "sponsor_leaves",
       summary: "Friendly plant director stalled for 28 days due to cross-functional consensus paralysis and fear of rollout friction.",
-      openingLine: "We really enjoyed the earlier workshops, truly—but our works council and IT operations team feel we already have too many change programs running this quarter. Maybe we revisit in six months?"
+      openingLine: "We really enjoyed the earlier workshops, truly—but our works council and IT operations team feel we already have too many change programmes running this quarter. Maybe we revisit in six months?"
     },
     {
       id: "case-benelux-maritime-d",
@@ -205,6 +611,11 @@
       stage: "Negotiate to Win",
       buyerEasi: "red",
       challenger: "talker",
+      subArchetype: "climber",
+      characterName: "Anders Vester",
+      characterRole: "VP of Commercial Strategy",
+      avatarStyle: "executive_formal",
+      characterMood: "impatient",
       distribution: "kappa",
       hostility: 8,
       discountPressure: 30,
@@ -222,14 +633,19 @@
       stage: "Renewal Defence",
       buyerEasi: "blue",
       challenger: "mobilizer",
+      subArchetype: "go_getter",
+      characterName: "Mads Lind",
+      characterRole: "VP of Enterprise Delivery",
+      avatarStyle: "tech_architect",
+      characterMood: "sceptical",
       distribution: "weibull",
       hostility: 6,
       discountPressure: 15,
       competitorLowball: 15,
       timerSeconds: 90,
       curveballId: "procurement_break",
-      summary: "Analytical Mobilizer wants to renew and expand, but Procurement is forcing a 60-day break-clause under audit pressure.",
-      openingLine: "I want to defend this multi-year renewal in front of our Risk Committee, but Procurement inserted a 60-day break clause and questioned our realised utilization. Arm me with concrete proof or we shrink scope."
+      summary: "Analytical Mobiliser wants to renew and expand, but Procurement is forcing a 60-day break-clause under audit pressure.",
+      openingLine: "I want to defend this multi-year renewal in front of our Risk Committee, but Procurement inserted a 60-day break clause and questioned our realised utilisation. Arm me with concrete proof or we shrink scope."
     },
     {
       id: "case-nordic-energy-f",
@@ -239,6 +655,11 @@
       stage: "Solution Proposed",
       buyerEasi: "yellow",
       challenger: "mobilizer",
+      subArchetype: "teacher",
+      characterName: "Sofie Nørgaard",
+      characterRole: "Chief Transformation Officer",
+      avatarStyle: "boardroom_chair",
+      characterMood: "enthusiastic",
       distribution: "lognormal",
       hostility: 6,
       discountPressure: 15,
@@ -260,13 +681,18 @@
       title: "Discovery Depth",
       difficulty: 3,
       targetScore: 78,
-      description: "Uncover hidden Cost of Inaction with a guarded Blue/Blocker CFO before pitching a single product feature.",
+      description: "Uncover hidden Cost of Inaction with a guarded Blue Sceptic CFO before pitching a single product feature.",
       config: {
         title: "FIFA Drill · Discovery Depth (DIS)",
         dealBand: "£1.5M–£2.0M",
         stage: "Discovery",
         buyerEasi: "blue",
-        challenger: "blocker",
+        challenger: "mobilizer",
+        subArchetype: "sceptic",
+        characterName: "Henrik Dalgaard",
+        characterRole: "Group CFO",
+        avatarStyle: "nordic_pragmatist",
+        characterMood: "sceptical",
         distribution: "lognormal",
         hostility: 6,
         discountPressure: 10,
@@ -283,13 +709,18 @@
       title: "Price & Margin Defence",
       difficulty: 4,
       targetScore: 80,
-      description: "Protect ACV and trade value-for-value when a Red Driver demands a 25% discount against a lowball bid.",
+      description: "Protect ACV and trade value-for-value when a Red Go-Getter demands a 25% discount against a lowball bid.",
       config: {
         title: "FIFA Drill · Price & Margin Defence (PRC)",
         dealBand: "£2.0M–£2.5M",
         stage: "Negotiate to Win",
         buyerEasi: "red",
         challenger: "blocker",
+        subArchetype: "blocker",
+        characterName: "Klaus Becker",
+        characterRole: "Director of Procurement",
+        avatarStyle: "boardroom_chair",
+        characterMood: "impatient",
         distribution: "weibull",
         hostility: 8,
         discountPressure: 25,
@@ -313,6 +744,11 @@
         stage: "Solution Proposed",
         buyerEasi: "green",
         challenger: "talker",
+        subArchetype: "friend",
+        characterName: "Camilla Krogh",
+        characterRole: "Senior Programme Manager",
+        avatarStyle: "tech_architect",
+        characterMood: "calm",
         distribution: "normal",
         hostility: 5,
         discountPressure: 10,
@@ -336,6 +772,11 @@
         stage: "Negotiate to Win",
         buyerEasi: "red",
         challenger: "blocker",
+        subArchetype: "go_getter",
+        characterName: "Mads Lind",
+        characterRole: "VP of Operations",
+        avatarStyle: "executive_formal",
+        characterMood: "defensive",
         distribution: "kappa",
         hostility: 9,
         discountPressure: 20,
@@ -360,6 +801,11 @@
         stage: "Solution Proposed",
         buyerEasi: "blue",
         challenger: "mobilizer",
+        subArchetype: "sceptic",
+        characterName: "Henrik Dalgaard",
+        characterRole: "Group CFO",
+        avatarStyle: "nordic_pragmatist",
+        characterMood: "sceptical",
         distribution: "weibull",
         hostility: 6,
         discountPressure: 15,
@@ -383,6 +829,11 @@
         stage: "Negotiate to Win",
         buyerEasi: "yellow",
         challenger: "mobilizer",
+        subArchetype: "teacher",
+        characterName: "Sofie Nørgaard",
+        characterRole: "Chief Transformation Officer",
+        avatarStyle: "boardroom_chair",
+        characterMood: "enthusiastic",
         distribution: "weibull",
         hostility: 6,
         discountPressure: 20,
@@ -412,6 +863,40 @@
     return v < min ? min : v > max ? max : v;
   }
 
+  function cap(str) {
+    return str ? str.charAt(0).toUpperCase() + str.slice(1) : "";
+  }
+
+  function getSubArchetypeForGroup(groupId) {
+    if (groupId === "mobilizer") return "sceptic";
+    if (groupId === "talker") return "guide";
+    return "blocker";
+  }
+
+  function resolveSubArchetype(cfg) {
+    if (cfg && cfg.subArchetype && CHALLENGER_SUB_ARCHETYPES[cfg.subArchetype]) {
+      return CHALLENGER_SUB_ARCHETYPES[cfg.subArchetype];
+    }
+    var fallbackKey = getSubArchetypeForGroup(cfg ? cfg.challenger : "blocker");
+    return CHALLENGER_SUB_ARCHETYPES[fallbackKey];
+  }
+
+  function mergeReactionProfile(raw) {
+    var def = createDefaultReactionProfile();
+    if (!raw || typeof raw !== "object") return def;
+    var intensity = REACTION_INTENSITIES[raw.intensity] ? raw.intensity : def.intensity;
+    var triggers = Object.assign({}, def.triggers);
+    if (raw.triggers && typeof raw.triggers === "object") {
+      for (var k in def.triggers) {
+        if (Object.prototype.hasOwnProperty.call(raw.triggers, k) && REACTION_TRIGGERS[k]) {
+          var validOpt = REACTION_TRIGGERS[k].options.some(function (o) { return o.id === raw.triggers[k]; });
+          if (validOpt) triggers[k] = raw.triggers[k];
+        }
+      }
+    }
+    return { intensity: intensity, triggers: triggers };
+  }
+
   function computeFriction(repEasi, buyerEasi) {
     if (repEasi === buyerEasi) {
       return { level: "Low", label: "Rep " + cap(repEasi) + " vs Buyer " + cap(buyerEasi) + " · Natural Rapport" };
@@ -423,12 +908,8 @@
     return { level: "Moderate", label: "Rep " + cap(repEasi) + " vs Buyer " + cap(buyerEasi) + " · Moderate Pace Gap" };
   }
 
-  function cap(str) {
-    return str ? str.charAt(0).toUpperCase() + str.slice(1) : "";
-  }
-
   /* --------------------------------------------------------------------------
-   * Manager Stress-Test Index Calculator (0-100) + URL Hash Codec
+   * Manager Stress-Test Index Calculator (0-100) + Shareable #stress= URL Codec
    * -------------------------------------------------------------------------- */
   function computeStressIndex(params) {
     var hostility = clamp(Number(params.hostility || 5), 1, 10);
@@ -436,14 +917,17 @@
     var lowball = clamp(Number(params.competitorLowball || 0), 0, 40);
     var timer = Number(params.timerSeconds || 0);
     var dist = OUTLIER_DISTRIBUTIONS[params.distribution] || OUTLIER_DISTRIBUTIONS.weibull;
-    var arch = CHALLENGER_ARCHETYPES[params.challenger] || CHALLENGER_ARCHETYPES.blocker;
+    var sub = resolveSubArchetype(params);
+    var intensity = REACTION_INTENSITIES[params.reactionIntensity || (params.reactionProfile && params.reactionProfile.intensity)] || REACTION_INTENSITIES.sharp;
+    var incident = OUTSIDE_INCIDENTS[params.incidentId];
 
-    var hostilityPts = Math.round((hostility / 10) * 32);
-    var commercialPts = Math.round(((discount + lowball) / 80) * 28);
+    var hostilityPts = Math.round((hostility / 10) * 30);
+    var commercialPts = Math.round(((discount + lowball) / 80) * 26);
     var timePts = timer === 30 ? 18 : (timer === 60 ? 12 : (timer === 90 ? 6 : 0));
-    var tailPts = Math.round((dist.stressWeight / 24) * 16) + (arch.id === "blocker" ? 6 : 2);
+    var tailPts = Math.round((dist.stressWeight / 24) * 14) + Math.round((sub.tensionBias / 12) * 6);
+    var directorPts = Math.round((intensity.stressAdd || 0) * 0.45) + (incident ? Math.round((incident.stressAdd || 8) * 0.35) : 0);
 
-    var total = clamp(hostilityPts + commercialPts + timePts + tailPts, 10, 100);
+    var total = clamp(hostilityPts + commercialPts + timePts + tailPts + directorPts, 10, 100);
     var tier = "Standard";
     var tierClass = "tier-standard";
     if (total >= 82) {
@@ -462,20 +946,31 @@
       tier: tier,
       tierClass: tierClass,
       breakdown: [
-        { label: "Buyer Hostility", pct: Math.round((hostilityPts / 32) * 100) },
-        { label: "Commercial Squeeze", pct: Math.round((commercialPts / 28) * 100) },
-        { label: "Clock Pressure", pct: Math.round((timePts / 18) * 100) },
-        { label: "Outlier Tail Risk", pct: Math.round((tailPts / 22) * 100) }
+        { label: "Buyer Hostility", pct: Math.min(100, Math.round((hostilityPts / 30) * 100)) },
+        { label: "Commercial Squeeze", pct: Math.min(100, Math.round((commercialPts / 26) * 100)) },
+        { label: "Clock Pressure", pct: Math.min(100, Math.round((timePts / 18) * 100)) },
+        { label: "Outlier & Director Load", pct: Math.min(100, Math.round(((tailPts + directorPts) / 26) * 100)) }
       ]
     };
   }
 
   function encodeStressConfig(cfg) {
+    var sub = resolveSubArchetype(cfg);
+    var rp = mergeReactionProfile(cfg.reactionProfile || { intensity: cfg.reactionIntensity, triggers: cfg.reactionTriggers });
     var payload = {
       t: String(cfg.title || "Custom Stress-Test").slice(0, 72),
       s: String(cfg.stage || "Negotiate to Win"),
-      e: EASI_PROFILES[cfg.buyerEasi] ? cfg.buyerEasi : "blue",
-      c: CHALLENGER_ARCHETYPES[cfg.challenger] ? cfg.challenger : "blocker",
+      e: EASI_PROFILES[cfg.buyerEasi] ? cfg.buyerEasi : sub.defaultEasi,
+      c: CHALLENGER_ARCHETYPES[cfg.challenger] ? cfg.challenger : sub.group,
+      sa: sub.id,
+      cn: String(cfg.characterName || sub.defaultName).slice(0, 42),
+      cr: String(cfg.characterRole || sub.defaultRole).slice(0, 48),
+      av: AVATAR_STYLES[cfg.avatarStyle] ? cfg.avatarStyle : sub.defaultAvatarStyle,
+      md: CHARACTER_MOODS[cfg.characterMood] ? cfg.characterMood : sub.defaultMood,
+      ri: rp.intensity,
+      rp: rp.triggers,
+      inc: String(cfg.incidentId || ""),
+      inct: String(cfg.customIncidentText || "").slice(0, 220),
       h: clamp(Number(cfg.hostility || 7), 1, 10),
       d: clamp(Number(cfg.discountPressure || 20), 0, 40),
       l: clamp(Number(cfg.competitorLowball || 15), 0, 40),
@@ -509,12 +1004,25 @@
       }
       var p = JSON.parse(json);
       if (!p || typeof p !== "object") return null;
+      var subId = CHALLENGER_SUB_ARCHETYPES[p.sa] ? p.sa : getSubArchetypeForGroup(p.c);
+      var sub = CHALLENGER_SUB_ARCHETYPES[subId];
+      var rp = mergeReactionProfile({ intensity: p.ri, triggers: p.rp });
+      var stageVal = p.s === "Renewal Defense" ? "Renewal Defence" : p.s;
       return {
         title: String(p.t || "Shared Manager Stress-Test").slice(0, 72),
         dealBand: "£1.5M–£2.5M",
-        stage: ["Discovery", "Solution Proposed", "Negotiate to Win", "Renewal Defence"].indexOf(p.s) >= 0 ? p.s : "Negotiate to Win",
-        buyerEasi: EASI_PROFILES[p.e] ? p.e : "blue",
-        challenger: CHALLENGER_ARCHETYPES[p.c] ? p.c : "blocker",
+        stage: ["Discovery", "Solution Proposed", "Negotiate to Win", "Renewal Defence"].indexOf(stageVal) >= 0 ? stageVal : "Negotiate to Win",
+        buyerEasi: EASI_PROFILES[p.e] ? p.e : sub.defaultEasi,
+        challenger: CHALLENGER_ARCHETYPES[p.c] ? p.c : sub.group,
+        subArchetype: sub.id,
+        characterName: String(p.cn || sub.defaultName).slice(0, 42),
+        characterRole: String(p.cr || sub.defaultRole).slice(0, 48),
+        avatarStyle: AVATAR_STYLES[p.av] ? p.av : sub.defaultAvatarStyle,
+        characterMood: CHARACTER_MOODS[p.md] ? p.md : sub.defaultMood,
+        reactionProfile: rp,
+        reactionIntensity: rp.intensity,
+        incidentId: OUTSIDE_INCIDENTS[p.inc] || p.inc === "custom" ? p.inc : "",
+        customIncidentText: String(p.inct || "").slice(0, 220),
         hostility: clamp(Number(p.h || 7), 1, 10),
         discountPressure: clamp(Number(p.d || 20), 0, 40),
         competitorLowball: clamp(Number(p.l || 15), 0, 40),
@@ -597,23 +1105,45 @@
   }
 
   /* --------------------------------------------------------------------------
-   * Adaptive 4-Turn Roleplay Session Engine
+   * Adaptive 4-Turn Roleplay Session Engine + Live Director Controls
    * -------------------------------------------------------------------------- */
+  function buildSpeakerLabel(cfg) {
+    var sub = resolveSubArchetype(cfg);
+    var name = cfg.characterName || sub.defaultName;
+    var role = cfg.characterRole || sub.defaultRole;
+    return name + " · " + role + " (" + sub.shortName + " · " + cap(cfg.buyerEasi) + ")";
+  }
+
   function buildOpeningStatement(cfg) {
     if (cfg.openingLine) return cfg.openingLine;
+    var sub = resolveSubArchetype(cfg);
     var easi = EASI_PROFILES[cfg.buyerEasi] || EASI_PROFILES.blue;
     var discountNote = cfg.discountPressure >= 20 ? " We also expect at least a " + cfg.discountPressure + "% commercial reduction" : "";
     var lowballNote = cfg.competitorLowball >= 15 ? " given your competitor came in " + cfg.competitorLowball + "% lower." : ".";
-    return "[" + cfg.stage + "] " + easi.buyerVoice + discountNote + lowballNote + " Walk me through why we should move forward under your current proposal.";
+    return "[" + cfg.stage + "] " + sub.voiceStyle + " " + easi.buyerVoice + discountNote + lowballNote;
   }
 
   function createSession(config, repEasi) {
+    var raw = config || {};
+    var sub = resolveSubArchetype(raw);
+    var rp = mergeReactionProfile(raw.reactionProfile || { intensity: raw.reactionIntensity, triggers: raw.reactionTriggers });
+    var moodKey = CHARACTER_MOODS[raw.characterMood] ? raw.characterMood : sub.defaultMood;
+
     var cfg = Object.assign({
       title: CRM_CASES[0].title,
       dealBand: "£1.5M–£2.0M",
       stage: "Solution Proposed",
-      buyerEasi: "blue",
-      challenger: "blocker",
+      buyerEasi: sub.defaultEasi,
+      challenger: sub.group,
+      subArchetype: sub.id,
+      characterName: sub.defaultName,
+      characterRole: sub.defaultRole,
+      avatarStyle: sub.defaultAvatarStyle,
+      characterMood: moodKey,
+      reactionProfile: rp,
+      reactionIntensity: rp.intensity,
+      incidentId: "",
+      customIncidentText: "",
       distribution: "weibull",
       hostility: 7,
       discountPressure: 20,
@@ -621,11 +1151,21 @@
       timerSeconds: 0,
       curveballId: "capex_freeze",
       customCurveballText: ""
-    }, config || {});
+    }, raw, {
+      subArchetype: sub.id,
+      challenger: sub.group,
+      characterName: raw.characterName || sub.defaultName,
+      characterRole: raw.characterRole || sub.defaultRole,
+      avatarStyle: AVATAR_STYLES[raw.avatarStyle] ? raw.avatarStyle : sub.defaultAvatarStyle,
+      characterMood: moodKey,
+      reactionProfile: rp,
+      reactionIntensity: rp.intensity
+    });
 
+    var moodObj = CHARACTER_MOODS[moodKey] || CHARACTER_MOODS.calm;
     var stress = computeStressIndex(cfg);
-    var startTrust = clamp(66 - cfg.hostility * 2.4 - (cfg.challenger === "blocker" ? 5 : 0), 28, 74);
-    var startTension = clamp(24 + cfg.hostility * 3.8 + (cfg.discountPressure * 0.25), 25, 82);
+    var startTrust = clamp(64 - cfg.hostility * 2.2 - (sub.group === "blocker" ? 5 : 0) + Math.round(moodObj.trustShift * 0.4), 22, 82);
+    var startTension = clamp(24 + cfg.hostility * 3.5 + (cfg.discountPressure * 0.22) + Math.round(moodObj.tensionShift * 0.4), 18, 86);
 
     var session = {
       config: cfg,
@@ -637,28 +1177,148 @@
       tension: Math.round(startTension),
       stressIndex: stress.score,
       stressTier: stress.tier,
+      currentMood: moodKey,
+      lastReactionCue: moodObj.cue,
+      lastReactionTrigger: null,
       activeCurveball: null,
+      activeIncident: null,
+      incidentHistory: [],
       turnScores: [],
       skillGains: { DIS: 0, PRC: 0, CHL: 0, SHK: 0, EAS: 0, CLS: 0 },
       transcript: [
         {
           role: "buyer",
           turn: 1,
-          speaker: "Executive Buyer (" + cap(cfg.buyerEasi) + " · " + cap(cfg.challenger) + ")",
+          speaker: buildSpeakerLabel(cfg),
           text: buildOpeningStatement(cfg)
         }
       ],
-      lastCoachCue: "Anchor on executive economics and adapt pace to a " + cap(cfg.buyerEasi) + " " + (EASI_PROFILES[cfg.buyerEasi].role) + " before proposing concessions."
+      lastCoachCue: "Engage " + cfg.characterName + " (" + sub.name + " · " + sub.tagline + ") using " + cap(cfg.buyerEasi) + " " + EASI_PROFILES[cfg.buyerEasi].role + " framing before discussing concessions."
     };
 
-    if (cfg.autoShockOnStart) {
+    if (cfg.incidentId && (OUTSIDE_INCIDENTS[cfg.incidentId] || (cfg.incidentId === "custom" && cfg.customIncidentText))) {
+      injectOutsideIncident(session, cfg.incidentId, cfg.customIncidentText);
+    } else if (cfg.autoShockOnStart) {
       injectCurveball(session, cfg.curveballId, cfg.customCurveballText);
     }
 
     return session;
   }
 
+  /* --------------------------------------------------------------------------
+   * Live Director Console Mutations (No Session Reset Needed)
+   * -------------------------------------------------------------------------- */
+  function updateSessionCharacter(session, patch) {
+    if (!session || !patch) return null;
+    var cfg = session.config;
+
+    if (patch.subArchetype && CHALLENGER_SUB_ARCHETYPES[patch.subArchetype]) {
+      var sub = CHALLENGER_SUB_ARCHETYPES[patch.subArchetype];
+      cfg.subArchetype = sub.id;
+      cfg.challenger = sub.group;
+      if (patch.applyArchetypeDefaults) {
+        cfg.characterName = sub.defaultName;
+        cfg.characterRole = sub.defaultRole;
+        cfg.buyerEasi = sub.defaultEasi;
+        cfg.avatarStyle = sub.defaultAvatarStyle;
+        cfg.characterMood = sub.defaultMood;
+        session.currentMood = sub.defaultMood;
+        session.lastReactionCue = CHARACTER_MOODS[sub.defaultMood].cue + " (" + sub.name + ")";
+      }
+    }
+
+    if (typeof patch.characterName === "string") {
+      cfg.characterName = patch.characterName.trim().slice(0, 42) || resolveSubArchetype(cfg).defaultName;
+    }
+    if (typeof patch.characterRole === "string") {
+      cfg.characterRole = patch.characterRole.trim().slice(0, 48) || resolveSubArchetype(cfg).defaultRole;
+    }
+    if (patch.buyerEasi && EASI_PROFILES[patch.buyerEasi]) {
+      cfg.buyerEasi = patch.buyerEasi;
+    }
+    if (patch.avatarStyle && AVATAR_STYLES[patch.avatarStyle]) {
+      cfg.avatarStyle = patch.avatarStyle;
+    }
+    if (patch.reactionProfile) {
+      cfg.reactionProfile = mergeReactionProfile(patch.reactionProfile);
+      cfg.reactionIntensity = cfg.reactionProfile.intensity;
+    }
+
+    var st = computeStressIndex(cfg);
+    session.stressIndex = clamp(st.score + (session.incidentHistory.length * 6), 10, 100);
+    session.stressTier = session.stressIndex >= 82 ? "Extreme Black Swan" : (session.stressIndex >= 65 ? "High-Pressure" : (session.stressIndex >= 45 ? "Elevated" : "Standard"));
+
+    var activeSub = resolveSubArchetype(cfg);
+    session.lastCoachCue = "DIRECTOR UPDATE: Now engaging " + cfg.characterName + " (" + activeSub.name + " — " + activeSub.tagline + ") · EASI " + cap(cfg.buyerEasi) + " · Mood: " + CHARACTER_MOODS[session.currentMood].label + ".";
+    return cfg;
+  }
+
+  function setSessionMood(session, moodId) {
+    if (!session || !CHARACTER_MOODS[moodId]) return null;
+    var mood = CHARACTER_MOODS[moodId];
+    session.currentMood = moodId;
+    session.config.characterMood = moodId;
+    session.lastReactionCue = mood.cue;
+    session.trust = clamp(session.trust + Math.round(mood.trustShift * 0.45), 6, 98);
+    session.tension = clamp(session.tension + Math.round(mood.tensionShift * 0.45), 6, 99);
+    session.lastCoachCue = "LIVE MOOD SHIFT → " + mood.label + ": " + mood.cue + ". Adapt your tone and pacing immediately.";
+    return mood;
+  }
+
+  function injectOutsideIncident(session, incidentId, customText) {
+    var inc;
+    if (incidentId === "custom" && customText && customText.trim()) {
+      var trimmed = customText.trim().slice(0, 260);
+      inc = {
+        id: "custom",
+        label: "Custom Live Disturbance",
+        shortLabel: "Custom Disturbance",
+        category: "Manager Director Injection",
+        banner: "LIVE DISTURBANCE · MANAGER INJECTION",
+        mood: "distracted",
+        reactionCue: "Interrupted mid-sentence — shifts focus abruptly",
+        trustDelta: -8,
+        tensionDelta: 18,
+        stressAdd: 12,
+        prompt: "Hold everything—an urgent situation just interrupted our meeting: " + trimmed + " How do you respond to that right now?",
+        coachNote: "CUSTOM INCIDENT: Acknowledge the live interruption directly, demonstrate executive composure, and anchor the next constructive step."
+      };
+    } else {
+      inc = OUTSIDE_INCIDENTS[incidentId] || OUTSIDE_INCIDENTS.black_swan_freight;
+    }
+
+    session.activeIncident = inc;
+    session.activeCurveball = {
+      id: inc.id,
+      label: inc.label,
+      prompt: inc.prompt,
+      trustDelta: inc.trustDelta,
+      tensionDelta: inc.tensionDelta
+    };
+    session.incidentHistory.push(inc.id);
+    session.currentMood = inc.mood;
+    session.config.characterMood = inc.mood;
+    session.lastReactionCue = inc.reactionCue;
+    session.trust = clamp(session.trust + inc.trustDelta, 6, 98);
+    session.tension = clamp(session.tension + inc.tensionDelta, 10, 99);
+    session.stressIndex = clamp(session.stressIndex + (inc.stressAdd || 10), 10, 100);
+    session.stressTier = session.stressIndex >= 82 ? "Extreme Black Swan" : (session.stressIndex >= 65 ? "High-Pressure" : (session.stressIndex >= 45 ? "Elevated" : "Standard"));
+
+    session.transcript.push({
+      role: "shock",
+      turn: session.turn,
+      speaker: "⚡ OUTSIDE INCIDENT · " + inc.label.toUpperCase() + " (" + session.config.characterName + ")",
+      text: inc.prompt,
+      coachNote: inc.coachNote
+    });
+    session.lastCoachCue = inc.coachNote;
+    return inc;
+  }
+
   function injectCurveball(session, curveballId, customText) {
+    if (OUTSIDE_INCIDENTS[curveballId]) {
+      return injectOutsideIncident(session, curveballId, customText);
+    }
     var cb;
     if (curveballId === "custom" && customText && customText.trim()) {
       cb = {
@@ -675,8 +1335,12 @@
     }
 
     session.activeCurveball = cb;
+    session.currentMood = "defensive";
+    session.config.characterMood = "defensive";
+    session.lastReactionCue = "Reacted sharply to " + cb.label;
     session.trust = clamp(session.trust + cb.trustDelta, 8, 98);
     session.tension = clamp(session.tension + cb.tensionDelta, 10, 99);
+    session.stressIndex = clamp(session.stressIndex + 10, 10, 100);
     session.transcript.push({
       role: "shock",
       turn: session.turn,
@@ -688,20 +1352,155 @@
     return cb;
   }
 
+  /* --------------------------------------------------------------------------
+   * Evaluate Avatar Reaction Profile against Rep's Turn
+   * -------------------------------------------------------------------------- */
+  function evaluateAvatarReaction(session, repText, evalRes) {
+    var lower = String(repText || "").toLowerCase();
+    var rp = mergeReactionProfile(session.config.reactionProfile);
+    var intensityObj = REACTION_INTENSITIES[rp.intensity] || REACTION_INTENSITIES.sharp;
+    var triggerId = null;
+
+    if (/(discount|cut price|cheaper|match their price|15% off|20% off|25% off|30% off|price cut|relief credit)/.test(lower) &&
+        !/(never discount|won't discount|instead of discount|rather than discount)/.test(lower)) {
+      triggerId = "discount_offer";
+    } else if (/(guarantee 100%|zero risk ever|magic|unlimited ai|instant overnight|trust me|obviously works|no problem at all)/.test(lower)) {
+      triggerId = "technical_bluff";
+    } else if (/(family|son|hope he|health first|step away|reschedule|pause|two minutes|human|understand how stressful|hear the urgency|empathy|respect your time|protect your team)/.test(lower)) {
+      triggerId = "empathetic_reframe";
+    } else if (/(cost of inaction|benchmark|blind spot|weibull|reframe|slippage|audited|downside model|self-funding|mutual action)/.test(lower)) {
+      triggerId = "challenger_insight";
+    } else if (evalRes.score < 64 || (/(feature|dashboard|demo|deck|check back next week)/.test(lower) && !/(ebitda|payback|roi|tco|audit|cost)/.test(lower))) {
+      triggerId = "weak_roi";
+    }
+
+    if (!triggerId) return null;
+
+    var trigDef = REACTION_TRIGGERS[triggerId];
+    var chosenOptId = rp.triggers[triggerId];
+    var opt = trigDef.options.find(function (o) { return o.id === chosenOptId; }) || trigDef.options[0];
+    var mult = intensityObj.mult;
+
+    var extraTrust = Math.round(opt.trust * mult * 0.55);
+    var extraTension = Math.round(opt.tension * mult * 0.55);
+    var extraScore = Math.round(opt.score * mult * 0.45);
+    var walkoutRisk = (rp.intensity === "walkout" && trigDef.polarity === "negative");
+
+    var cueText = opt.cue;
+    if (walkoutRisk) {
+      cueText = "⚠ WALK-OUT RISK: " + opt.cue;
+    }
+
+    return {
+      triggerId: triggerId,
+      triggerLabel: trigDef.label,
+      optionLabel: opt.label,
+      newMood: opt.mood,
+      cue: cueText,
+      trustDelta: extraTrust,
+      tensionDelta: extraTension,
+      scoreDelta: extraScore,
+      walkoutRisk: walkoutRisk
+    };
+  }
+
+  /* --------------------------------------------------------------------------
+   * Adaptive 3 Tactical Moves (Aware of Outside Incidents & 7 Sub-Archetypes)
+   * -------------------------------------------------------------------------- */
   function getTacticalOptions(session) {
     var cfg = session.config;
     var buyerEasi = cfg.buyerEasi;
+    var inc = session.activeIncident;
     var shock = session.activeCurveball;
     var turn = session.turn;
 
-    // 3 distinct executive moves calibrated to Turn, EASI, Stage, and Shock
-    if (shock && turn <= 3) {
+    // Dedicated empathy & human composure options when Son / Family Sick Call is active
+    if (inc && inc.id === "son_sick" && turn <= 3) {
+      return [
+        {
+          id: "opt-empathy-first",
+          tag: "Human Empathy & Executive Reset",
+          title: "Prioritise Their Son & Offer Clean 60-Second Reset",
+          line: "Please go look after your son immediately—family always comes first. Let's pause right here; I will send a three-bullet summary tonight and hold a 15-minute slot Thursday once he is feeling better. Does Thursday morning work?",
+          trustDelta: 16,
+          tensionDelta: -19,
+          score: 95,
+          skills: { EAS: 5, SHK: 5, CLS: 3 },
+          coachNote: "Gold-standard executive humanity: protects long-term trust and earns deep personal credibility without losing deal momentum."
+        },
+        {
+          id: "opt-respectful-compress",
+          tag: "Empathetic 90-Second Compression",
+          title: "Acknowledge Family & Distil One Decision",
+          line: "I am so sorry to hear your son has a fever—please get to him. Before you dash out, just confirm whether Finance should review our one-page payback brief while you are away so you have zero extra burden tonight.",
+          trustDelta: 11,
+          tensionDelta: -11,
+          score: 86,
+          skills: { SHK: 4, EAS: 4, DIS: 2 },
+          coachNote: "Respectful compression that keeps governance moving quietly without adding stress to a worried parent."
+        },
+        {
+          id: "opt-tone-deaf-push",
+          tag: "Tone-Deaf Push",
+          title: "Keep Pitching Pricing Slides Anyway",
+          line: "I understand, this will only take ten more minutes—let me quickly finish walking through slides 14 to 22 and our pricing tiers before you leave.",
+          trustDelta: -14,
+          tensionDelta: 16,
+          score: 36,
+          skills: { EAS: -4, SHK: -3, CLS: -2 },
+          coachNote: "Severe empathy failure: pitching slides over a family medical emergency destroys executive trust instantly."
+        }
+      ];
+    }
+
+    // Dedicated options for Urgent CEO Call
+    if (inc && inc.id === "urgent_ceo_call" && turn <= 3) {
+      return [
+        {
+          id: "opt-ceo-headline",
+          tag: "3-Minute Board Headline",
+          title: "Deliver One Crisp Board-Level Metric & Release Them",
+          line: "Go take the CEO's call—here is the one number for tomorrow's briefing: eliminating late-stage pipeline slippage protects 14% EBITDA margin within 90 days. I will email the one-page Board brief now and speak Thursday at 09:00.",
+          trustDelta: 14,
+          tensionDelta: -16,
+          score: 93,
+          skills: { SHK: 5, CHL: 4, CLS: 3, EAS: 3 },
+          coachNote: "Superb executive brevity: arms the buyer for their CEO conversation and secures a firm follow-up."
+        },
+        {
+          id: "opt-ceo-challenger",
+          tag: "Executive Reframe",
+          title: "Connect Deal Directly to Investor Briefing",
+          line: "Because the CEO is preparing for investors, forecast predictability is likely top of mind—can I send you two benchmark charts in the next five minutes you can drop straight into the briefing?",
+          trustDelta: 12,
+          tensionDelta: -12,
+          score: 89,
+          skills: { CHL: 4, DIS: 3, SHK: 4 },
+          coachNote: "Turns an interruption into strategic relevance by helping the buyer shine with their CEO."
+        },
+        {
+          id: "opt-ceo-stall",
+          tag: "Rushed Discount Pitch",
+          title: "Throw in a Quick 15% Discount to Close Fast",
+          line: "Before you answer the CEO, if you verbally sign off right now I can knock 15% off the annual fee!",
+          trustDelta: -9,
+          tensionDelta: 10,
+          score: 44,
+          skills: { PRC: -4, EAS: -2 },
+          coachNote: "Desperate discounting under time pressure erodes authority and triggers scepticism."
+        }
+      ];
+    }
+
+    // General Live Shock / Outside Incident options
+    if ((shock || inc) && turn <= 3) {
+      var activeLabel = inc ? inc.label : shock.label;
       return [
         {
           id: "opt-contain-challenger",
           tag: "Challenger Containment",
-          title: "Own Shock + Quantify Inaction Cost",
-          line: "I hear the urgency on " + shock.label + ". Let's put an executive SLA & 30-day risk-mitigation milestone in writing today—because delaying the broader " + cfg.dealBand + " transformation costs 3x more in operational leakage than the short-term freeze.",
+          title: "Own Shock + Quantify Cost of Inaction",
+          line: "I hear the urgency on " + activeLabel + ". Let's put an executive SLA & 30-day risk-mitigation milestone in writing today—because delaying the broader " + cfg.dealBand + " transformation costs 3x more in operational leakage than the short-term shock.",
           trustDelta: 12,
           tensionDelta: -14,
           score: 89,
@@ -716,7 +1515,7 @@
             ? "Before we touch terms, let's inspect the audited root-cause log and run a downside stress test side-by-side so your Risk Committee sees verified mitigation math."
             : (buyerEasi === "red"
               ? "Two concrete actions by 4 PM: executive root-cause sign-off and a phased 90-day self-funding rollout so your EBITDA stays protected. Does that keep Friday's decision live?"
-              : "Let's pause commercial pressure for ten minutes and align your operations leads on a zero-disruption stabilization plan so every team feels protected."),
+              : "Let's pause commercial pressure for ten minutes and align your operations leads on a zero-disruption stabilisation plan so every team feels protected."),
           trustDelta: 14,
           tensionDelta: -16,
           score: 92,
@@ -727,7 +1526,7 @@
           id: "opt-concede-trap",
           tag: "Discount Concession",
           title: "Offer Immediate 15% Relief Credit",
-          line: "To make up for " + shock.label + ", I can ask our VP for an immediate 15% price cut if you'll keep us in the process.",
+          line: "To make up for " + activeLabel + ", I can ask our VP for an immediate 15% price cut if you'll keep us in the process.",
           trustDelta: -6,
           tensionDelta: 5,
           score: 48,
@@ -770,7 +1569,7 @@
           tensionDelta: 8,
           score: 51,
           skills: { DIS: -2, PRC: -2 },
-          coachNote: "Premature pitching triggers buyer skepticism—especially with analytical or senior stakeholders."
+          coachNote: "Premature pitching triggers buyer scepticism—especially with analytical or senior stakeholders."
         }
       ];
     }
@@ -786,7 +1585,7 @@
           tensionDelta: -8,
           score: 90,
           skills: { PRC: 5, CHL: 3, CLS: 2 },
-          coachNote: "Text-book executive give-get: defends unit economics while solving cash-flow friction creatively."
+          coachNote: "Textbook executive give-get: defends unit economics while solving cash-flow friction creatively."
         },
         {
           id: "t2-easi-adapt",
@@ -833,13 +1632,13 @@
       {
         id: "t4-challenger-close",
         tag: "Executive Sponsorship Test",
-        title: "Test Mobilizer Commitment Directly",
+        title: "Test Mobiliser Commitment Directly",
         line: "If we solve the governance clause tomorrow, are you personally ready to champion this at Monday's Executive Committee—or is there an unspoken blocker we should bring into this room right now?",
         trustDelta: 10,
         tensionDelta: -7,
         score: 88,
         skills: { CLS: 4, CHL: 4, DIS: 3 },
-        coachNote: "Courageous executive qualification separates true Mobilizers from polite Talkers before quarter-end."
+        coachNote: "Courageous executive qualification separates true Mobilisers from polite Talkers before quarter-end."
       },
       {
         id: "t4-soft-followup",
@@ -883,9 +1682,20 @@
       trustDelta += 4; tensionDelta -= 4; score += 7; skills.CLS += 4;
       notes.push("Concrete Executive Close commitment");
     }
-    if (session.activeCurveball && /(acknowledge|own|root cause|stabilize|mitigat|sla|incident|plan|contain)/.test(lower)) {
+    if ((session.activeCurveball || session.activeIncident) && /(acknowledge|own|root cause|stabilis|stabiliz|mitigat|sla|incident|plan|contain|resilience)/.test(lower)) {
       trustDelta += 6; tensionDelta -= 7; score += 9; skills.SHK += 5;
-      notes.push("Composed Black Swan containment");
+      notes.push("Composed shock containment");
+    }
+
+    // Empathy check when Son / Family Sick Call is active
+    if (session.activeIncident && session.activeIncident.id === "son_sick") {
+      if (/(son|family|fever|go|pause|reschedule|health|take care|sorry to hear|hope he|look after)/.test(lower)) {
+        trustDelta += 9; tensionDelta -= 12; score += 14; skills.EAS += 5; skills.SHK += 4;
+        notes.push("Authentic empathy during family emergency");
+      } else {
+        trustDelta -= 9; tensionDelta += 10; score -= 18; skills.EAS -= 3;
+        notes.push("Missed human empathy moment—always acknowledge a sick child before business");
+      }
     }
 
     // EASI alignment bonus
@@ -911,87 +1721,125 @@
     return {
       title: "Custom Executive Response",
       line: text.trim(),
-      trustDelta: clamp(trustDelta, -10, 15),
-      tensionDelta: clamp(tensionDelta, -16, 12),
-      score: clamp(score, 35, 96),
+      trustDelta: clamp(trustDelta, -14, 16),
+      tensionDelta: clamp(tensionDelta, -19, 16),
+      score: clamp(score, 30, 97),
       skills: skills,
       coachNote: notes.length ? notes.join(" · ") + "." : "Solid professional tone—sharpen with quantified business impact and a concrete mutual next step."
     };
   }
 
-  function generateBuyerReply(session, evalRes) {
+  function generateBuyerReply(session, evalRes, reaction) {
     var cfg = session.config;
+    var sub = resolveSubArchetype(cfg);
+    var mood = CHARACTER_MOODS[session.currentMood] || CHARACTER_MOODS.calm;
     var nextTurn = session.turn + 1;
     var highTrust = session.trust >= 68;
     var highTension = session.tension >= 66;
 
-    if (nextTurn > session.maxTurns) {
-      if (session.trust >= 66 && session.tension <= 54) {
-        return "That is the sharpest executive framing we've heard all quarter. Send the Mutual Action Plan and SLA annex tonight—I'll personally walk our CFO through sign-off tomorrow morning.";
-      }
-      if (session.trust >= 50) {
-        return "You recovered solid ground today. We're not signing yet, but I'll hold Procurement for 72 hours while our teams validate the phased business case you outlined.";
-      }
-      return "I still don't see enough proof to overrule Finance and Procurement. Let's pause here and revisit next quarter if your commercial structure changes.";
+    if (reaction && reaction.walkoutRisk) {
+      return "Wait a moment—I am genuinely considering ending this meeting right here. " +
+        (reaction.triggerId === "technical_bluff"
+          ? "Do not bluff technical governance in front of my committee."
+          : "That approach undermines credibility with Finance.") +
+        " Give me concrete, verifiable proof on your next sentence or we wrap up early.";
     }
 
-    if (session.activeCurveball && evalRes.score >= 80) {
-      return "Fair—I respect that you didn't dodge " + session.activeCurveball.label + ". If you put that SLA and phased payback structure on one page, how do we prevent Procurement from inserting a 60-day break clause?";
+    if (session.activeIncident && session.activeIncident.id === "son_sick" && evalRes.score >= 82) {
+      return "Thank you—genuinely. Not many vendors read the room like a human being. Send that concise brief tonight and I will personally prioritise our Thursday follow-up.";
+    }
+
+    if (nextTurn > session.maxTurns) {
+      if (session.trust >= 66 && session.tension <= 54) {
+        return mood.replyPrefix + "That is the sharpest executive framing we've heard all quarter. Send the Mutual Action Plan and SLA annex tonight—I'll personally walk our CFO through sign-off tomorrow morning.";
+      }
+      if (session.trust >= 50) {
+        return mood.replyPrefix + "You recovered solid ground today. We're not signing yet, but I'll hold Procurement for 72 hours while our teams validate the phased business case you outlined.";
+      }
+      return mood.replyPrefix + "I still don't see enough proof to overrule Finance and Procurement. Let's pause here and revisit next quarter if your commercial structure changes.";
+    }
+
+    if ((session.activeCurveball || session.activeIncident) && evalRes.score >= 80) {
+      var label = session.activeIncident ? session.activeIncident.label : session.activeCurveball.label;
+      return mood.replyPrefix + "Fair—I respect how you handled " + label + ". As " + sub.name + ", if you put that SLA and phased payback structure on one page, how do we stop Procurement inserting a 60-day break clause?";
     }
 
     if (highTension || evalRes.score < 60) {
-      return "That still sounds like vendor talk. My CFO is looking at a " + cfg.discountPressure + "% budget squeeze and a competitor sitting " + cfg.competitorLowball + "% cheaper. Give me hard downside protection or we stall this.";
+      return mood.replyPrefix + "That still sounds like vendor talk. My CFO is looking at a " + cfg.discountPressure + "% budget squeeze and a competitor sitting " + cfg.competitorLowball + "% cheaper. Give me hard downside protection or we stall this.";
     }
 
     if (highTrust) {
-      return "Now we're talking executive reality. That directly addresses my biggest blind spot. Walk me through how we lock Legal, Finance, and Operations into a clean sign-off timeline without losing momentum.";
+      return mood.replyPrefix + "Now we're talking executive reality. That directly addresses my biggest blind spot. Walk me through how we lock Legal, Finance, and Operations into a clean sign-off timeline without losing momentum.";
     }
 
-    return "Interesting point—especially for a " + cfg.stage + " review. Still, our internal committee will challenge payback speed and implementation risk. How do you de-risk the first 90 days without discounting the core licence?";
+    return mood.replyPrefix + "Interesting point for a " + cfg.stage + " review—yet remember my focus (" + sub.tagline + "). How do you de-risk the first 90 days without discounting the core licence?";
   }
 
   function applyTurnResponse(session, choiceOrText) {
     if (session.completed) return null;
 
-    var evalRes = typeof choiceOrText === "string"
+    var baseEval = typeof choiceOrText === "string"
       ? scoreFreeTextResponse(session, choiceOrText)
-      : choiceOrText;
+      : Object.assign({}, choiceOrText);
 
-    session.trust = clamp(session.trust + evalRes.trustDelta, 5, 99);
-    session.tension = clamp(session.tension + evalRes.tensionDelta, 5, 99);
-    session.turnScores.push(evalRes.score);
+    // Evaluate Manager-configured Avatar Reaction Profile
+    var reaction = evaluateAvatarReaction(session, baseEval.line, baseEval);
+    var combinedTrustDelta = baseEval.trustDelta + (reaction ? reaction.trustDelta : 0);
+    var combinedTensionDelta = baseEval.tensionDelta + (reaction ? reaction.tensionDelta : 0);
+    var combinedScore = clamp(baseEval.score + (reaction ? reaction.scoreDelta : 0), 25, 99);
+
+    session.trust = clamp(session.trust + combinedTrustDelta, 5, 99);
+    session.tension = clamp(session.tension + combinedTensionDelta, 5, 99);
+    session.turnScores.push(combinedScore);
+
+    if (reaction) {
+      session.currentMood = reaction.newMood;
+      session.config.characterMood = reaction.newMood;
+      session.lastReactionCue = reaction.cue;
+      session.lastReactionTrigger = reaction;
+    } else {
+      // Natural mood drift from trust/tension
+      var driftMood = session.tension >= 72 ? "defensive" : (session.trust >= 70 && session.tension <= 44 ? "enthusiastic" : (session.tension >= 54 ? "sceptical" : "calm"));
+      session.currentMood = driftMood;
+      session.config.characterMood = driftMood;
+      session.lastReactionCue = CHARACTER_MOODS[driftMood].cue;
+      session.lastReactionTrigger = null;
+    }
 
     for (var i = 0; i < SKILL_KEYS.length; i++) {
       var k = SKILL_KEYS[i];
-      if (evalRes.skills && evalRes.skills[k]) {
-        session.skillGains[k] = (session.skillGains[k] || 0) + evalRes.skills[k];
+      if (baseEval.skills && baseEval.skills[k]) {
+        session.skillGains[k] = (session.skillGains[k] || 0) + baseEval.skills[k];
       }
     }
+
+    var fullCoachNote = baseEval.coachNote + (reaction ? " [Avatar Reaction: " + reaction.triggerLabel + " → " + reaction.optionLabel + "]" : "");
 
     session.transcript.push({
       role: "rep",
       turn: session.turn,
       speaker: "You (Rep · " + cap(session.repEasi) + ")",
-      text: evalRes.line,
-      trustDelta: evalRes.trustDelta,
-      tensionDelta: evalRes.tensionDelta,
-      turnScore: evalRes.score,
-      coachNote: evalRes.coachNote
+      text: baseEval.line,
+      trustDelta: combinedTrustDelta,
+      tensionDelta: combinedTensionDelta,
+      turnScore: combinedScore,
+      coachNote: fullCoachNote,
+      reactionCue: reaction ? reaction.cue : ""
     });
 
-    var buyerReply = generateBuyerReply(session, evalRes);
+    var buyerReply = generateBuyerReply(session, Object.assign({}, baseEval, { score: combinedScore }), reaction);
     var isFinal = session.turn >= session.maxTurns;
 
     session.transcript.push({
       role: "buyer",
       turn: isFinal ? session.maxTurns : session.turn + 1,
       speaker: isFinal
-        ? "Executive Buyer · Final Verdict"
-        : "Executive Buyer (" + cap(session.config.buyerEasi) + " · " + cap(session.config.challenger) + ")",
+        ? session.config.characterName + " · Final Verdict"
+        : buildSpeakerLabel(session.config),
       text: buyerReply
     });
 
-    session.lastCoachCue = evalRes.coachNote;
+    session.lastCoachCue = fullCoachNote;
 
     if (isFinal) {
       session.completed = true;
@@ -1000,7 +1848,12 @@
     }
 
     return {
-      evalRes: evalRes,
+      evalRes: Object.assign({}, baseEval, {
+        trustDelta: combinedTrustDelta,
+        tensionDelta: combinedTensionDelta,
+        score: combinedScore
+      }),
+      reaction: reaction,
       buyerReply: buyerReply,
       completed: session.completed
     };
@@ -1012,17 +1865,50 @@
   function getWhatWouldABCDo(session) {
     var cfg = session.config;
     var bEasi = EASI_PROFILES[cfg.buyerEasi] || EASI_PROFILES.blue;
-    var shock = session.activeCurveball;
+    var sub = resolveSubArchetype(cfg);
+    var shock = session.activeIncident || session.activeCurveball;
     var shockClause = shock ? "around " + shock.label : "in " + cfg.stage;
+
+    if (session.activeIncident && session.activeIncident.id === "son_sick") {
+      return [
+        {
+          code: "A",
+          badgeClass: "wwad-badge-a",
+          archetype: "Master A · Executive Humanist",
+          focus: "Empathy First + Clean Governance Reset",
+          line: "Please go straight to your son—nothing in this deck matters more than family. I will send a three-bullet note tonight so you don't have to remember a thing, and let's reconnect for 15 minutes Thursday morning once he's better.",
+          why: "Builds unforgettable executive trust; high-performing leaders never lose a deal by showing authentic human judgement.",
+          expectedImpact: "Trust +16 · Tension -19 · EAS/SHK Surge"
+        },
+        {
+          code: "B",
+          badgeClass: "wwad-badge-b",
+          archetype: "Master B · EASI-Adaptive Diplomat",
+          focus: "Zero-Friction Continuity (" + bEasi.name + ")",
+          line: "Please take care of your son right now. With your permission, I'll share the conservative one-page payback model with your deputy so Finance isn't blocked while you focus 100% on home.",
+          why: "Respects personal crisis while preventing unnecessary administrative stall across the wider committee.",
+          expectedImpact: "Trust +13 · Tension -14 · EAS/CLS Surge"
+        },
+        {
+          code: "C",
+          badgeClass: "wwad-badge-c",
+          archetype: "Master C · Executive Closer",
+          focus: "60-Second Anchor & Respectful Exit",
+          line: "Go look after your family—I wish your son a fast recovery. Let's lock a quick 10-minute checkpoint Thursday at 09:30 to confirm whether Finance has any open questions. Take care today.",
+          why: "Combines genuine warmth with calm calendar stewardship so the deal stays cleanly on track.",
+          expectedImpact: "Trust +14 · Tension -15 · CLS/SHK Surge"
+        }
+      ];
+    }
 
     return [
       {
         code: "A",
         badgeClass: "wwad-badge-a",
         archetype: "Master A · Challenger Master",
-        focus: "Constructive Tension & Commercial Teaching",
+        focus: "Constructive Tension vs " + sub.name,
         line: "Before we debate " + (shock ? shock.label : "pricing concessions") + ", look at the hidden Cost of Inaction: across comparable " + cfg.dealBand + " teams, delaying this decision one quarter erodes 12–15% in forecast slippage—far exceeding any short-term discount. Let's quantify that gap together right now.",
-        why: "Shifts the boardroom frame from 'vendor fee' to 'unmanaged executive downside,' breaking Blocker inertia without discounting.",
+        why: "Shifts the boardroom frame from 'vendor fee' to 'unmanaged executive downside,' breaking inertia without discounting.",
         expectedImpact: "Trust +11 · Tension -9 · CHL/PRC Surge"
       },
       {
@@ -1037,7 +1923,7 @@
             : (bEasi.id === "green"
               ? "Let's protect your team's bandwidth first " + shockClause + "—our onboarding squad absorbs 90% of setup lift so your operations leads see zero disruption while gaining immediate visibility."
               : "Let's turn this moment " + shockClause + " into a 90-day executive win you can showcase to the Board—backed by concrete milestones your CFO will co-sign.")),
-        why: "Eliminates " + cap(session.repEasi) + "-to-" + bEasi.name + " communication friction by speaking directly in the buyer's native decision dialect.",
+        why: "Eliminates " + cap(session.repEasi) + "-to-" + bEasi.name + " communication friction by speaking directly in " + cfg.characterName + "'s native decision dialect.",
         expectedImpact: "Trust +14 · Tension -15 · EAS/SHK Surge"
       },
       {
@@ -1046,14 +1932,14 @@
         archetype: "Master C · Executive Closer",
         focus: "CFO Economics, Risk-Reversal & MAP",
         line: "We won't cut core ACV or accept an open break clause—instead, let's tie a 90-day adoption SLA to a 36-month phased ramp and lock a 3-step Mutual Action Plan: CFO validation Tuesday, Legal redlines Thursday, and Board sign-off Friday.",
-        why: "Protects gross margin, neutralizes lowball competitors via give-get structure, and secures verifiable calendar control.",
+        why: "Protects gross margin, neutralises lowball competitors via give-get structure, and secures verifiable calendar control.",
         expectedImpact: "Trust +12 · Tension -11 · CLS/PRC Surge"
       }
     ];
   }
 
   /* --------------------------------------------------------------------------
-   * 100% On-Device CRM CSV Row Anonymizer & Case Replicator
+   * 100% On-Device CRM CSV Row Anonymiser & Case Replicator
    * Zero bytes leave the browser.
    * -------------------------------------------------------------------------- */
   function bucketCurrencyAmount(num) {
@@ -1081,31 +1967,25 @@
     var text = String(rawInput || "").trim();
     if (!text) return null;
 
-    // Support multi-line CSV paste: pick first data row (skip header row if present)
     var lines = text.split(/\r?\n/).map(function (l) { return l.trim(); }).filter(Boolean);
     var rowLine = lines.length > 1 && /company|account|email|stage|amount/i.test(lines[0]) ? lines[1] : lines[0];
 
     var scrubbedItems = [];
     var safeText = rowLine;
 
-    // 1. Redact emails
     safeText = safeText.replace(/[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}/g, function (m) {
       scrubbedItems.push({ type: "Email PII", original: m, replacement: "[REDACTED-EMAIL]" });
       return "[REDACTED-EMAIL]";
     });
 
-    // 2. Redact phone numbers
     safeText = safeText.replace(/(?:\+?\d[\d\s\-()]{7,}\d)/g, function (m) {
-      // Avoid redacting pure deal amount numbers like 2150000
       if (/^\d{5,9}$/.test(m.trim())) return m;
       scrubbedItems.push({ type: "Phone PII", original: m.trim(), replacement: "[REDACTED-PHONE]" });
       return "[REDACTED-PHONE]";
     });
 
-    // Split CSV columns respecting simple quotes
     var cols = safeText.split(",").map(function (c) { return c.trim().replace(/^["']|["']$/g, ""); });
 
-    // 3. Scrub Company Name (Column 0 or corporate entity suffixes)
     var anonId = "ENT-" + simpleHashCode(rowLine);
     var anonCompany = "Anonymised Enterprise " + anonId;
     if (cols.length >= 1 && cols[0] && !/\[REDACTED/.test(cols[0]) && !/^\d/.test(cols[0])) {
@@ -1113,7 +1993,6 @@
       cols[0] = anonCompany;
     }
 
-    // 4. Scrub personal names (e.g. Rep/Contact in cols 1..3 matching "First Last")
     for (var i = 1; i < Math.min(cols.length, 4); i++) {
       var val = cols[i];
       if (/^[A-Z][a-zA-Z\-']+\s+[A-Z][a-zA-Z\-']+$/.test(val) &&
@@ -1123,7 +2002,6 @@
       }
     }
 
-    // 5. Extract & bucket deal amount
     var dealBand = "£1.5M–£2.0M";
     var amountMatch = rowLine.match(/(?:£|\$|€|EUR|GBP|USD)?\s*([0-9]{1,3}(?:,[0-9]{3})+|[0-9]{5,9}|[0-9]+(?:\.[0-9]+)?\s*[mMkK])\b/);
     if (amountMatch) {
@@ -1137,7 +2015,6 @@
       }
     }
 
-    // 6. Infer Stage, Risk Signals, Curveball, EASI & Outlier Model
     var lower = rowLine.toLowerCase();
     var stage = "Solution Proposed";
     if (/negotiat|closing|redline|procurement/.test(lower)) stage = "Negotiate to Win";
@@ -1151,12 +2028,14 @@
     var competitorLowball = 15;
     var buyerEasi = "blue";
     var challenger = "blocker";
+    var subArchetype = "sceptic";
     var signalFlags = [];
 
     if (/p1|outage|bug|incident|downtime/.test(lower)) {
       curveballId = "p1_outage";
       distribution = "kappa";
       hostility = 8;
+      subArchetype = "blocker";
       signalFlags.push("P1 Escalation");
     }
     if (/discount|price|margin|cheaper|lowball|competitor/.test(lower)) {
@@ -1164,6 +2043,7 @@
       discountPressure = 25;
       competitorLowball = 25;
       buyerEasi = "red";
+      subArchetype = "go_getter";
       signalFlags.push("Price Squeeze");
     }
     if (/stall|silent|delay|30|28|31|45/.test(lower)) {
@@ -1180,6 +2060,7 @@
     }
     if (!signalFlags.length) signalFlags.push("CRM Anomaly Replicated");
 
+    var subObj = CHALLENGER_SUB_ARCHETYPES[subArchetype] || CHALLENGER_SUB_ARCHETYPES.sceptic;
     var sanitizedNotes = cols.slice(4).join(" · ").replace(/£|\$|€/g, "").replace(/[0-9]{5,}/g, dealBand);
     var anonymizedCase = {
       id: "crm-scrub-" + Date.now(),
@@ -1188,7 +2069,12 @@
       signal: signalFlags.join(" · "),
       stage: stage,
       buyerEasi: buyerEasi,
-      challenger: challenger,
+      challenger: subObj.group,
+      subArchetype: subObj.id,
+      characterName: subObj.defaultName,
+      characterRole: subObj.defaultRole,
+      avatarStyle: subObj.defaultAvatarStyle,
+      characterMood: subObj.defaultMood,
       distribution: distribution,
       hostility: hostility,
       discountPressure: discountPressure,
@@ -1213,12 +2099,21 @@
   global.HelmsmanVREngine = {
     EASI_PROFILES: EASI_PROFILES,
     CHALLENGER_ARCHETYPES: CHALLENGER_ARCHETYPES,
+    CHALLENGER_SUB_ORDER: CHALLENGER_SUB_ORDER,
+    CHALLENGER_SUB_ARCHETYPES: CHALLENGER_SUB_ARCHETYPES,
+    AVATAR_STYLES: AVATAR_STYLES,
+    CHARACTER_MOODS: CHARACTER_MOODS,
+    REACTION_INTENSITIES: REACTION_INTENSITIES,
+    REACTION_TRIGGERS: REACTION_TRIGGERS,
+    OUTSIDE_INCIDENTS: OUTSIDE_INCIDENTS,
     OUTLIER_DISTRIBUTIONS: OUTLIER_DISTRIBUTIONS,
     CURVEBALL_LIBRARY: CURVEBALL_LIBRARY,
     CRM_CASES: CRM_CASES,
     FIFA_SKILL_GAMES: FIFA_SKILL_GAMES,
     SKILL_KEYS: SKILL_KEYS,
     SKILL_LABELS: SKILL_LABELS,
+    createDefaultReactionProfile: createDefaultReactionProfile,
+    getSubArchetypeForGroup: getSubArchetypeForGroup,
     computeFriction: computeFriction,
     computeStressIndex: computeStressIndex,
     encodeStressConfig: encodeStressConfig,
@@ -1228,7 +2123,11 @@
     getFifaTier: getFifaTier,
     applyDrillToFifaProfile: applyDrillToFifaProfile,
     createSession: createSession,
+    updateSessionCharacter: updateSessionCharacter,
+    setSessionMood: setSessionMood,
+    injectOutsideIncident: injectOutsideIncident,
     injectCurveball: injectCurveball,
+    evaluateAvatarReaction: evaluateAvatarReaction,
     getTacticalOptions: getTacticalOptions,
     applyTurnResponse: applyTurnResponse,
     getWhatWouldABCDo: getWhatWouldABCDo,

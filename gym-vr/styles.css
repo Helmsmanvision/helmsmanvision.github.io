@@ -653,9 +653,23 @@ textarea {
   border-color: rgba(16, 185, 129, 0.5);
 }
 
+.hud-mood-badge.mood-orange {
+  background: rgba(249, 115, 22, 0.24);
+  color: #fb923c;
+  border-color: rgba(249, 115, 22, 0.55);
+}
+
+.hud-mood-badge.mood-violet {
+  background: rgba(139, 92, 246, 0.24);
+  color: #c4b5fd;
+  border-color: rgba(139, 92, 246, 0.55);
+}
+
 [data-theme="light"] .hud-mood-badge.mood-cyan { color: #0e7490; }
 [data-theme="light"] .hud-mood-badge.mood-amber { color: #b45309; }
+[data-theme="light"] .hud-mood-badge.mood-orange { color: #c2410c; }
 [data-theme="light"] .hud-mood-badge.mood-red { color: #b91c1c; }
+[data-theme="light"] .hud-mood-badge.mood-violet { color: #6d28d9; }
 [data-theme="light"] .hud-mood-badge.mood-green { color: #047857; }
 
 .hud-timer-pill {
@@ -2059,11 +2073,323 @@ textarea {
   max-width: 380px;
 }
 
+/* ==================== LIVE MANAGER / TRAINER DIRECTOR CONSOLE ==================== */
+.director-console {
+  border-top: 1px solid var(--hv-border-strong);
+  background: var(--hv-bg-surface);
+  padding: 12px 14px 14px;
+}
+
+.director-console-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding-bottom: 10px;
+  margin-bottom: 12px;
+  border-bottom: 1px solid var(--hv-border);
+  flex-wrap: wrap;
+}
+
+.director-head-left {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  flex-wrap: wrap;
+}
+
+.director-live-badge {
+  font-family: var(--hv-font-mono);
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  padding: 3px 8px;
+  border-radius: 999px;
+  background: var(--hv-amber-soft);
+  color: var(--hv-amber);
+  border: 1px solid rgba(245, 158, 11, 0.45);
+}
+
+.director-head-title {
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--hv-text-primary);
+}
+
+.director-head-right {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.director-cue-pill {
+  font-size: 11px;
+  font-weight: 600;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: var(--hv-bg-subtle);
+  border: 1px solid var(--hv-border-strong);
+  color: var(--hv-accent);
+  max-width: 340px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.director-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.director-col {
+  background: var(--hv-bg-elevated);
+  border: 1px solid var(--hv-border);
+  border-radius: var(--hv-radius-md);
+  padding: 11px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.director-col-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.director-sub-hint {
+  font-size: 10.5px;
+  color: var(--hv-text-muted);
+}
+
+.director-label {
+  display: block;
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--hv-text-secondary);
+  margin-bottom: 4px;
+}
+
+.hv-input-sm,
+.hv-select-sm {
+  padding: 6px 9px;
+  font-size: 12px;
+}
+
+.director-mini-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  align-items: end;
+}
+
+.director-field {
+  min-width: 0;
+}
+
+/* 7 Challenger Customer Sub-Archetype Chips */
+.archetype-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+
+.archetype-chip {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1px;
+  padding: 5px 8px;
+  border-radius: 7px;
+  border: 1px solid var(--hv-border);
+  background: var(--hv-bg-surface);
+  color: var(--hv-text-secondary);
+  cursor: pointer;
+  transition: all 0.14s ease;
+  text-align: left;
+  font-size: 11px;
+  line-height: 1.2;
+}
+
+.archetype-chip:hover {
+  border-color: var(--hv-border-strong);
+  color: var(--hv-text-primary);
+}
+
+.archetype-chip.is-active {
+  border-color: var(--hv-accent);
+  background: var(--hv-bg-subtle);
+  color: var(--hv-text-primary);
+  box-shadow: 0 0 0 1px var(--hv-accent);
+}
+
+.archetype-chip-name {
+  font-weight: 700;
+  font-size: 11.5px;
+}
+
+.archetype-chip-sub {
+  font-size: 9.5px;
+  color: var(--hv-text-muted);
+}
+
+.archetype-chip.grp-mobilizer .archetype-chip-sub { color: var(--hv-green); }
+.archetype-chip.grp-talker .archetype-chip-sub { color: var(--hv-amber); }
+.archetype-chip.grp-blocker .archetype-chip-sub { color: var(--hv-red); }
+
+/* 6 Live Character Mood Buttons */
+.mood-btn-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 5px;
+}
+
+.mood-btn {
+  padding: 6px 8px;
+  border-radius: 7px;
+  border: 1px solid var(--hv-border);
+  background: var(--hv-bg-surface);
+  color: var(--hv-text-secondary);
+  font-size: 11.5px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.14s ease;
+}
+
+.mood-btn:hover {
+  border-color: var(--hv-border-strong);
+  color: var(--hv-text-primary);
+}
+
+.mood-btn.mood-opt-calm.is-active { background: #0891b2; border-color: #0891b2; color: #fff; }
+.mood-btn.mood-opt-sceptical.is-active { background: #d97706; border-color: #d97706; color: #fff; }
+.mood-btn.mood-opt-impatient.is-active { background: #ea580c; border-color: #ea580c; color: #fff; }
+.mood-btn.mood-opt-defensive.is-active { background: #dc2626; border-color: #dc2626; color: #fff; }
+.mood-btn.mood-opt-distracted.is-active { background: #7c3aed; border-color: #7c3aed; color: #fff; }
+.mood-btn.mood-opt-enthusiastic.is-active { background: #059669; border-color: #059669; color: #fff; }
+
+.director-intensity-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.seg-group-compact {
+  display: inline-flex;
+  gap: 4px;
+}
+
+.seg-btn-xs {
+  min-width: 0;
+  padding: 4px 8px;
+  font-size: 11px;
+}
+
+/* Reaction Profile Controls */
+.reaction-profile-grid,
+.st-reaction-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 5px;
+}
+
+.st-reaction-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.reaction-row {
+  display: grid;
+  grid-template-columns: 118px minmax(0, 1fr);
+  align-items: center;
+  gap: 6px;
+}
+
+.reaction-row label {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--hv-text-secondary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.reaction-row select {
+  padding: 4px 7px;
+  font-size: 11.5px;
+}
+
+/* Live Outside Incident Grid */
+.incident-btn-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px;
+}
+
+.incident-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+  padding: 6px 8px;
+  border-radius: 7px;
+  border: 1px solid rgba(239, 68, 68, 0.32);
+  background: var(--hv-bg-surface);
+  color: var(--hv-text-primary);
+  cursor: pointer;
+  text-align: left;
+  transition: all 0.14s ease;
+}
+
+.incident-btn:hover {
+  border-color: var(--hv-red);
+  background: var(--hv-red-soft);
+  transform: translateY(-1px);
+}
+
+.incident-btn.is-fired {
+  border-color: var(--hv-red);
+  background: var(--hv-red-soft);
+  box-shadow: 0 0 0 1px var(--hv-red);
+}
+
+.incident-btn-title {
+  font-size: 11.5px;
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+.incident-btn-cat {
+  font-size: 9.5px;
+  color: var(--hv-text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.custom-incident-form {
+  margin-top: auto;
+  padding-top: 4px;
+  border-top: 1px dashed var(--hv-border);
+}
+
+.custom-incident-row {
+  display: flex;
+  gap: 6px;
+  align-items: stretch;
+}
+
 /* ==================== RESPONSIVE BREAKPOINTS ==================== */
 @media (max-width: 1120px) {
   .arena-grid,
   .fifa-layout,
-  .stress-layout {
+  .stress-layout,
+  .director-grid {
     grid-template-columns: 1fr;
   }
 
@@ -2101,12 +2427,16 @@ textarea {
   .crm-cases-grid,
   .form-grid-2,
   .scrub-diff-grid,
-  .feedback-row {
+  .feedback-row,
+  .director-mini-grid,
+  .st-reaction-grid,
+  .incident-btn-grid {
     grid-template-columns: 1fr;
   }
 
   .custom-reply-form,
-  .feedback-note-row {
+  .feedback-note-row,
+  .custom-incident-row {
     flex-direction: column;
   }
 }
