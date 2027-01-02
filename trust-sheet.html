@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en-GB" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>1-Page EU GDPR, AI Act &amp; Works Council Trust Sheet — Helmsman Vision</title>
+  <meta name="description" content="Printable 1-page technical and governance summary for European DPOs, CISOs, IT Procurement, and Works Councils (Samarbejdsudvalg / Betriebsrat) evaluating Helmsman Vision." />
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="tokens.css" />
+  <link rel="stylesheet" href="styles.css" />
+  <style>
+    .trust-sheet-wrap { padding: 40px 0 64px; }
+    .trust-sheet-doc {
+      background: var(--hv-bg-surface);
+      border: 1px solid var(--hv-border-strong);
+      border-radius: var(--hv-radius-lg);
+      padding: 36px;
+      box-shadow: var(--hv-shadow-card);
+    }
+    .trust-sheet-top {
+      display: flex; align-items: flex-start; justify-content: space-between;
+      gap: 20px; flex-wrap: wrap; padding-bottom: 20px; margin-bottom: 22px;
+      border-bottom: 2px solid var(--hv-accent);
+    }
+    .trust-sheet-title h1 { font-size: clamp(1.55rem, 2.8vw, 2.15rem); margin-bottom: 6px; line-height: 1.15; }
+    .trust-sheet-title p { margin: 0; color: var(--hv-text-secondary); font-size: 0.95rem; max-width: 680px; }
+    .trust-sheet-actions { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+    .trust-meta-strip { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 22px; }
+    .trust-meta-cell {
+      background: var(--hv-bg-canvas); border: 1px solid var(--hv-border);
+      border-radius: var(--hv-radius-sm); padding: 10px 14px; display: flex; flex-direction: column; gap: 2px;
+    }
+    .trust-meta-cell span { font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--hv-text-muted); font-weight: 700; }
+    .trust-meta-cell strong { font-size: 0.88rem; color: var(--hv-text-primary); }
+    .trust-pillars-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 22px; }
+    .trust-pillar { background: var(--hv-bg-canvas); border: 1px solid var(--hv-border); border-radius: var(--hv-radius-md); padding: 16px 18px; }
+    .trust-pillar-wide { grid-column: 1 / -1; }
+    .trust-pillar-num { font-family: var(--hv-font-mono); font-size: 0.72rem; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; color: var(--hv-accent-bright); display: block; margin-bottom: 4px; }
+    .trust-pillar h2 { font-size: 1.02rem; margin-bottom: 6px; }
+    .trust-pillar p { margin: 0; font-size: 0.86rem; color: var(--hv-text-secondary); line-height: 1.5; }
+    .trust-matrix { width: 100%; border-collapse: collapse; font-size: 0.84rem; margin-bottom: 20px; }
+    .trust-matrix th, .trust-matrix td { text-align: left; padding: 9px 11px; border-bottom: 1px solid var(--hv-border); vertical-align: top; }
+    .trust-matrix th { background: var(--hv-bg-elevated); font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--hv-accent-bright); }
+    .trust-matrix td { color: var(--hv-text-secondary); }
+    .trust-matrix td:first-child { color: var(--hv-text-primary); font-weight: 700; }
+    .trust-sheet-footer {
+      display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap;
+      gap: 12px; padding-top: 16px; border-top: 1px solid var(--hv-border);
+      font-size: 0.82rem; color: var(--hv-text-muted);
+    }
+    .trust-sheet-links { display: flex; flex-wrap: wrap; gap: 14px; }
+    @media (max-width: 1080px) { .trust-meta-strip { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 960px) { .trust-pillars-grid { grid-template-columns: 1fr; } }
+    @media (max-width: 640px) { .trust-meta-strip { grid-template-columns: 1fr; } .trust-sheet-doc { padding: 20px; } }
+    @media print {
+      @page { size: A4 portrait; margin: 10mm; }
+      html, body { background: #ffffff !important; color: #0f172a !important; font-size: 10.5px; line-height: 1.38; }
+      .ambient-bg, .site-header, .site-footer, .no-print { display: none !important; }
+      .container { max-width: 100%; padding: 0; }
+      .trust-sheet-wrap { padding: 0; }
+      .trust-sheet-doc { background: #ffffff !important; border: none !important; box-shadow: none !important; padding: 0 !important; }
+      .trust-sheet-top { padding-bottom: 8px; margin-bottom: 10px; border-bottom: 2px solid #1e5096; }
+      .trust-sheet-title h1 { font-size: 17px; color: #0f172a !important; margin-bottom: 3px; }
+      .trust-sheet-title p { font-size: 10px; color: #334155 !important; }
+      .trust-meta-strip { grid-template-columns: repeat(4, 1fr) !important; gap: 6px; margin-bottom: 10px; }
+      .trust-meta-cell, .trust-pillar { background: #f8fafc !important; border: 1px solid #cbd5e1 !important; padding: 7px 9px !important; break-inside: avoid; }
+      .trust-meta-cell strong, .trust-pillar h2, .trust-matrix td:first-child { color: #0f172a !important; }
+      .trust-meta-cell span, .trust-pillar p, .trust-matrix td, .trust-sheet-footer { color: #334155 !important; }
+      .trust-pillar-num, .trust-matrix th { color: #1e5096 !important; }
+      .trust-pillars-grid { grid-template-columns: 1fr 1fr !important; gap: 8px; margin-bottom: 10px; }
+      .trust-pillar h2 { font-size: 11px; margin-bottom: 3px; }
+      .trust-pillar p { font-size: 9.5px; line-height: 1.35; }
+      .trust-matrix { font-size: 9.2px; margin-bottom: 10px; }
+      .trust-matrix th, .trust-matrix td { padding: 5px 7px; border-bottom: 1px solid #cbd5e1 !important; }
+      .trust-matrix th { background: #eef3f9 !important; }
+      .trust-sheet-footer { padding-top: 8px; border-top: 1px solid #cbd5e1 !important; font-size: 9px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="ambient-bg" aria-hidden="true">
+    <div class="ambient-glow ambient-glow-1"></div>
+    <div class="ambient-glow ambient-glow-2"></div>
+    <div class="grid-overlay"></div>
+  </div>
+
+  <!-- Navigation (hidden when printing) -->
+  <header class="site-header no-print">
+    <div class="container nav-inner">
+      <a href="index.html" class="brand" aria-label="Helmsman Vision Home">
+        <img src="assets/helmsman-mark.svg" alt="" class="brand-icon" width="36" height="36" />
+        <span class="brand-wordmark">
+          <span class="brand-text">HELMSMAN <span>VISION</span></span>
+          <span class="brand-sub">EU GDPR &amp; WORKS COUNCIL TRUST SHEET</span>
+        </span>
+      </a>
+      <nav class="nav-links" id="nav-links" aria-label="Primary navigation">
+        <a href="index.html">Home</a>
+        <a href="pilot.html">4–8 Wk Pilot</a>
+        <a href="security.html">Security</a>
+        <a href="trust-sheet.html" class="active-link">Trust Sheet</a>
+        <a href="k-vision/">K-Vision</a>
+        <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Switch between Helmsman Dark and K-Vision Light theme">
+          <span class="theme-dot" aria-hidden="true"></span>
+          <span id="theme-label">K-Vision Light</span>
+        </button>
+        <button type="button" class="btn btn-sm btn-primary" onclick="window.print()">Print / Save 1-Page PDF</button>
+      </nav>
+      <button class="nav-toggle" id="nav-toggle" aria-label="Toggle navigation" aria-expanded="false" aria-controls="nav-links">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <main class="trust-sheet-wrap">
+    <div class="container">
+      <article class="trust-sheet-doc" aria-label="1-Page EU GDPR, AI Act and Works Council Trust Sheet">
+        <!-- Document Header -->
+        <header class="trust-sheet-top">
+          <div class="trust-sheet-title">
+            <span class="section-kicker" style="margin-bottom:6px;">Helmsman Vision (K-Vision) &middot; Pre-Procurement &amp; DPO Brief</span>
+            <h1>EU GDPR, AI Act &amp; Works Council Trust Sheet</h1>
+            <p>
+              Verifiable technical and legal safeguards prepared for European Data Protection Officers (DPOs),
+              CISOs, IT Procurement, and Works Councils (<em>Samarbejdsudvalg / Betriebsrat</em>).
+            </p>
+          </div>
+          <div class="trust-sheet-actions no-print">
+            <button type="button" class="btn btn-primary btn-sm" onclick="window.print()">Print / Save 1-Page PDF</button>
+            <a href="pilot.html#request" class="btn btn-ghost btn-sm">Book 48h Zero-PII Audit</a>
+          </div>
+        </header>
+
+        <!-- Compact Metadata Strip -->
+        <div class="trust-meta-strip">
+          <div class="trust-meta-cell">
+            <span>Data Controller</span>
+            <strong>Customer Organisation</strong>
+          </div>
+          <div class="trust-meta-cell">
+            <span>Data Processor</span>
+            <strong>Helmsman Vision / K-Vision</strong>
+          </div>
+          <div class="trust-meta-cell">
+            <span>Cloud Residency</span>
+            <strong>Microsoft Azure EU Only</strong>
+          </div>
+          <div class="trust-meta-cell">
+            <span>Reference ID</span>
+            <strong>HV-TRUST-EU-2026 &middot; v1.0</strong>
+          </div>
+        </div>
+
+        <!-- 5 Pre-Empted European Blockers -->
+        <div class="trust-pillars-grid">
+          <section class="trust-pillar">
+            <span class="trust-pillar-num">01 &middot; Data Sovereignty &amp; Isolation</span>
+            <h2>EU Azure Residency &amp; PostgreSQL RLS Isolation</h2>
+            <p>
+              Hosted exclusively within European Union Microsoft Azure regions (<code>westeurope</code>,
+              <code>northeurope</code>, and <code>swedencentral</code>) with zero transatlantic data transfers.
+              Multi-tenant data separation is enforced directly at the database engine layer via PostgreSQL
+              Row-Level Security (<code>ENABLE ROW LEVEL SECURITY</code> + per-tenant UUID policies), TLS 1.3
+              in transit, and AES-256 encryption at rest.
+            </p>
+          </section>
+
+          <section class="trust-pillar">
+            <span class="trust-pillar-num">02 &middot; AI Privacy Boundary</span>
+            <h2>Zero Foundation Model Training &amp; Zero Cross-Tenant Sharing</h2>
+            <p>
+              Customer CRM pipelines, financial targets, and private coaching logs are <strong>never</strong>
+              used to train, fine-tune, or evaluate external or shared foundation models. Generative inference
+              executes exclusively over private EU Azure OpenAI endpoints under Zero Data Retention terms;
+              routine pipeline hygiene gates run deterministically without unnecessary LLM calls.
+            </p>
+          </section>
+
+          <section class="trust-pillar">
+            <span class="trust-pillar-num">03 &middot; Works Council &amp; Workplace Ethics</span>
+            <h2>EU AI Act &amp; GDPR Art. 22 Zero-Automated-HR Contract</h2>
+            <p>
+              Helmsman is architected strictly as <strong>Advisory Coaching Only</strong>. Automated HR,
+              disciplinary, pay, or termination decisions are prohibited by design (GDPR Art. 22 &amp; EU AI
+              Act Annex III safe). Zero emotion-AI, facial recognition, or covert keystroke tracking. Seller
+              rehearsal spaces sit behind a <strong>Zero-Surveillance Seller Sanctuary</strong> boundary
+              isolated from managerial HR review.
+            </p>
+          </section>
+
+          <section class="trust-pillar">
+            <span class="trust-pillar-num">04 &middot; Operational Governance &amp; Access</span>
+            <h2>Mandatory Human-in-the-Loop (HITL) &amp; Enterprise Auth</h2>
+            <p>
+              Zero autonomous external emails and zero unapproved CRM writes. Every recommended action
+              terminates in explicit human sign-off (<code>APPROVED</code> / <code>DISMISSED</code>) logged to
+              an immutable, timestamped <code>audit_log</code>. Staging enforces HMAC-SHA256 signed tester
+              tokens; enterprise production enforces Microsoft Entra ID (Azure AD) SSO, Need-to-Know RBAC, and
+              hardened HTTP security headers.
+            </p>
+          </section>
+
+          <section class="trust-pillar trust-pillar-wide">
+            <span class="trust-pillar-num">05 &middot; Low-Friction Evaluation &amp; Exit Rights</span>
+            <h2>Zero-PII 48-Hour Audit Mode &amp; 30-Day Tenant Purge Guarantee</h2>
+            <p>
+              Customers can validate Helmsman in 48 hours using a fully anonymised CSV export or sandbox
+              connector containing hashed Account IDs and zero personal customer names or email addresses.
+              No CRM rip-and-replace is required. Upon pilot completion or contract termination, complete
+              tenant cascade deletion (<code>ON DELETE CASCADE</code> across snapshots, opportunities, audit
+              trails, and feedback) executes within <strong>30 calendar days</strong> with written confirmation.
+            </p>
+          </section>
+        </div>
+
+        <!-- Compact Verification Matrix for DPO / InfoSec Review -->
+        <table class="trust-matrix" aria-label="Technical and Legal Verification Matrix">
+          <thead>
+            <tr>
+              <th>Control Domain</th>
+              <th>Technical Enforcement</th>
+              <th>Regulatory Alignment</th>
+              <th>Verification Artefact</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Tenant &amp; Regional Isolation</td>
+              <td>Azure EU West/North/Sweden Central + PostgreSQL RLS policies</td>
+              <td>GDPR Ch. V (EU Data Residency)</td>
+              <td><code>deploy/azure-eu/main.bicep</code> &amp; <code>postgres_schema.sql</code></td>
+            </tr>
+            <tr>
+              <td>Zero Automated HR</td>
+              <td>Advisory-only coaching flags; isolated rep practice storage</td>
+              <td>GDPR Art. 22 &amp; EU AI Act Art. 5 / Annex III</td>
+              <td>Zero-Surveillance Contract &amp; Works Council brief</td>
+            </tr>
+            <tr>
+              <td>Human-in-the-Loop</td>
+              <td>Forced binary approval gate; immutable actor audit log</td>
+              <td>EU AI Act Art. 14 (Human Oversight)</td>
+              <td><code>audit_log</code> table &amp; HITL decision receipts</td>
+            </tr>
+            <tr>
+              <td>Access &amp; Transport Security</td>
+              <td>HMAC-SHA256 / Entra ID RBAC, TLS 1.3, <code>nosniff</code>/<code>SAMEORIGIN</code></td>
+              <td>GDPR Art. 32 &amp; ISO 27001 controls</td>
+              <td><code>services/api/auth_gate.py</code> + automated test suite</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <!-- Footer & Direct Governance Links -->
+        <footer class="trust-sheet-footer">
+          <div>
+            <strong>Helmsman Vision</strong> (a <strong>K-Vision</strong> platform) &middot; Copenhagen, Denmark &middot; <code>helmsmanvision.com</code>
+          </div>
+          <div class="trust-sheet-links">
+            <a href="security.html" class="inline-link">Security Architecture</a>
+            <a href="privacy.html" class="inline-link">Privacy Policy</a>
+            <a href="terms.html" class="inline-link">Terms of Service</a>
+            <a href="k-vision/" class="inline-link">K-Vision Corporate</a>
+          </div>
+        </footer>
+      </article>
+    </div>
+  </main>
+
+  <footer class="site-footer no-print">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <img src="assets/helmsman-mark.svg" alt="" width="24" height="24" />
+        <strong>HELMSMAN VISION</strong>
+        <span>Guided by Data. Driven by AI.</span>
+      </div>
+      <div class="footer-links">
+        <a href="index.html">Home</a>
+        <a href="k-vision/">K-Vision</a>
+        <a href="pilot.html">Pilot Programme</a>
+        <a href="security.html">Security &amp; GDPR</a>
+        <a href="privacy.html">Privacy</a>
+        <a href="terms.html">Terms</a>
+        <a href="lab/">Private Portal</a>
+      </div>
+      <div class="footer-copy">
+        &copy; <span id="year"></span> Helmsman Vision / K-Vision. All rights reserved.
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
